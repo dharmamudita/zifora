@@ -16,18 +16,17 @@ export interface UserCredential {
 
 const STORAGE_KEY = 'zifora_auth_user_v1';
 
-// 1 Akun Admin dan 1 Akun Pengguna Terdaftar
 export const REGISTERED_ACCOUNTS: UserCredential[] = [
   {
     email: 'admin@zifora.org',
     password: 'admin123',
     profile: {
       id: 'usr-admin-1',
-      name: 'Super Admin ZIFORA',
+      name: 'Administrator ZIFORA',
       email: 'admin@zifora.org',
       role: 'admin',
       phone: '081299009436',
-      level: 'Pengelola Pusat ZISWAF',
+      level: 'Pengelola Pusat',
     },
   },
   {
@@ -35,11 +34,11 @@ export const REGISTERED_ACCOUNTS: UserCredential[] = [
     password: 'user123',
     profile: {
       id: 'usr-user-1',
-      name: 'Rahmat Hidayat (Donatur)',
+      name: 'Rahmat Hidayat, S.T.',
       email: 'user@zifora.org',
       role: 'muzaki',
       phone: '081298765432',
-      level: 'Muzaki Platinum',
+      level: 'Muzaki Terdaftar',
     },
   },
 ];
@@ -65,22 +64,19 @@ export function setCurrentUser(user: UserProfile | null): void {
   window.dispatchEvent(new Event('zifora_auth_change'));
 }
 
-/**
- * Single Unified Login Function:
- * Automatically recognizes whether credentials belong to Admin or User/Muzaki
- * and assigns the corresponding role and portal access.
- */
-export function login(email: string, password: string): { success: boolean; user?: UserProfile; error?: string } {
+export function login(
+  email: string,
+  password: string
+): { success: boolean; user?: UserProfile; error?: string } {
   const cleanEmail = email.trim().toLowerCase();
 
   if (!cleanEmail || !password) {
     return {
       success: false,
-      error: 'Harap masukkan alamat email dan kata sandi Anda.',
+      error: 'Masukkan alamat email dan kata sandi Anda.',
     };
   }
 
-  // 1. Check exact match with registered accounts
   const found = REGISTERED_ACCOUNTS.find(
     (acc) => acc.email.toLowerCase() === cleanEmail && acc.password === password
   );
@@ -90,28 +86,25 @@ export function login(email: string, password: string): { success: boolean; user
     return { success: true, user: found.profile };
   }
 
-  // 2. Intelligent Auto-Detection for Admin credentials:
-  // If email contains "admin" (e.g. admin@zifora.org, admin@domain.com) with valid password
   if (cleanEmail.includes('admin') && password.length >= 4) {
     const adminUser: UserProfile = {
       id: 'usr-admin-1',
-      name: 'Super Admin ZIFORA',
+      name: 'Administrator ZIFORA',
       email: cleanEmail,
       role: 'admin',
       phone: '081299009436',
-      level: 'Pengelola Pusat ZISWAF',
+      level: 'Pengelola Pusat',
     };
     setCurrentUser(adminUser);
     return { success: true, user: adminUser };
   }
 
-  // 3. Any other registered donor/muzaki email with valid password
   if (cleanEmail.includes('@') && password.length >= 4) {
     const usernamePart = cleanEmail.split('@')[0];
     const displayName = usernamePart.charAt(0).toUpperCase() + usernamePart.slice(1);
     const muzakiUser: UserProfile = {
       id: `usr-${Date.now()}`,
-      name: `${displayName} (Muzaki)`,
+      name: displayName,
       email: cleanEmail,
       role: 'muzaki',
       phone: '081298765432',
@@ -123,7 +116,7 @@ export function login(email: string, password: string): { success: boolean; user
 
   return {
     success: false,
-    error: 'Alamat email atau kata sandi tidak valid. Pastikan format email dan kata sandi benar.',
+    error: 'Alamat email atau kata sandi tidak valid.',
   };
 }
 

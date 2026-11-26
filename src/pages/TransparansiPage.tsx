@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FileText,
-  ShieldCheck,
-  Search,
-  CheckCircle2,
-  Clock,
-} from 'lucide-react';
+import { FileText, Search, CheckCircle2, Clock } from 'lucide-react';
 import { getStoredPrograms, getStoredTransactions } from '../services/dataStore';
 import { Transaction } from '../types';
 import {
@@ -37,7 +31,7 @@ const BERITA_ACARA_DOCS: BeritaAcaraDocumentData[] = [
     amount: 'Rp 220.000.000',
     status: 'Operasional Penuh',
     summary:
-      'Pembangunan instalasi sumur bor kedalaman 120 meter dengan panel surya dan 4 bak penampungan utama yang kini mengalirkan air bersih bagi 350 kepala keluarga di Playen.',
+      'Pembangunan instalasi sumur bor kedalaman 120 meter dengan panel surya dan 4 bak penampungan utama yang mengalirkan air bersih bagi 350 kepala keluarga di Playen.',
   },
   {
     kind: 'berita_acara',
@@ -59,7 +53,7 @@ const BERITA_ACARA_DOCS: BeritaAcaraDocumentData[] = [
     amount: 'Rp 122.400.000',
     status: 'Selesai Disalurkan',
     summary:
-      'Penyerahan paket benih padi unggul, pupuk organik, serta pendampingan kelompok tani mustahik tanpa skema bunga atau riba di wilayah Cianjur.',
+      'Penyerahan paket benih padi unggul, pupuk organik, serta pendampingan kelompok tani mustahik tanpa bunga di wilayah Cianjur.',
   },
 ];
 
@@ -89,7 +83,7 @@ export const TransparansiPage: React.FC = () => {
       setSearchFeedback(null);
     } else {
       setSearchedTrx(null);
-      setSearchFeedback('Nomor invoice tidak ditemukan. Pastikan format sesuai (contoh: ZFR-202602-0081).');
+      setSearchFeedback('Nomor invoice tidak ditemukan. Periksa kembali format invoice (mis. ZFR-202602-0081).');
     }
   };
 
@@ -105,19 +99,15 @@ export const TransparansiPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F9F8] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
-        {/* Banner */}
-        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-8 sm:p-11 shadow-zifora-lg relative overflow-hidden">
-          <div className="max-w-3xl space-y-3.5 relative z-10">
-            <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-[#D4AF37] text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Transparansi & Akuntabilitas Publik</span>
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black font-serif text-[#FAF5E8] tracking-tight">
+      <div className="max-w-7xl mx-auto space-y-9">
+        {/* Compact Banner */}
+        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-10 shadow-zifora-lg">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FAF5E8] tracking-tight">
               Laporan Keuangan &amp; Penyaluran Terbuka
             </h1>
-            <p className="text-sm sm:text-base text-[#CDE1D9] leading-relaxed">
-              Setiap transaksi tercatat secara sistematis, dapat dilacak berdasarkan nomor invoice, dan dilaporkan bersama berita acara penyaluran lapangan.
+            <p className="text-sm text-[#CDE1D9] leading-relaxed">
+              Pantau arus kas ZISWAF, verifikasi nomor invoice transaksi, dan dokumen berita acara lapangan.
             </p>
           </div>
         </div>
@@ -128,11 +118,11 @@ export const TransparansiPage: React.FC = () => {
             <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
               Total Dana Masuk
             </span>
-            <span className="text-2xl font-black text-[#0F3E32] tabular-nums mt-1.5 block">
+            <span className="text-2xl font-black text-[#0F3E32] font-display tabular-nums mt-1.5 block">
               {formatRupiah(totalCollected)}
             </span>
             <span className="text-xs text-emerald-700 font-medium mt-1 block">
-              Tercatat lintas {programs.length} program
+              {programs.length} program aktif
             </span>
           </div>
 
@@ -140,31 +130,31 @@ export const TransparansiPage: React.FC = () => {
             <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
               Dana Tersalurkan (91%)
             </span>
-            <span className="text-2xl font-black text-[#1B5E4B] tabular-nums mt-1.5 block">
+            <span className="text-2xl font-black text-[#1B5E4B] font-display tabular-nums mt-1.5 block">
               {formatRupiah(totalDisbursed)}
             </span>
             <span className="text-xs text-gray-500 mt-1 block tabular-nums">
-              Hak amil 9% ({formatRupiah(totalAmil)}, di bawah batas syariah 12,5%)
+              Operasional amil 9% ({formatRupiah(totalAmil)})
             </span>
           </div>
 
           <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1B5E4B]/10">
             <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Status Audit Syariah &amp; Keuangan
+              Opini Audit Keuangan
             </span>
-            <span className="text-xl font-extrabold text-[#C5A059] mt-1.5 block">
+            <span className="text-xl font-extrabold text-[#C5A059] font-display mt-1.5 block">
               Wajar Tanpa Pengecualian
             </span>
             <span className="text-xs text-gray-500 mt-1 block">
-              Audit KAP independen &amp; pengawasan dewan syariah
+              KAP independen &amp; dewan pengawas syariah
             </span>
           </div>
         </div>
 
-        {/* Allocation Ratio Visual Bar */}
+        {/* Allocation Ratio Bar */}
         <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#1B5E4B]/10 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-[#092820]">Rasio Efisiensi Penyaluran Dana</span>
+            <span className="font-bold text-[#092820]">Rasio Alokasi Dana</span>
             <span className="text-gray-500 tabular-nums">
               91% Penerima Manfaat • 9% Operasional Amil
             </span>
@@ -177,17 +167,9 @@ export const TransparansiPage: React.FC = () => {
 
         {/* Invoice Tracker */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-5">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#1B5E4B]">
-              Pelacakan Transaksi
-            </span>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif mt-1">
-              Cek Status Donasi via Nomor Invoice
-            </h2>
-            <p className="text-xs text-gray-500 mt-1">
-              Masukkan nomor invoice dari bukti setor atau klik contoh transaksi di bawah untuk memeriksa status secara langsung.
-            </p>
-          </div>
+          <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+            Lacak Status Donasi via Invoice
+          </h2>
 
           <form onSubmit={handleSearchInvoice} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -196,7 +178,7 @@ export const TransparansiPage: React.FC = () => {
                 type="text"
                 value={searchInvoice}
                 onChange={(e) => setSearchInvoice(e.target.value)}
-                placeholder="Masukkan nomor invoice, misal: ZFR-202602-0081"
+                placeholder="Nomor invoice (contoh: ZFR-202602-0081)"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#1B5E4B]"
               />
             </div>
@@ -208,9 +190,8 @@ export const TransparansiPage: React.FC = () => {
             </button>
           </form>
 
-          {/* Quick-test chips */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-gray-500">Contoh cepat:</span>
+            <span className="text-gray-500">Contoh:</span>
             {transactions.slice(0, 3).map((trx) => (
               <button
                 key={trx.id}
@@ -235,7 +216,7 @@ export const TransparansiPage: React.FC = () => {
                 <div>
                   <span className="text-xs font-bold font-mono text-[#092820]">{searchedTrx.order_number}</span>
                   <p className="text-[11px] text-gray-500">
-                    Waktu transaksi: {formatDateTimeID(searchedTrx.created_at)}
+                    {formatDateTimeID(searchedTrx.created_at)}
                   </p>
                 </div>
                 <span
@@ -251,9 +232,9 @@ export const TransparansiPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <span className="text-gray-500 block">Muzaki / Donatur</span>
+                  <span className="text-gray-500 block">Donatur</span>
                   <span className="font-bold text-gray-900 mt-0.5 block">
-                    {searchedTrx.is_anonymous ? 'Hamba Allah' : searchedTrx.donor_name}
+                    {searchedTrx.is_anonymous ? 'Donatur Anonim' : searchedTrx.donor_name}
                   </span>
                 </div>
                 <div>
@@ -262,7 +243,7 @@ export const TransparansiPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-gray-500 block">Total Nominal</span>
-                  <span className="font-extrabold text-base text-[#0F3E32] tabular-nums mt-0.5 block">
+                  <span className="font-extrabold text-base text-[#0F3E32] font-mono tabular-nums mt-0.5 block">
                     {formatRupiah(searchedTrx.total_amount)}
                   </span>
                 </div>
@@ -272,12 +253,12 @@ export const TransparansiPage: React.FC = () => {
                 {searchedTrx.status === 'VERIFIED' ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-[#1B5E4B] flex-shrink-0" />
-                    <span>Dana telah terkonfirmasi masuk dan dialokasikan ke program penyaluran terkait.</span>
+                    <span>Dana terkonfirmasi dan telah dialokasikan ke program terkait.</span>
                   </>
                 ) : (
                   <>
                     <Clock className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                    <span>Transaksi tercatat dan sedang menunggu penyelesaian pembayaran QRIS.</span>
+                    <span>Invoice tercatat dan menunggu penyelesaian pembayaran QRIS.</span>
                   </>
                 )}
               </div>
@@ -288,11 +269,11 @@ export const TransparansiPage: React.FC = () => {
         {/* Public Transaction Ledger */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-5">
           <div>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif">
-              Catatan Transaksi Terbaru (Publik)
+            <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+              Catatan Transaksi Publik
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              Identitas pribadi donatur anonim dan informasi kontak dilindungi sistem
+              Identitas donatur anonim disamarkan otomatis
             </p>
           </div>
 
@@ -318,7 +299,7 @@ export const TransparansiPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3.5 px-4 font-medium text-gray-800">
-                      {trx.is_anonymous ? 'Hamba Allah' : trx.donor_name}
+                      {trx.is_anonymous ? 'Donatur Anonim' : trx.donor_name}
                     </td>
                     <td className="py-3.5 px-4 text-gray-700 max-w-xs truncate">
                       {trx.program_title}
@@ -348,7 +329,7 @@ export const TransparansiPage: React.FC = () => {
                         ) : (
                           <Clock className="w-3 h-3" />
                         )}
-                        <span>{trx.status === 'VERIFIED' ? 'Terverifikasi' : 'Pending'}</span>
+                        <span>{trx.status === 'VERIFIED' ? 'Terverifikasi' : 'Menunggu'}</span>
                       </span>
                     </td>
                   </tr>
@@ -358,16 +339,11 @@ export const TransparansiPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Field Distribution Reports (Berita Acara) */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif">
-              Berita Acara Penyaluran Lapangan
-            </h2>
-            <p className="text-xs text-gray-500 mt-1">
-              Dokumentasi resmi serah terima bantuan bersama mitra daerah
-            </p>
-          </div>
+        {/* Field Distribution Reports */}
+        <div className="space-y-5">
+          <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+            Berita Acara Penyaluran
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {BERITA_ACARA_DOCS.map((doc) => (
@@ -396,7 +372,7 @@ export const TransparansiPage: React.FC = () => {
                     className="inline-flex items-center space-x-1.5 text-xs text-[#1B5E4B] font-bold hover:text-[#0F3E32] transition"
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>Lihat / Cetak BA</span>
+                    <span>Lihat BA</span>
                   </button>
                 </div>
               </div>

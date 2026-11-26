@@ -11,7 +11,6 @@ import {
   Info,
 } from 'lucide-react';
 import { login } from '../services/authStore';
-import { CURRENT_YEAR } from '../utils/format';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -21,7 +20,6 @@ export const LoginPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
-  const [showDemoAccess, setShowDemoAccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -37,43 +35,34 @@ export const LoginPage: React.FC = () => {
       setIsLoading(false);
 
       if (res.success && res.user) {
-        setSuccessMessage('Autentikasi berhasil. Mengarahkan ke portal akun...');
+        setSuccessMessage('Autentikasi berhasil. Mengarahkan ke portal...');
         setTimeout(() => {
           navigate('/portal');
-        }, 450);
+        }, 400);
       } else {
-        setErrorMessage(res.error || 'Alamat email atau kata sandi tidak valid.');
+        setErrorMessage(res.error || 'Email atau kata sandi tidak sesuai.');
       }
-    }, 350);
-  };
-
-  const applyPresetAccount = (presetEmail: string, presetPassword: string) => {
-    setEmail(presetEmail);
-    setPassword(presetPassword);
-    setErrorMessage('');
+    }, 300);
   };
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8">
+    <div className="flex-1 flex flex-col items-center justify-center pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
+        {/* Clean Header */}
+        <div className="text-center space-y-2.5">
           <Link to="/" className="inline-flex items-center justify-center">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#1B5E4B] to-[#D4AF37] p-[1.5px] shadow-md">
               <div className="w-full h-full bg-[#092820] rounded-[14px] flex items-center justify-center">
-                <span className="text-lg font-bold text-[#D4AF37] font-serif">Z</span>
+                <span className="text-lg font-extrabold text-[#D4AF37] font-display">Z</span>
               </div>
             </div>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-serif tracking-tight">
-            Masuk Portal ZIFORA
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-display tracking-tight">
+            Masuk ke Akun ZIFORA
           </h1>
-          <p className="text-xs text-gray-500">
-            Akses riwayat donasi muzaki atau panel pengelolaan admin
-          </p>
         </div>
 
-        {/* Login Card */}
+        {/* Form Card */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora-lg border border-[#1B5E4B]/15 space-y-5">
           {errorMessage && (
             <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-700 flex items-start space-x-2.5 animate-fadeIn">
@@ -102,7 +91,7 @@ export const LoginPage: React.FC = () => {
                 htmlFor="login-email"
                 className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5"
               >
-                Alamat Email
+                Email
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
@@ -130,7 +119,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={() =>
                     setInfoMessage(
-                      'Untuk pemulihan akses akun terdaftar, silakan hubungi layanan@zifora.org dengan menyertakan email akun Anda.'
+                      'Hubungi layanan@zifora.org untuk bantuan pemulihan kata sandi akun terdaftar.'
                     )
                   }
                   className="text-[11px] text-[#1B5E4B] hover:underline font-semibold"
@@ -167,7 +156,7 @@ export const LoginPage: React.FC = () => {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="rounded text-[#1B5E4B] focus:ring-[#1B5E4B]"
               />
-              <span>Ingat sesi di perangkat ini</span>
+              <span>Ingat sesi ini</span>
             </label>
 
             <button
@@ -175,47 +164,11 @@ export const LoginPage: React.FC = () => {
               disabled={isLoading}
               className="w-full py-3 px-4 rounded-xl text-xs font-bold bg-[#1B5E4B] hover:bg-[#0F3E32] text-white shadow-sm transition-all flex items-center justify-center space-x-2"
             >
-              <span>{isLoading ? 'Memverifikasi...' : 'Masuk ke Portal'}</span>
+              <span>{isLoading ? 'Memverifikasi...' : 'Masuk'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
-          {/* Discreet Demo Evaluation Helper */}
-          <div className="pt-4 border-t border-gray-100 text-center">
-            <button
-              type="button"
-              onClick={() => setShowDemoAccess((prev) => !prev)}
-              className="text-[11px] font-semibold text-gray-400 hover:text-[#1B5E4B] transition"
-            >
-              {showDemoAccess ? 'Tutup panduan akses uji coba' : 'Gunakan akun uji coba evaluasi?'}
-            </button>
-
-            {showDemoAccess && (
-              <div className="mt-3 grid grid-cols-2 gap-2 text-left animate-fadeIn">
-                <button
-                  type="button"
-                  onClick={() => applyPresetAccount('user@zifora.org', 'user123')}
-                  className="p-2.5 rounded-xl bg-[#F8FAF9] hover:bg-[#E8F3EE] border border-gray-200 text-[11px] transition"
-                >
-                  <span className="font-bold text-[#092820] block">Muzaki / Donatur</span>
-                  <span className="text-gray-500 font-mono">user@zifora.org</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyPresetAccount('admin@zifora.org', 'admin123')}
-                  className="p-2.5 rounded-xl bg-[#F8FAF9] hover:bg-[#E8F3EE] border border-gray-200 text-[11px] transition"
-                >
-                  <span className="font-bold text-[#092820] block">Pengelola / Admin</span>
-                  <span className="text-gray-500 font-mono">admin@zifora.org</span>
-                </button>
-              </div>
-            )}
-          </div>
         </div>
-
-        <p className="text-center text-[11px] text-gray-400">
-          © {CURRENT_YEAR} ZIFORA — ZISWAF for a Better Era
-        </p>
       </div>
     </div>
   );

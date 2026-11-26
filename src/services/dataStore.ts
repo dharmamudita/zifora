@@ -3,14 +3,16 @@ import { Program, WakafAsset, Mustahik, Transaction } from '../types';
 export const INITIAL_PROGRAMS: Program[] = [
   {
     id: 'prog-zakat-1',
-    title: 'Zakat Penghasilan: Beasiswa Santri & Yatim Berprestasi',
+    title: 'Zakat Pendidikan: Beasiswa Santri & Yatim Berprestasi',
     slug: 'beasiswa-santri-yatim',
     category: 'zakat',
     subcategory: 'Pendidikan & Asnaf Fisabilillah',
-    description: 'Penyaluran zakat maal dan profesi untuk membiayai pendidikan 500 santri penghafal Quran dari keluarga dhuafa di pelosok Nusantara.',
+    description:
+      'Penyaluran dana zakat profesi dan maal untuk beasiswa pendidikan penuh bagi 500 santri yatim dan keluarga prasejahtera.',
     target_amount: 350000000,
     collected_amount: 284500000,
-    image_url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80',
     location_name: 'Jawa Barat & Banten',
     latitude: -6.9175,
     longitude: 107.6191,
@@ -21,14 +23,16 @@ export const INITIAL_PROGRAMS: Program[] = [
   },
   {
     id: 'prog-zakat-2',
-    title: 'Zakat Pertanian: Modal Benih & Pupuk Petani Dhuafa',
-    slug: 'modal-petani-dhuafa',
+    title: 'Zakat Produktif: Permodalan Petani Pangan Cianjur',
+    slug: 'modal-petani-pangan',
     category: 'zakat',
     subcategory: 'Pemberdayaan Ekonomi Mustahik',
-    description: 'Bantuan permodalan syariah tanpa riba untuk kelompok tani mustahik di Cianjur guna mencapai kemandirian pangan.',
+    description:
+      'Dukungan modal kerja syariah berupa benih unggul dan sarana produksi bagi kelompok tani mustahik untuk kemandirian pangan.',
     target_amount: 150000000,
     collected_amount: 122400000,
-    image_url: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
     location_name: 'Cianjur, Jawa Barat',
     latitude: -6.8222,
     longitude: 107.1394,
@@ -39,14 +43,16 @@ export const INITIAL_PROGRAMS: Program[] = [
   },
   {
     id: 'prog-wakaf-1',
-    title: 'Wakaf Produktif: Klinik Bersalin Cuma-Cuma Dhuafa',
-    slug: 'klinik-bersalin-cuma-cuma',
+    title: 'Wakaf Kesehatan: Klinik Ibu & Anak Prasejahtera',
+    slug: 'klinik-ibu-anak-prasejahtera',
     category: 'wakaf',
-    subcategory: 'Kesehatan Umat',
-    description: 'Pembangunan dan pengadaan alat medis klinik bersalin gratis bagi ibu hamil mustahik di daerah rural Banten.',
+    subcategory: 'Layanan Kesehatan Umat',
+    description:
+      'Pembangunan fasilitas dan pengadaan peralatan medis klinik layanan kesehatan ibu serta persalinan gratis bagi masyarakat prasejahtera.',
     target_amount: 750000000,
     collected_amount: 615000000,
-    image_url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
     location_name: 'Pandeglang, Banten',
     latitude: -6.3088,
     longitude: 106.1065,
@@ -57,14 +63,16 @@ export const INITIAL_PROGRAMS: Program[] = [
   },
   {
     id: 'prog-wakaf-2',
-    title: 'Wakaf Air: Sumur Bor Tenaga Surya Gunungkidul',
-    slug: 'sumur-bor-gunungkidul',
+    title: 'Wakaf Infrastruktur: Sumur Air Bersih Tenaga Surya',
+    slug: 'sumur-air-tenaga-surya',
     category: 'wakaf',
-    subcategory: 'Infrastruktur Sumber Daya Air',
-    description: 'Pembuatan sumur bor kedalaman 120 meter bertenaga surya untuk mengalirkan air bersih ke 3 desa yang terdampak kekeringan menahun.',
+    subcategory: 'Sarana Air Bersih',
+    description:
+      'Pembangunan instalasi sumur bor kedalaman 120 meter berbasis panel surya untuk melayani kebutuhan air bersih di wilayah rawan kekeringan.',
     target_amount: 220000000,
     collected_amount: 220000000,
-    image_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?auto=format&fit=crop&w=800&q=80',
     location_name: 'Gunungkidul, DI Yogyakarta',
     latitude: -7.9606,
     longitude: 110.6033,
@@ -75,14 +83,16 @@ export const INITIAL_PROGRAMS: Program[] = [
   },
   {
     id: 'prog-infak-1',
-    title: 'Sedekah Subuh: 1.000 Paket Nasi Berkah Jumat',
-    slug: 'sedekah-subuh-nasi-berkah',
+    title: 'Program Pangan: 1.000 Paket Makanan Bergizi Harian',
+    slug: 'paket-makanan-bergizi-harian',
     category: 'sedekah',
-    subcategory: 'Pangan Harian Dhuafa',
-    description: 'Rutinitas sedekah subuh untuk menyediakan sarapan bergizi bagi pejuang nafkah jalanan, pemulung, dan anak yatim.',
+    subcategory: 'Ketahanan Pangan',
+    description:
+      'Distribusi paket makanan siap santap bernutrisi bagi pekerja sektor informal prasejahtera, lansia, dan anak yatim di wilayah DKI Jakarta.',
     target_amount: 50000000,
     collected_amount: 43250000,
-    image_url: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
     location_name: 'DKI Jakarta & Sekitarnya',
     latitude: -6.2088,
     longitude: 106.8456,
@@ -93,14 +103,16 @@ export const INITIAL_PROGRAMS: Program[] = [
   },
   {
     id: 'prog-infak-2',
-    title: 'Tanggap Darurat: Dapur Umum Bencana Banjir Demak',
+    title: 'Tanggap Darurat: Posko & Dapur Umum Banjir Demak',
     slug: 'tanggap-darurat-banjir-demak',
     category: 'infak',
-    subcategory: 'Kebencanaan & Darurat Kemanusiaan',
-    description: 'Distribusi makanan hangat, obat-obatan dasar, selimut, dan hygiene kit untuk 300 kepala keluarga pengungsi banjir.',
+    subcategory: 'Kebencanaan & Kemanusiaan',
+    description:
+      'Penyediaan konsumsi hangat, layanan obat-obatan dasar, selimut, dan perlengkapan sanitasi keluarga bagi 300 kepala keluarga terdampak banjir.',
     target_amount: 100000000,
     collected_amount: 88700000,
-    image_url: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80',
+    image_url:
+      'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80',
     location_name: 'Demak, Jawa Tengah',
     latitude: -6.8944,
     longitude: 110.6386,
@@ -114,7 +126,7 @@ export const INITIAL_PROGRAMS: Program[] = [
 export const INITIAL_WAKAF_ASSETS: WakafAsset[] = [
   {
     id: 'asset-1',
-    name: 'Gedung Sentra Bisnis Syariah & UMKM Mualaf',
+    name: 'Sentra Bisnis Syariah & Pemberdayaan UMKM',
     asset_type: 'produktif',
     location: 'Jl. Soekarno-Hatta, Bandung, Jawa Barat',
     latitude: -6.9388,
@@ -128,42 +140,45 @@ export const INITIAL_WAKAF_ASSETS: WakafAsset[] = [
       'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
     ],
     progress_percentage: 100,
-    description: 'Aset wakaf berwujud gedung produktif yang disewakan untuk operasional UMKM halal. Seluruh imbal hasil (yield) disalurkan ke beasiswa santri.',
+    description:
+      'Aset wakaf komersial produktif yang disewakan bagi operasional pelaku UMKM halal. Seluruh surplus imbal hasil disalurkan ke program beasiswa pendidikan.',
     status: 'OPERASIONAL',
     updated_at: '2026-02-10T14:00:00Z',
   },
   {
     id: 'asset-2',
-    name: 'Tanah Wakaf Perluasan Pesantren Tahfidz Preneur',
+    name: 'Lahan Wakaf Pengembangan Pesantren & Inkubator Usaha',
     asset_type: 'tanah',
     location: 'Bogor, Jawa Barat',
     latitude: -6.5971,
     longitude: 106.806,
     area_sqm: 4500,
     estimated_value: 2250000000,
-    manager_nazhir: 'BWI Wilayah Jawa Barat & Nazhir ZIFORA',
+    manager_nazhir: 'BWI Jawa Barat & Nazhir ZIFORA',
     documentation_photos: [
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
     ],
     progress_percentage: 75,
-    description: 'Lahan pembebasan wakaf seluas 4.500 m2 untuk asrama dan laboratorium wirausaha santri penghafal Al-Quran.',
+    description:
+      'Lahan wakaf seluas 4.500 m² untuk pembangunan fasilitas asrama pendidikan serta pusat pelatihan kewirausahaan santri.',
     status: 'PROGRES',
     updated_at: '2026-02-14T09:30:00Z',
   },
   {
     id: 'asset-3',
-    name: 'Jaringan Pipanisasi & Sumur Wakaf Surya',
+    name: 'Sarana Air Bersih & Sumur Wakaf Tenaga Surya',
     asset_type: 'sumur',
-    location: 'Playen, Gunungkidul, DIY',
+    location: 'Playen, Gunungkidul, DI Yogyakarta',
     latitude: -7.9421,
     longitude: 110.5358,
     estimated_value: 220000000,
-    manager_nazhir: 'Kelompok Pengelola Sarana Air Mandiri',
+    manager_nazhir: 'Pengelola Sarana Air Bersih Playen',
     documentation_photos: [
       'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?auto=format&fit=crop&w=800&q=80',
     ],
     progress_percentage: 100,
-    description: 'Instalasi sumur bor terbarukan dan 4 tandon air utama yang telah mengalirkan 15.000 liter air bersih per hari untuk 350 KK.',
+    description:
+      'Instalasi sumur bor energi terbarukan dan 4 bak penampungan utama yang menyuplai 15.000 liter air bersih harian bagi 350 kepala keluarga.',
     status: 'OPERASIONAL',
     updated_at: '2026-01-28T16:00:00Z',
   },
@@ -172,7 +187,7 @@ export const INITIAL_WAKAF_ASSETS: WakafAsset[] = [
 export const INITIAL_MUSTAHIK: Mustahik[] = [
   {
     id: 'mst-1',
-    full_name: 'Ibu Maryam (58 th)',
+    full_name: 'Maryam (58 th)',
     nik_masked: '3204**********02',
     asnaf_category: 'fakir',
     city: 'Bandung',
@@ -181,11 +196,12 @@ export const INITIAL_MUSTAHIK: Mustahik[] = [
     longitude: 107.6098,
     verification_status: 'TERVERIFIKASI',
     assistance_received_amount: 4500000,
-    story: 'Lansia sebatang kara dengan keterbatasan fisik, membutuhkan bantuan jaminan pangan bulanan dan biaya pengobatan.',
+    story:
+      'Warga lanjut usia prasejahtera dengan keterbatasan fisik yang menerima dukungan jaminan pangan bulanan dan layanan kesehatan.',
   },
   {
     id: 'mst-2',
-    full_name: 'Pak Hendra (42 th)',
+    full_name: 'Hendra Wijaya (42 th)',
     nik_masked: '3203**********08',
     asnaf_category: 'miskin',
     city: 'Cianjur',
@@ -194,11 +210,12 @@ export const INITIAL_MUSTAHIK: Mustahik[] = [
     longitude: 107.1425,
     verification_status: 'TERVERIFIKASI',
     assistance_received_amount: 6000000,
-    story: 'Buruh tani harian dengan 4 anak usia sekolah. Menerima bantuan modal peralatan pertanian mandiri.',
+    story:
+      'Pekerja pertanian harian dengan empat tanggungan usia sekolah, penerima manfaat program modal sarana produksi tani mandiri.',
   },
   {
     id: 'mst-3',
-    full_name: 'Ustadz Salman Al-Farisi',
+    full_name: 'Salman Al-Farisi',
     nik_masked: '3321**********01',
     asnaf_category: 'fisabilillah',
     city: 'Demak',
@@ -207,11 +224,12 @@ export const INITIAL_MUSTAHIK: Mustahik[] = [
     longitude: 110.635,
     verification_status: 'TERVERIFIKASI',
     assistance_received_amount: 3500000,
-    story: 'Guru ngaji sukarela di pesisir utara Demak yang mengajar 80 anak tanpa pungutan SPP.',
+    story:
+      'Tenaga pengajar pendidikan Al-Quran sukarela bagi 80 anak di kawasan pesisir Demak melalui alokasi asnaf fisabilillah.',
   },
   {
     id: 'mst-4',
-    full_name: 'Ibu Siti Khodijah (34 th)',
+    full_name: 'Siti Khodijah (34 th)',
     nik_masked: '3601**********05',
     asnaf_category: 'gharimin',
     city: 'Pandeglang',
@@ -220,7 +238,8 @@ export const INITIAL_MUSTAHIK: Mustahik[] = [
     longitude: 106.102,
     verification_status: 'TERVERIFIKASI',
     assistance_received_amount: 5000000,
-    story: 'Ibu rumah tangga terlilit utang pengobatan darurat anak di rentenir lokal, kini telah dilunasi lewat dana zakat asnaf gharimin.',
+    story:
+      'Penerima bantuan pelunasan biaya pengobatan darurat keluarga melalui alokasi dana zakat asnaf gharimin.',
   },
 ];
 
@@ -229,17 +248,17 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     id: 'trx-1001',
     order_number: 'ZFR-202602-0081',
     program_id: 'prog-zakat-1',
-    program_title: 'Zakat Penghasilan: Beasiswa Santri & Yatim Berprestasi',
+    program_title: 'Zakat Pendidikan: Beasiswa Santri & Yatim Berprestasi',
     program_type: 'zakat',
     donor_name: 'Rahmat Hidayat, S.T.',
-    donor_email: 'rahmat.h@gmail.com',
+    donor_email: 'user@zifora.org',
     donor_phone: '081298765432',
     base_amount: 1500000,
     unique_code: 147,
     total_amount: 1500147,
     payment_method: 'QRIS_DANA',
     status: 'VERIFIED',
-    notes: 'Semoga berkah untuk adik-adik santri penghafal Quran.',
+    notes: 'Penyaluran untuk program beasiswa pendidikan santri.',
     is_anonymous: false,
     created_at: '2026-02-18T10:15:00Z',
     verified_at: '2026-02-18T10:16:12Z',
@@ -248,9 +267,9 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     id: 'trx-1002',
     order_number: 'ZFR-202602-0082',
     program_id: 'prog-infak-1',
-    program_title: 'Sedekah Subuh: 1.000 Paket Nasi Berkah Jumat',
+    program_title: 'Program Pangan: 1.000 Paket Makanan Bergizi Harian',
     program_type: 'sedekah',
-    donor_name: 'Hamba Allah',
+    donor_name: 'Donatur Anonim',
     donor_email: 'anonim@zifora.org',
     donor_phone: '085712348899',
     base_amount: 100000,
@@ -258,7 +277,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     total_amount: 100289,
     payment_method: 'QRIS_DANA',
     status: 'VERIFIED',
-    notes: 'Doakan hajat keluarga kami dipermudah.',
+    notes: 'Semoga bermanfaat bagi penerima manfaat program.',
     is_anonymous: true,
     created_at: '2026-02-18T05:30:00Z',
     verified_at: '2026-02-18T05:31:05Z',
@@ -267,7 +286,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     id: 'trx-1003',
     order_number: 'ZFR-202602-0083',
     program_id: 'prog-wakaf-1',
-    program_title: 'Wakaf Produktif: Klinik Bersalin Cuma-Cuma Dhuafa',
+    program_title: 'Wakaf Kesehatan: Klinik Ibu & Anak Prasejahtera',
     program_type: 'wakaf',
     donor_name: 'Dr. Nurul Fadilah',
     donor_email: 'nurul.f@hospital.co.id',
@@ -277,18 +296,18 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     total_amount: 500312,
     payment_method: 'QRIS_DANA',
     status: 'PENDING',
-    notes: 'Wakaf atas nama almarhumah ibunda Hj. Aminah.',
+    notes: 'Wakaf uang untuk pembangunan fasilitas kesehatan dhuafa.',
     is_anonymous: false,
     created_at: '2026-02-19T09:00:00Z',
   },
 ];
 
-// LocalStorage helpers to allow live CRUD and persist across user tests
+// Versioned keys so refreshed seed records load cleanly
 const STORAGE_KEYS = {
-  PROGRAMS: 'zifora_programs_v1',
-  ASSETS: 'zifora_assets_v1',
-  MUSTAHIK: 'zifora_mustahik_v1',
-  TRANSACTIONS: 'zifora_transactions_v1',
+  PROGRAMS: 'zifora_programs_v2',
+  ASSETS: 'zifora_assets_v2',
+  MUSTAHIK: 'zifora_mustahik_v2',
+  TRANSACTIONS: 'zifora_transactions_v2',
 };
 
 export function getStoredPrograms(): Program[] {
@@ -394,7 +413,6 @@ export function verifyTransaction(orderNumber: string): Transaction | null {
     trx.verified_at = new Date().toISOString();
     localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(list));
 
-    // Also update collected_amount on the corresponding program
     const programs = getStoredPrograms();
     const prog = programs.find((p) => p.id === trx.program_id);
     if (prog) {
@@ -431,7 +449,7 @@ export function buildNewTransaction(params: {
     program_id: params.program.id,
     program_title: params.program.title,
     program_type: params.program.category,
-    donor_name: params.isAnonymous ? 'Hamba Allah' : params.donorName.trim() || 'Donatur ZIFORA',
+    donor_name: params.isAnonymous ? 'Donatur Anonim' : params.donorName.trim() || 'Donatur ZIFORA',
     donor_email: params.donorEmail.trim() || 'donatur@zifora.org',
     donor_phone: params.donorPhone.trim() || '08123456789',
     base_amount: params.baseAmount,

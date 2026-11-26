@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HeartHandshake, Sun, ArrowRight } from 'lucide-react';
+import { Sun, ArrowRight } from 'lucide-react';
 import { getStoredPrograms } from '../services/dataStore';
 import { formatRupiah, parsePositiveNumber } from '../utils/format';
 
@@ -13,42 +13,38 @@ export const InfakSedekahPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F9F8] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
-        {/* Banner */}
-        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-8 sm:p-11 shadow-zifora-lg relative overflow-hidden">
-          <div className="max-w-3xl space-y-3.5 relative z-10">
-            <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-[#D4AF37] text-xs font-semibold">
-              <HeartHandshake className="w-3.5 h-3.5" />
-              <span>Infak & Sedekah Kemanusiaan</span>
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black font-serif text-[#FAF5E8] tracking-tight">
-              Berbagi Kebaikan Setiap Hari
+      <div className="max-w-7xl mx-auto space-y-9">
+        {/* Compact Banner */}
+        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-10 shadow-zifora-lg">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FAF5E8] tracking-tight">
+              Program Infak &amp; Sedekah
             </h1>
-            <p className="text-sm sm:text-base text-[#CDE1D9] leading-relaxed">
-              Dukung program sedekah pangan harian, tanggap darurat bencana, dan bantuan langsung bagi keluarga rentan dengan pelaporan yang terbuka.
+            <p className="text-sm text-[#CDE1D9] leading-relaxed">
+              Dukungan langsung untuk ketahanan pangan harian dan respons darurat kemanusiaan.
             </p>
           </div>
         </div>
 
-        {/* Quick Sedekah Subuh Widget */}
+        {/* Quick Sedekah Widget */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center space-x-2 text-[#C5A059]">
-              <Sun className="w-5 h-5 text-amber-500" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#092820]">
-                Gerakan Sedekah Subuh
+          <div className="lg:col-span-7 space-y-2.5">
+            <div className="flex items-center space-x-2">
+              <Sun className="w-4 h-4 text-amber-500" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1B5E4B]">
+                Sedekah Pangan Harian
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif">
-              Sedekah Pangan untuk Dhuafa & Pekerja Rentan
+            <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+              Paket Pangan untuk Pekerja Rentan &amp; Yatim
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              “Tidak ada satu subuh pun yang dialami hamba-hamba Allah kecuali turun dua malaikat. Salah satu di antaranya berdoa: Ya Allah, berikanlah ganti bagi orang yang berinfak.” (HR. Bukhari &amp; Muslim)
+              “Tidak ada satu subuh pun yang dialami hamba Allah kecuali turun dua malaikat yang mendoakan ganti bagi orang yang berinfak.” (HR. Bukhari &amp; Muslim)
             </p>
           </div>
 
           <div className="lg:col-span-5 bg-[#F3FAF6] p-5 rounded-2xl border border-[#1B5E4B]/15 space-y-4">
-            <span className="text-xs font-bold text-gray-700 block">Pilih Nominal Sedekah</span>
+            <span className="text-xs font-bold text-gray-700 block">Nominal Sedekah</span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[10000, 25000, 50000, 100000].map((amt) => (
                 <button
@@ -90,15 +86,10 @@ export const InfakSedekahPage: React.FC = () => {
         </div>
 
         {/* Program List */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif">
-              Program Kemanusiaan & Sedekah Aktif
-            </h2>
-            <p className="text-xs text-gray-500 mt-1">
-              Salurkan dukungan Anda untuk program darurat maupun rutin
-            </p>
-          </div>
+        <div className="space-y-5">
+          <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+            Program Kemanusiaan Aktif
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {infakPrograms.map((prog) => {
@@ -144,7 +135,7 @@ export const InfakSedekahPage: React.FC = () => {
                       to={`/checkout?programId=${prog.id}&type=${prog.category}`}
                       className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1B5E4B] text-white hover:bg-[#0F3E32] transition"
                     >
-                      Bantu Program
+                      Salurkan
                     </Link>
                   </div>
                 </div>

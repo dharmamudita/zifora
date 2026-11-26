@@ -40,12 +40,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
   const [mustahikList, setMustahikList] = useState(getStoredMustahik());
   const [transactions, setTransactions] = useState(getStoredTransactions());
 
-  // Filters & inline confirmations
   const [programSearch, setProgramSearch] = useState('');
   const [trxStatusFilter, setTrxStatusFilter] = useState<'ALL' | 'PENDING' | 'VERIFIED'>('ALL');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  // Add Program Modal State
   const [showAddModal, setShowAddModal] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState<'zakat' | 'wakaf' | 'infak' | 'sedekah'>('zakat');
@@ -61,12 +59,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
   const [isUploading, setIsUploading] = useState(false);
   const [uploadMessage, setUploadMessage] = useState('');
 
-  // Aggregated dynamic metrics
   const totalAssetValue = assets.reduce((sum, a) => sum + a.estimated_value, 0);
   const verifiedTrxCount = transactions.filter((t) => t.status === 'VERIFIED').length;
   const pendingTrxCount = transactions.filter((t) => t.status === 'PENDING').length;
 
-  // Dynamic Muzaki summary derived from recorded transactions
   const muzakiProfiles = useMemo(() => {
     const byEmail = new Map<
       string,
@@ -81,7 +77,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         if (t.status === 'VERIFIED') existing.total += t.total_amount;
       } else {
         byEmail.set(key, {
-          name: t.is_anonymous ? 'Hamba Allah (Anonim)' : t.donor_name,
+          name: t.is_anonymous ? 'Donatur Anonim' : t.donor_name,
           email: t.donor_email,
           phone: t.donor_phone,
           total: t.status === 'VERIFIED' ? t.total_amount : 0,
@@ -114,12 +110,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     if (!file) return;
 
     setIsUploading(true);
-    setUploadMessage('Mengunggah foto dokumentasi...');
+    setUploadMessage('Mengunggah foto...');
 
     try {
       const res = await uploadToCloudinary(file);
       setUploadedImageUrl(res.url);
-      setUploadMessage('Foto berhasil disiapkan.');
+      setUploadMessage('Foto siap digunakan.');
     } catch {
       setUploadMessage('Gagal mengunggah foto.');
     } finally {
@@ -187,22 +183,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
   return (
     <div className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-7">
-        {/* Admin Header */}
+        {/* Header */}
         <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-9 shadow-zifora-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2 text-[#D4AF37]">
-              <span className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Panel Manajemen ZIFORA</span>
-              </span>
-              <span className="text-xs text-[#A3C9BC]">• {currentUser.email}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black font-serif text-[#FAF5E8]">
-              Dashboard Pengelola ZISWAF
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#D4AF37]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{currentUser.email}</span>
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-[#FAF5E8]">
+              Dashboard Pengelola ZIFORA
             </h1>
-            <p className="text-xs sm:text-sm text-[#CDE1D9] max-w-2xl">
-              Kelola program penghimpunan, verifikasi pembayaran masuk QRIS, pantau data mustahik, dan perbarui portofolio aset wakaf.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
@@ -225,33 +215,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           </div>
         </div>
 
-        {/* Dynamic Overview Stats */}
+        {/* Overview Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
           <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
             <span className="text-xs text-gray-500 block">Program ZISWAF</span>
-            <span className="text-2xl font-black text-[#0F3E32] mt-0.5 block">{programs.length}</span>
-            <span className="text-[11px] text-emerald-700 block mt-0.5">Terpublikasi di Peta GIS</span>
+            <span className="text-2xl font-black font-display text-[#0F3E32] mt-0.5 block">{programs.length}</span>
+            <span className="text-[11px] text-emerald-700 block mt-0.5">Aktif</span>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-            <span className="text-xs text-gray-500 block">Aset Wakaf Dikelola</span>
-            <span className="text-2xl font-black text-[#C5A059] mt-0.5 block">{assets.length}</span>
+            <span className="text-xs text-gray-500 block">Aset Wakaf</span>
+            <span className="text-2xl font-black font-display text-[#C5A059] mt-0.5 block">{assets.length}</span>
             <span className="text-[11px] text-gray-500 block mt-0.5">
-              Total valuasi {formatRupiah(totalAssetValue)}
+              {formatRupiah(totalAssetValue)}
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-            <span className="text-xs text-gray-500 block">Mustahik Terdata</span>
-            <span className="text-2xl font-black text-rose-700 mt-0.5 block">{mustahikList.length}</span>
+            <span className="text-xs text-gray-500 block">Mustahik</span>
+            <span className="text-2xl font-black font-display text-rose-700 mt-0.5 block">{mustahikList.length}</span>
             <span className="text-[11px] text-gray-500 block mt-0.5">
               {mustahikList.filter((m) => m.verification_status === 'TERVERIFIKASI').length} terverifikasi
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-            <span className="text-xs text-gray-500 block">Transaksi Tercatat</span>
-            <span className="text-2xl font-black text-teal-700 mt-0.5 block">{transactions.length}</span>
+            <span className="text-xs text-gray-500 block">Transaksi</span>
+            <span className="text-2xl font-black font-display text-teal-700 mt-0.5 block">{transactions.length}</span>
             <span className="text-[11px] text-emerald-700 block mt-0.5">
               {verifiedTrxCount} lunas • {pendingTrxCount} menunggu
             </span>
@@ -286,12 +276,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         {activeTab === 'programs' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-bold text-[#092820]">Daftar Program Aktif</h2>
-                <p className="text-xs text-gray-500">
-                  Setiap perubahan tersinkronisasi ke halaman publik dan peta GIS
-                </p>
-              </div>
+              <h2 className="text-lg font-bold font-display text-[#092820]">Daftar Program Aktif</h2>
               <div className="relative w-full sm:w-64">
                 <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                 <input
@@ -312,7 +297,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                     <th className="py-3 px-4">Kategori</th>
                     <th className="py-3 px-4">Target Dana</th>
                     <th className="py-3 px-4">Terkumpul</th>
-                    <th className="py-3 px-4">Wilayah &amp; Koordinat</th>
+                    <th className="py-3 px-4">Wilayah</th>
                     <th className="py-3 px-4 text-center">Aksi</th>
                   </tr>
                 </thead>
@@ -392,12 +377,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         {activeTab === 'transactions' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-bold text-[#092820]">Pusat Verifikasi Pembayaran</h2>
-                <p className="text-xs text-gray-500">
-                  Verifikasi transaksi QRIS berdasarkan kecocokan nominal kode unik
-                </p>
-              </div>
+              <h2 className="text-lg font-bold font-display text-[#092820]">Verifikasi Pembayaran</h2>
               <div className="flex items-center space-x-1.5">
                 {(['ALL', 'PENDING', 'VERIFIED'] as const).map((status) => (
                   <button
@@ -410,7 +390,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
-                    {status === 'ALL' ? 'Semua' : status === 'PENDING' ? 'Pending' : 'Terverifikasi'}
+                    {status === 'ALL' ? 'Semua' : status === 'PENDING' ? 'Menunggu' : 'Terverifikasi'}
                   </button>
                 ))}
               </div>
@@ -421,10 +401,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                 <thead className="bg-[#F8FAF9] text-gray-600 font-bold uppercase tracking-wider border-b border-gray-200">
                   <tr>
                     <th className="py-3 px-4">Invoice</th>
-                    <th className="py-3 px-4">Muzaki / Donatur</th>
+                    <th className="py-3 px-4">Donatur</th>
                     <th className="py-3 px-4">Program</th>
                     <th className="py-3 px-4">Pokok</th>
-                    <th className="py-3 px-4">Kode Unik</th>
+                    <th className="py-3 px-4">Kode</th>
                     <th className="py-3 px-4">Total</th>
                     <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-4 text-center">Tindakan</th>
@@ -463,7 +443,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               : 'bg-amber-100 text-amber-800'
                           }`}
                         >
-                          {trx.status === 'VERIFIED' ? 'Terverifikasi' : 'Pending'}
+                          {trx.status === 'VERIFIED' ? 'Terverifikasi' : 'Menunggu'}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -473,7 +453,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                             onClick={() => handleManualVerifyTrx(trx.order_number)}
                             className="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#1B5E4B] text-white hover:bg-[#0F3E32] transition"
                           >
-                            Verifikasi Lunas
+                            Verifikasi
                           </button>
                         ) : (
                           <span className="inline-flex items-center space-x-1 text-emerald-700 font-bold text-[11px]">
@@ -493,22 +473,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         {/* TAB 3: MUSTAHIK */}
         {activeTab === 'mustahik' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-6">
-            <div>
-              <h2 className="text-lg font-bold text-[#092820]">Data Mustahik Penerima Manfaat</h2>
-              <p className="text-xs text-gray-500">
-                Klasifikasi 8 asnaf dengan NIK tersamarkan dan status asesmen lapangan
-              </p>
-            </div>
+            <h2 className="text-lg font-bold font-display text-[#092820]">Data Mustahik</h2>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F8FAF9] text-gray-600 font-bold uppercase tracking-wider border-b border-gray-200">
                   <tr>
-                    <th className="py-3 px-4">Nama &amp; NIK Tersamarkan</th>
+                    <th className="py-3 px-4">Nama &amp; NIK</th>
                     <th className="py-3 px-4">Asnaf</th>
                     <th className="py-3 px-4">Domisili</th>
-                    <th className="py-3 px-4">Bantuan Diterima</th>
-                    <th className="py-3 px-4">Catatan Asesmen</th>
+                    <th className="py-3 px-4">Bantuan</th>
+                    <th className="py-3 px-4">Keterangan</th>
                     <th className="py-3 px-4 text-center">Status</th>
                   </tr>
                 </thead>
@@ -540,7 +515,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
                               : 'bg-amber-100 text-amber-800 hover:bg-amber-200'
                           }`}
-                          title="Klik untuk mengubah status verifikasi"
+                          title="Klik untuk mengubah status"
                         >
                           {m.verification_status}
                         </button>
@@ -553,15 +528,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           </div>
         )}
 
-        {/* TAB 4: DYNAMIC MUZAKI DIRECTORY */}
+        {/* TAB 4: MUZAKI DIRECTORY */}
         {activeTab === 'users' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-6">
-            <div>
-              <h2 className="text-lg font-bold text-[#092820]">Direktori Muzaki &amp; Donatur</h2>
-              <p className="text-xs text-gray-500">
-                Rekapitulasi kontribusi aktif berdasarkan catatan transaksi sistem
-              </p>
-            </div>
+            <h2 className="text-lg font-bold font-display text-[#092820]">Direktori Muzaki</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {muzakiProfiles.map((u) => (
@@ -580,7 +550,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                     {u.email} • {u.phone}
                   </p>
                   <div className="pt-2 border-t border-gray-200 flex justify-between text-xs font-bold text-[#0F3E32] tabular-nums">
-                    <span>Total Terverifikasi</span>
+                    <span>Terverifikasi</span>
                     <span className="font-mono">{formatRupiah(u.total)}</span>
                   </div>
                 </div>
@@ -592,12 +562,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         {/* TAB 5: WAKAF ASSETS */}
         {activeTab === 'assets' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1B5E4B]/10 space-y-6">
-            <div>
-              <h2 className="text-lg font-bold text-[#092820]">Katalog Aset Wakaf Produktif</h2>
-              <p className="text-xs text-gray-500">
-                Pemantauan tanah, bangunan, dan fasilitas produktif di bawah pengelolaan nazhir
-              </p>
-            </div>
+            <h2 className="text-lg font-bold font-display text-[#092820]">Aset Wakaf Produktif</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {assets.map((asset) => (
@@ -610,7 +575,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                       {asset.asset_type}
                     </span>
                     <span className="text-xs font-bold text-emerald-700 tabular-nums">
-                      Progres {asset.progress_percentage}%
+                      {asset.progress_percentage}%
                     </span>
                   </div>
                   <h4 className="font-bold text-base text-[#092820]">{asset.name}</h4>
@@ -623,7 +588,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                       Nazhir: <strong className="text-gray-900">{asset.manager_nazhir}</strong>
                     </div>
                     <div>
-                      Valuasi: <strong className="text-[#0F3E32]">{formatRupiah(asset.estimated_value)}</strong>
+                      Valuasi: <strong className="text-[#0F3E32] font-mono">{formatRupiah(asset.estimated_value)}</strong>
                     </div>
                   </div>
                 </div>
@@ -642,7 +607,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         >
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-xl font-bold text-[#092820] font-serif">
+              <h3 className="text-xl font-bold text-[#092820] font-display tracking-tight">
                 Tambah Program ZISWAF
               </h3>
               <button
@@ -673,7 +638,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
-                    Kategori ZISWAF
+                    Kategori
                   </label>
                   <select
                     value={newCategory}
@@ -727,13 +692,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
 
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
-                  Deskripsi Program
+                  Deskripsi
                 </label>
                 <textarea
                   rows={3}
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  placeholder="Jelaskan tujuan, sasaran penerima manfaat, dan rencana penyaluran..."
+                  placeholder="Tujuan, sasaran mustahik, dan rencana penyaluran"
                   className="w-full px-4 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#1B5E4B]"
                   required
                 />
@@ -757,7 +722,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
 
                 <div>
                   <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
-                    Sasaran Jiwa Mustahik
+                    Sasaran Jiwa
                   </label>
                   <input
                     type="number"

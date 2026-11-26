@@ -9,12 +9,11 @@ import {
   MapPin,
   CheckCircle2,
   Calculator,
-  Sparkles,
   Users,
   Building2,
   Lock,
 } from 'lucide-react';
-import { getStoredPrograms, getStoredAssets, getStoredTransactions } from '../services/dataStore';
+import { getStoredPrograms, getStoredAssets } from '../services/dataStore';
 import { formatRupiah, parsePositiveNumber, getCategoryLabel } from '../utils/format';
 
 const QUICK_INCOME_PRESETS = [8000000, 10000000, 15000000, 25000000];
@@ -22,9 +21,7 @@ const QUICK_INCOME_PRESETS = [8000000, 10000000, 15000000, 25000000];
 export const HomePage: React.FC = () => {
   const programs = getStoredPrograms();
   const assets = getStoredAssets();
-  const transactions = getStoredTransactions();
 
-  // Quick Zakat Penghasilan Calculator
   const [calcMonthlyIncome, setCalcMonthlyIncome] = useState<number>(10000000);
   const goldPricePerGram = 1350000;
   const nisabTahunan = 85 * goldPricePerGram;
@@ -35,7 +32,6 @@ export const HomePage: React.FC = () => {
   const totalCollected = programs.reduce((acc, p) => acc + p.collected_amount, 0);
   const totalBeneficiaries = programs.reduce((acc, p) => acc + p.beneficiary_count, 0);
   const totalAssetValue = assets.reduce((acc, a) => acc + a.estimated_value, 0);
-  const verifiedTrxCount = transactions.filter((t) => t.status === 'VERIFIED').length;
 
   return (
     <div className="space-y-16 pb-20">
@@ -49,17 +45,12 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Hero Left */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/30 text-xs font-semibold text-[#D4AF37] backdrop-blur-sm">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>ZISWAF for a Better Era</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black font-serif tracking-tight leading-[1.12] text-[#FAF5E8]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold font-display tracking-tight leading-[1.14] text-[#FAF5E8]">
                 Kelola Zakat, Infak &amp; Wakaf secara Terintegrasi
               </h1>
 
-              <p className="text-base sm:text-lg text-[#CDE1D9] font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Menghubungkan muzaki, mustahik terverifikasi, transaksi real-time, dan aset wakaf produktif dalam satu ekosistem yang <strong>terintegrasi, transparan, dan terpercaya</strong>.
+              <p className="text-base sm:text-lg text-[#CDE1D9] font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Menghubungkan muzaki, mustahik, transaksi real-time, dan aset wakaf produktif dalam satu platform akuntabel.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
@@ -80,15 +71,14 @@ export const HomePage: React.FC = () => {
                 </Link>
               </div>
 
-              {/* Assurance Pillars */}
-              <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-[#A3C9BC]">
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-[#A3C9BC]">
                 <span className="flex items-center space-x-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Sesuai Fatwa DSN-MUI</span>
+                  <span>Kepatuhan DSN-MUI</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Lock className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Audit Publik Terbuka</span>
+                  <span>Audit Terbuka</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
@@ -100,19 +90,16 @@ export const HomePage: React.FC = () => {
             {/* Hero Right: Quick Zakat Calculator */}
             <div className="lg:col-span-5">
               <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-white/20 text-[#111827] space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#E8F3EE] flex items-center justify-center text-[#1B5E4B]">
-                      <Calculator className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-sm text-[#092820]">Kalkulator Zakat Profesi</h3>
-                      <p className="text-[11px] text-gray-500">Estimasi kewajiban zakat bulanan (2,5%)</p>
-                    </div>
+                <div className="flex items-center space-x-3 pb-3 border-b border-gray-100">
+                  <div className="w-9 h-9 rounded-xl bg-[#E8F3EE] flex items-center justify-center text-[#1B5E4B] flex-shrink-0">
+                    <Calculator className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold bg-[#E8F3EE] text-[#1B5E4B] px-2.5 py-1 rounded-full uppercase">
-                    Nisab 85g Emas
-                  </span>
+                  <div>
+                    <h3 className="font-bold text-sm text-[#092820] font-display">Kalkulator Zakat Profesi</h3>
+                    <p className="text-[11px] text-gray-500 tabular-nums">
+                      Nisab bulanan {formatRupiah(nisabBulanan)} (85g emas)
+                    </p>
+                  </div>
                 </div>
 
                 <div className="space-y-2.5">
@@ -134,7 +121,6 @@ export const HomePage: React.FC = () => {
                       className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-gray-900 tabular-nums focus:ring-2 focus:ring-[#1B5E4B] focus:border-[#1B5E4B]"
                     />
                   </div>
-                  {/* Quick income presets */}
                   <div className="grid grid-cols-4 gap-1.5">
                     {QUICK_INCOME_PRESETS.map((preset) => (
                       <button
@@ -151,14 +137,11 @@ export const HomePage: React.FC = () => {
                       </button>
                     ))}
                   </div>
-                  <p className="text-[11px] text-gray-500 tabular-nums">
-                    Nisab bulanan: <strong>{formatRupiah(nisabBulanan)}</strong> (acuan emas Rp 1,35 jt/gr)
-                  </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#F3FAF6] border border-[#1B5E4B]/15 space-y-2">
                   <div className="flex justify-between text-xs text-gray-600">
-                    <span>Status Kewajiban</span>
+                    <span>Status</span>
                     <span className={`font-bold ${isWajibZakat ? 'text-[#1B5E4B]' : 'text-amber-700'}`}>
                       {isWajibZakat ? 'Wajib Zakat (2,5%)' : 'Belum Wajib Zakat'}
                     </span>
@@ -202,13 +185,13 @@ export const HomePage: React.FC = () => {
             </div>
             <div>
               <span className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider block">
-                Total Dana Terhimpun
+                Dana Terhimpun
               </span>
-              <span className="text-2xl font-black text-[#092820] tabular-nums block mt-0.5">
+              <span className="text-2xl font-black text-[#092820] font-display tabular-nums block mt-0.5">
                 {formatRupiah(totalCollected)}
               </span>
               <span className="text-[11px] text-emerald-700 font-medium block mt-0.5">
-                Dari {programs.length} program • {verifiedTrxCount} transaksi terverifikasi
+                {programs.length} program aktif
               </span>
             </div>
           </div>
@@ -221,11 +204,11 @@ export const HomePage: React.FC = () => {
               <span className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider block">
                 Valuasi Aset Wakaf
               </span>
-              <span className="text-2xl font-black text-[#092820] tabular-nums block mt-0.5">
+              <span className="text-2xl font-black text-[#092820] font-display tabular-nums block mt-0.5">
                 {formatRupiah(totalAssetValue)}
               </span>
               <span className="text-[11px] text-amber-800 font-medium block mt-0.5">
-                {assets.length} aset wakaf produktif terdata
+                {assets.length} aset produktif
               </span>
             </div>
           </div>
@@ -238,28 +221,25 @@ export const HomePage: React.FC = () => {
               <span className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider block">
                 Penerima Manfaat
               </span>
-              <span className="text-2xl font-black text-[#092820] tabular-nums block mt-0.5">
+              <span className="text-2xl font-black text-[#092820] font-display tabular-nums block mt-0.5">
                 {totalBeneficiaries.toLocaleString('id-ID')} Jiwa
               </span>
               <span className="text-[11px] text-teal-700 font-medium block mt-0.5">
-                Distribusi lintas 8 golongan asnaf
+                8 golongan asnaf
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. LIMA PILAR EKOSISTEM */}
+      {/* 3. EKOSISTEM */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#1B5E4B]">
-            Arsitektur Ekosistem
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-serif">
-            Lima Pilar Pengelolaan ZISWAF Digital
+        <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-display tracking-tight">
+            Alur Pengelolaan Terpadu
           </h2>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            Alur terpadu dari perhitungan kewajiban, pembayaran QRIS otomatis, hingga pemantauan distribusi berbasis peta.
+          <p className="text-sm text-gray-600">
+            Dari perhitungan kewajiban syariah hingga pelaporan distribusi berbasis peta.
           </p>
         </div>
 
@@ -267,31 +247,31 @@ export const HomePage: React.FC = () => {
           {[
             {
               title: 'Portal Muzaki',
-              desc: 'Kalkulasi nisab syariah otomatis dan bukti setor digital terarsip.',
+              desc: 'Kalkulasi nisab dan arsip bukti setor digital.',
               icon: Coins,
               color: 'text-[#1B5E4B]',
             },
             {
               title: 'Data Mustahik',
-              desc: 'Verifikasi penerima berbasis 8 asnaf dengan perlindungan privasi NIK.',
+              desc: 'Verifikasi penerima berbasis 8 asnaf dengan privasi NIK.',
               icon: Users,
               color: 'text-teal-700',
             },
             {
               title: 'Aset Wakaf',
-              desc: 'Pantauan progres pembangunan fisik serta imbal hasil wakaf produktif.',
+              desc: 'Pantauan progres fisik serta imbal hasil produktif.',
               icon: Landmark,
               color: 'text-amber-700',
             },
             {
               title: 'Verifikasi QRIS',
-              desc: 'Rekonsiliasi pembayaran instan melalui kode verifikasi unik 3 digit.',
-              icon: Sparkles,
+              desc: 'Rekonsiliasi pembayaran lewat kode verifikasi unik.',
+              icon: CheckCircle2,
               color: 'text-[#1B5E4B]',
             },
             {
               title: 'Audit Geospasial',
-              desc: 'Pelacakan invoice terbuka dan pemetaan sebaran distribusi di GIS.',
+              desc: 'Pelacakan invoice dan peta sebaran penyaluran.',
               icon: ShieldCheck,
               color: 'text-[#0F3E32]',
             },
@@ -318,14 +298,9 @@ export const HomePage: React.FC = () => {
       {/* 4. PROGRAM PRIORITAS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#1B5E4B]">
-              Program Prioritas
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-serif mt-1">
-              Salurkan Kebaikan Hari Ini
-            </h2>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#092820] font-display tracking-tight">
+            Program Penyaluran Prioritas
+          </h2>
           <Link
             to="/zakat"
             className="text-xs font-bold text-[#1B5E4B] hover:text-[#0F3E32] inline-flex items-center space-x-1"

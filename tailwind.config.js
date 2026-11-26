@@ -9,27 +9,28 @@ export default {
       colors: {
         zifora: {
           dark: '#092820',
-          base: '#0F3E32',      // Deep Forest Emerald (Warna primer berkelas)
-          jade: '#1B5E4B',      // Rich Jade Green
-          light: '#2D7D67',     // Lighter emerald for hovers
+          base: '#0F3E32',
+          jade: '#1B5E4B',
+          light: '#2D7D67',
           soft: '#4E9B84',
-          mint: '#E8F3EE',      // Soft Mint Whisper untuk background bersih
+          mint: '#E8F3EE',
           mintLight: '#F3FAF6',
-          gold: '#D4AF37',      // Royal Islamic Gold
+          gold: '#D4AF37',
           goldWarm: '#C5A059',
           goldSoft: '#FAF5E8',
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['Sora', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'zifora': '0 10px 30px -5px rgba(15, 62, 50, 0.08), 0 4px 6px -2px rgba(15, 62, 50, 0.04)',
-        'zifora-lg': '0 20px 40px -10px rgba(15, 62, 50, 0.14)',
+        'zifora': '0 10px 30px -5px rgba(15, 62, 50, 0.07), 0 4px 6px -2px rgba(15, 62, 50, 0.03)',
+        'zifora-lg': '0 20px 40px -10px rgba(15, 62, 50, 0.12)',
         'glass': '0 8px 32px 0 rgba(15, 62, 50, 0.06)',
       }
     },
   },
   plugins: [],
-}
+};

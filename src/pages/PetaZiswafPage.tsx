@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Layers, ArrowRight, Search, X } from 'lucide-react';
+import { MapPin, ArrowRight, Search, X } from 'lucide-react';
 import { getStoredPrograms, getStoredAssets, getStoredMustahik } from '../services/dataStore';
 import { ZiswafMap, MapPoint } from '../components/map/ZiswafMap';
 import {
@@ -77,7 +77,7 @@ export const PetaZiswafPage: React.FC = () => {
         location: `${m.city}, ${m.province}`,
         latitude: m.latitude,
         longitude: m.longitude,
-        amountLabel: `Bantuan Diterima: ${formatRupiah(m.assistance_received_amount)}`,
+        amountLabel: `Bantuan: ${formatRupiah(m.assistance_received_amount)}`,
         asnaf: m.asnaf_category,
       })),
     ],
@@ -107,18 +107,14 @@ export const PetaZiswafPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7F9F8] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Banner */}
-        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-8 sm:p-10 shadow-zifora-lg relative overflow-hidden">
-          <div className="relative z-10 max-w-3xl space-y-3">
-            <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-[#D4AF37] text-xs font-semibold">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Sistem Informasi Geografis (GIS)</span>
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black font-serif text-[#FAF5E8] tracking-tight">
+        {/* Compact Header */}
+        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-9 shadow-zifora-lg">
+          <div className="max-w-2xl space-y-2">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FAF5E8] tracking-tight">
               Peta Sebaran Zakat, Wakaf, Infak &amp; Mustahik
             </h1>
             <p className="text-sm text-[#CDE1D9] leading-relaxed">
-              Pantau lokasi fisik aset wakaf produktif, titik program penyaluran aktif, dan persebaran penerima manfaat terverifikasi di Indonesia secara interaktif.
+              Lokasi fisik aset wakaf produktif, titik penyaluran aktif, dan persebaran penerima manfaat terverifikasi.
             </p>
           </div>
         </div>
@@ -128,11 +124,11 @@ export const PetaZiswafPage: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {[
-                { id: 'ALL', label: `Semua Titik (${points.length})`, dot: null },
+                { id: 'ALL', label: `Semua (${points.length})`, dot: null },
                 { id: 'zakat', label: 'Zakat', dot: TYPE_DOT_COLORS.zakat },
                 { id: 'wakaf', label: 'Aset Wakaf', dot: TYPE_DOT_COLORS.wakaf },
                 { id: 'infak_sedekah', label: 'Infak & Sedekah', dot: TYPE_DOT_COLORS.infak_sedekah },
-                { id: 'mustahik', label: 'Mustahik (8 Asnaf)', dot: TYPE_DOT_COLORS.mustahik },
+                { id: 'mustahik', label: 'Mustahik', dot: TYPE_DOT_COLORS.mustahik },
               ].map((btn) => {
                 const active = filter === btn.id;
                 return (
@@ -165,7 +161,7 @@ export const PetaZiswafPage: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari lokasi, kota, atau nama..."
+                placeholder="Cari lokasi atau program..."
                 className="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#1B5E4B] focus:border-[#1B5E4B]"
               />
             </div>
@@ -174,14 +170,10 @@ export const PetaZiswafPage: React.FC = () => {
 
         {/* Map & Directory */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          {/* Interactive Leaflet Map */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-5 shadow-zifora-lg border border-[#1B5E4B]/10 space-y-3.5">
-            <div className="flex items-center justify-between text-xs text-gray-500 px-1">
+          <div className="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-5 shadow-zifora-lg border border-[#1B5E4B]/10 space-y-3">
+            <div className="flex items-center justify-between text-xs px-1">
               <span className="font-semibold text-[#092820] tabular-nums">
-                Menampilkan {filteredPoints.length} titik sebaran aktif
-              </span>
-              <span className="text-[11px] text-[#1B5E4B] font-medium">
-                Klik pin peta atau daftar untuk melihat detail
+                {filteredPoints.length} titik lokasi aktif
               </span>
             </div>
 
@@ -194,14 +186,13 @@ export const PetaZiswafPage: React.FC = () => {
 
               {/* Compact Legend Overlay */}
               <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-[#1B5E4B]/15 shadow-md text-[11px] space-y-1.5 z-20">
-                <span className="font-bold text-[#092820] block">Legenda Sebaran</span>
                 <div className="flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#1B5E4B]" />
-                  <span>Program Zakat</span>
+                  <span>Zakat</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />
-                  <span>Aset Fisik Wakaf</span>
+                  <span>Wakaf</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-teal-600" />
@@ -209,11 +200,10 @@ export const PetaZiswafPage: React.FC = () => {
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
-                  <span>Mustahik Terverifikasi</span>
+                  <span>Mustahik</span>
                 </div>
               </div>
 
-              {/* Selected Point Detail Overlay */}
               {selectedPoint && selectedCheckout && (
                 <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 bg-white/95 backdrop-blur-md p-5 rounded-2xl border border-[#1B5E4B]/25 shadow-2xl z-30 animate-fadeIn">
                   <div className="flex items-start justify-between">
@@ -252,7 +242,7 @@ export const PetaZiswafPage: React.FC = () => {
                       <span className="font-semibold text-gray-900 text-right">{selectedPoint.location}</span>
                     </div>
                     <div className="flex justify-between gap-2 tabular-nums">
-                      <span className="text-gray-600">Status Dana</span>
+                      <span className="text-gray-600">Realisasi</span>
                       <span className="font-bold text-[#1B5E4B] text-right">{selectedPoint.amountLabel}</span>
                     </div>
                   </div>
@@ -266,8 +256,8 @@ export const PetaZiswafPage: React.FC = () => {
                         {selectedPoint.type === 'mustahik'
                           ? 'Dukung Program Wilayah Ini'
                           : selectedPoint.type === 'wakaf'
-                            ? 'Tunaikan Wakaf untuk Aset Ini'
-                            : 'Salurkan Bantuan Sekarang'}
+                            ? 'Tunaikan Wakaf Aset Ini'
+                            : 'Salurkan Bantuan'}
                       </span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -277,17 +267,16 @@ export const PetaZiswafPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Directory List */}
           <div className="lg:col-span-4">
             <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-zifora border border-[#1B5E4B]/10">
-              <h3 className="text-base font-bold text-[#092820] mb-3.5">
-                Daftar Titik Penyaluran &amp; Aset
+              <h3 className="text-base font-bold font-display text-[#092820] mb-3.5">
+                Daftar Titik Sebaran
               </h3>
 
               <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
                 {filteredPoints.length === 0 ? (
                   <p className="text-xs text-gray-500 py-8 text-center">
-                    Tidak ditemukan titik yang sesuai dengan filter atau kata kunci pencarian.
+                    Data tidak ditemukan.
                   </p>
                 ) : (
                   filteredPoints.map((pt) => {

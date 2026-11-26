@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Coins, ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { getStoredPrograms } from '../services/dataStore';
 import { formatRupiah, parsePositiveNumber } from '../utils/format';
 
@@ -19,7 +19,6 @@ export const ZakatPage: React.FC = () => {
     zakatPrograms[0]?.id || 'prog-zakat-1'
   );
 
-  // Input States
   const [income, setIncome] = useState<number>(12000000);
   const [otherIncome, setOtherIncome] = useState<number>(0);
   const [expenses, setExpenses] = useState<number>(2000000);
@@ -44,7 +43,7 @@ export const ZakatPage: React.FC = () => {
           nisab: NISAB_BULANAN,
           due: isWajib ? netIncome * 0.025 : 0,
           desc: isWajib
-            ? 'Wajib zakat profesi (2,5% dari penghasilan bersih bulanan)'
+            ? 'Wajib zakat profesi (2,5% penghasilan bersih bulanan)'
             : 'Belum mencapai nisab bulanan; dianjurkan menyalurkan infak',
         };
       }
@@ -57,8 +56,8 @@ export const ZakatPage: React.FC = () => {
           nisab: NISAB_TAHUNAN,
           due: isWajib ? goldVal * 0.025 : 0,
           desc: isWajib
-            ? 'Wajib zakat emas (2,5% per tahun setelah mencapai haul 1 tahun)'
-            : 'Kepemilikan emas belum mencapai batas nisab 85 gram',
+            ? 'Wajib zakat emas (2,5% per tahun setelah haul 1 tahun)'
+            : 'Kepemilikan emas belum mencapai nisab 85 gram',
         };
       }
       case 'tabungan': {
@@ -69,7 +68,7 @@ export const ZakatPage: React.FC = () => {
           nisab: NISAB_TAHUNAN,
           due: isWajib ? savingsAmount * 0.025 : 0,
           desc: isWajib
-            ? 'Wajib zakat simpanan/tabungan (2,5% per tahun)'
+            ? 'Wajib zakat simpanan (2,5% per tahun)'
             : 'Saldo simpanan belum mencapai nisab setara 85 gram emas',
         };
       }
@@ -82,8 +81,8 @@ export const ZakatPage: React.FC = () => {
           nisab: NISAB_TAHUNAN,
           due: isWajib ? netTrade * 0.025 : 0,
           desc: isWajib
-            ? 'Wajib zakat perniagaan (2,5% atas modal berputar bersih)'
-            : 'Aset usaha bersih belum mencapai batas nisab tahunan',
+            ? 'Wajib zakat perniagaan (2,5% aset lancar bersih)'
+            : 'Aset usaha bersih belum mencapai nisab tahunan',
         };
       }
       case 'fitrah': {
@@ -93,7 +92,7 @@ export const ZakatPage: React.FC = () => {
           totalBase: totalFitrah,
           nisab: 0,
           due: totalFitrah,
-          desc: `Kewajiban zakat fitrah untuk ${fitrahSouls} jiwa`,
+          desc: `Zakat fitrah untuk ${fitrahSouls} jiwa`,
         };
       }
     }
@@ -107,26 +106,21 @@ export const ZakatPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F9F8] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
-        {/* Banner */}
-        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-8 sm:p-11 shadow-zifora-lg relative overflow-hidden">
-          <div className="max-w-3xl space-y-3.5 relative z-10">
-            <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-[#D4AF37] text-xs font-semibold">
-              <Coins className="w-3.5 h-3.5" />
-              <span>Kalkulator & Penyaluran Zakat</span>
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black font-serif text-[#FAF5E8] tracking-tight">
-              Hitung & Tunaikan Zakat Sesuai Nisab
+      <div className="max-w-7xl mx-auto space-y-9">
+        {/* Compact Header */}
+        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-10 shadow-zifora-lg">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FAF5E8] tracking-tight">
+              Kalkulator &amp; Penyaluran Zakat
             </h1>
-            <p className="text-sm sm:text-base text-[#CDE1D9] leading-relaxed">
-              Perhitungan otomatis mengikuti acuan harga emas terkini (Rp 1.350.000/gram) dan disalurkan langsung kepada 8 golongan asnaf terverifikasi.
+            <p className="text-sm text-[#CDE1D9] leading-relaxed">
+              Perhitungan otomatis sesuai nisab emas terkini ({formatRupiah(GOLD_PRICE_PER_GRAM)}/gr) untuk 8 golongan asnaf.
             </p>
           </div>
         </div>
 
         {/* Interactive Calculator */}
         <div className="bg-white rounded-3xl shadow-zifora-lg border border-[#1B5E4B]/10 overflow-hidden">
-          {/* Tabs */}
           <div className="flex border-b border-gray-100 overflow-x-auto bg-[#F8FAF9]">
             {[
               { id: 'penghasilan', label: 'Zakat Penghasilan' },
@@ -150,8 +144,7 @@ export const ZakatPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Inputs */}
+          <div className="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
               {activeTab === 'penghasilan' && (
                 <div className="space-y-4 animate-fadeIn">
@@ -174,7 +167,7 @@ export const ZakatPage: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                      Bonus / Pendapatan Lainnya (Bulanan)
+                      Pendapatan Tambahan (Bulanan)
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-2.5 text-sm font-bold text-gray-400">Rp</span>
@@ -191,7 +184,7 @@ export const ZakatPage: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                      Pengeluaran Pokok / Cicilan Jatuh Tempo (Opsional)
+                      Pengeluaran Pokok Bulanan (Opsional)
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-2.5 text-sm font-bold text-gray-400">Rp</span>
@@ -223,7 +216,7 @@ export const ZakatPage: React.FC = () => {
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
                     />
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
-                      Nisab emas adalah 85 gram tersimpan minimal 1 tahun (haul), acuan nilai {formatRupiah(GOLD_PRICE_PER_GRAM)}/gram.
+                      Nisab 85 gram emas (haul 1 tahun).
                     </p>
                   </div>
                 </div>
@@ -247,7 +240,7 @@ export const ZakatPage: React.FC = () => {
                       />
                     </div>
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
-                      Wajib zakat 2,5% jika saldo mengendap 1 tahun mencapai nisab {formatRupiah(NISAB_TAHUNAN)}.
+                      Nisab tahunan: {formatRupiah(NISAB_TAHUNAN)}.
                     </p>
                   </div>
                 </div>
@@ -257,7 +250,7 @@ export const ZakatPage: React.FC = () => {
                 <div className="space-y-4 animate-fadeIn">
                   <div>
                     <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                      Nilai Stok Barang & Modal Lancar
+                      Nilai Stok &amp; Modal Lancar
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-2.5 text-sm font-bold text-gray-400">Rp</span>
@@ -289,7 +282,7 @@ export const ZakatPage: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                      Kewajiban / Utang Jatuh Tempo
+                      Utang Jatuh Tempo
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-2.5 text-sm font-bold text-gray-400">Rp</span>
@@ -321,34 +314,31 @@ export const ZakatPage: React.FC = () => {
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
                     />
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
-                      Standar zakat fitrah: {formatRupiah(FITRAH_PER_SOUL)} per jiwa (setara 2,5 kg beras kualitas baik).
+                      Tarif standar: {formatRupiah(FITRAH_PER_SOUL)} per jiwa.
                     </p>
                   </div>
                 </div>
               )}
 
-              {/* Akad Niat Zakat */}
-              <div className="p-4 bg-[#F3FAF6] rounded-2xl border border-[#1B5E4B]/15 space-y-1.5">
+              {/* Akad Niat */}
+              <div className="p-4 bg-[#F3FAF6] rounded-2xl border border-[#1B5E4B]/15 space-y-1">
                 <span className="text-xs font-bold text-[#092820] flex items-center space-x-1.5">
                   <BookOpen className="w-4 h-4 text-[#1B5E4B]" />
                   <span>Niat Menunaikan Zakat</span>
                 </span>
-                <p className="text-xs font-serif italic text-gray-800">
+                <p className="text-xs italic text-gray-800">
                   “Nawaitu an ukhrija zakaata maali fardhan lillaahi ta’aala.”
                 </p>
                 <p className="text-[11px] text-gray-500">
-                  Artinya: Aku berniat mengeluarkan zakat hartaku fardu karena Allah Ta’ala.
+                  Artinya: Saya berniat mengeluarkan zakat harta fardu karena Allah Ta’ala.
                 </p>
               </div>
             </div>
 
-            {/* Result Summary */}
+            {/* Result Panel */}
             <div className="lg:col-span-5 bg-[#0F3E32] text-white p-6 sm:p-8 rounded-3xl space-y-5 shadow-xl">
               <div>
-                <span className="text-[11px] text-[#D4AF37] font-bold uppercase tracking-widest block mb-1">
-                  Ringkasan Perhitungan
-                </span>
-                <h3 className="text-2xl font-extrabold text-[#FAF5E8]">
+                <h3 className="text-2xl font-extrabold font-display text-[#FAF5E8]">
                   {result.isWajib ? 'Wajib Zakat' : 'Belum Wajib Zakat'}
                 </h3>
                 <p className="text-xs text-[#CDE1D9] mt-1 leading-relaxed">{result.desc}</p>
@@ -366,7 +356,7 @@ export const ZakatPage: React.FC = () => {
                   <span className="font-mono font-semibold">{formatRupiah(result.totalBase)}</span>
                 </div>
                 <div className="flex justify-between items-baseline pt-3 border-t border-white/15">
-                  <span className="text-sm font-bold text-white">Kewajiban Zakat</span>
+                  <span className="text-sm font-bold text-white">Nominal Zakat</span>
                   <span className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37] font-mono">
                     {formatRupiah(result.due)}
                   </span>
@@ -376,7 +366,7 @@ export const ZakatPage: React.FC = () => {
               {hasDue && zakatPrograms.length > 0 && (
                 <div>
                   <label className="block text-[11px] font-semibold text-[#CDE1D9] mb-1.5">
-                    Pilih Program Penyaluran Tujuan
+                    Program Penyaluran Tujuan
                   </label>
                   <select
                     value={selectedProgramId}
@@ -408,15 +398,10 @@ export const ZakatPage: React.FC = () => {
         </div>
 
         {/* Zakat Programs */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-2xl font-bold text-[#092820] font-serif">
-              Program Penyaluran Zakat
-            </h2>
-            <p className="text-xs text-gray-500 mt-1">
-              Penyaluran terarah untuk asnaf mustahik terverifikasi
-            </p>
-          </div>
+        <div className="space-y-5">
+          <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+            Program Penyaluran Zakat
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {zakatPrograms.map((prog) => {
@@ -454,7 +439,7 @@ export const ZakatPage: React.FC = () => {
                         to={`/checkout?programId=${prog.id}&type=zakat`}
                         className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1B5E4B] text-white hover:bg-[#0F3E32] transition"
                       >
-                        Salurkan Zakat
+                        Salurkan
                       </Link>
                     </div>
                   </div>

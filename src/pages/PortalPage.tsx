@@ -24,11 +24,11 @@ export const PortalPage: React.FC = () => {
             <LogIn className="w-7 h-7" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#092820] font-serif">
-              Akses Portal Diperlukan
+            <h1 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+              Sesi Diperlukan
             </h1>
             <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
-              Silakan masuk menggunakan akun Muzaki atau Pengelola untuk melihat riwayat transaksi maupun panel administrasi ZIFORA.
+              Masuk untuk melihat riwayat transaksi atau panel pengelola ZIFORA.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export const PortalPage: React.FC = () => {
             to="/login"
             className="w-full py-3 px-4 rounded-xl text-xs font-bold bg-[#1B5E4B] hover:bg-[#0F3E32] text-white shadow-sm transition flex items-center justify-center space-x-2"
           >
-            <span>Masuk ke Akun</span>
+            <span>Masuk</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

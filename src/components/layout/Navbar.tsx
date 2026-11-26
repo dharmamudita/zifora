@@ -86,25 +86,20 @@ export const Navbar: React.FC = () => {
     <header className="no-print fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
       <div className="max-w-6xl mx-auto pointer-events-auto">
         <div
-          className="relative rounded-full px-4 sm:px-5 py-2 transition-all duration-300 border border-[#D4AF37]/25 shadow-xl shadow-[#092820]/20 backdrop-blur-xl"
-          style={{ backgroundColor: 'rgba(9, 40, 32, 0.94)' }}
+          className="relative rounded-full px-4 sm:px-5 py-2 transition-all duration-300 border border-[#D4AF37]/25 shadow-lg shadow-[#092820]/15 backdrop-blur-xl"
+          style={{ backgroundColor: 'rgba(9, 40, 32, 0.95)' }}
         >
           <div className="flex items-center justify-between gap-3">
             {/* Brand Lockup */}
             <Link to="/" className="flex items-center space-x-2.5 group flex-shrink-0">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#1B5E4B] to-[#D4AF37] p-[1.5px] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 <div className="w-full h-full bg-[#092820] rounded-full flex items-center justify-center">
-                  <span className="text-sm font-bold text-[#D4AF37] font-serif">Z</span>
+                  <span className="text-sm font-extrabold text-[#D4AF37] font-display">Z</span>
                 </div>
               </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
-                  ZIFORA
-                </span>
-                <span className="text-[9px] text-[#D4AF37]/90 tracking-[0.14em] font-semibold uppercase mt-0.5">
-                  ZISWAF Platform
-                </span>
-              </div>
+              <span className="text-base sm:text-lg font-extrabold tracking-tight text-white font-display">
+                ZIFORA
+              </span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -175,7 +170,7 @@ export const Navbar: React.FC = () => {
 
                   {accountDropdownOpen && (
                     <div
-                      className="absolute right-0 mt-3 w-72 border border-[#1B5E4B] shadow-2xl rounded-2xl p-4 text-white space-y-3 z-50 animate-fadeIn backdrop-blur-2xl"
+                      className="absolute right-0 mt-3 w-68 border border-[#1B5E4B] shadow-2xl rounded-2xl p-4 text-white space-y-3 z-50 animate-fadeIn backdrop-blur-2xl"
                       style={{ backgroundColor: '#092820' }}
                     >
                       <div className="flex items-center space-x-3 pb-3 border-b border-[#1B5E4B]/60">
@@ -185,9 +180,6 @@ export const Navbar: React.FC = () => {
                         <div className="flex-1 overflow-hidden">
                           <h4 className="text-xs font-bold text-white truncate">{currentUser.name}</h4>
                           <p className="text-[11px] text-[#A3C9BC] truncate">{currentUser.email}</p>
-                          <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-[#1B5E4B] text-[#D4AF37]">
-                            {currentUser.role === 'admin' ? 'Pengelola / Admin' : 'Portal Muzaki'}
-                          </span>
                         </div>
                       </div>
 
@@ -198,23 +190,19 @@ export const Navbar: React.FC = () => {
                       >
                         <span className="flex items-center space-x-2">
                           <UserCircle className="w-4 h-4 text-[#D4AF37]" />
-                          <span>Buka Portal {currentUser.role === 'admin' ? 'Admin' : 'Muzaki'}</span>
+                          <span>{currentUser.role === 'admin' ? 'Dashboard Admin' : 'Portal Muzaki'}</span>
                         </span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
 
-                      <div className="pt-2 border-t border-[#1B5E4B]/50">
-                        <button
-                          type="button"
-                          onClick={handleLogout}
-                          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-rose-300 hover:bg-rose-950/50 border border-rose-900/50 text-left text-xs transition"
-                        >
-                          <span className="flex items-center space-x-2">
-                            <LogOut className="w-3.5 h-3.5 text-rose-400" />
-                            <span>Keluar Sesi</span>
-                          </span>
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-rose-300 hover:bg-rose-950/50 border border-rose-900/50 text-left text-xs transition"
+                      >
+                        <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                        <span>Keluar</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -272,7 +260,7 @@ export const Navbar: React.FC = () => {
             {currentUser ? (
               <div className="flex items-center justify-between px-2 pb-2 border-b border-[#1B5E4B]/50">
                 <span className="text-xs text-[#A3C9BC] truncate pr-2">
-                  Akun: <strong className="text-white">{currentUser.name}</strong>
+                  <strong className="text-white">{currentUser.name}</strong>
                 </span>
                 <span className="text-[10px] uppercase font-bold text-[#D4AF37] bg-[#1B5E4B] px-2 py-0.5 rounded-full">
                   {currentUser.role}
@@ -287,7 +275,7 @@ export const Navbar: React.FC = () => {
                     className="w-full py-2 px-3 rounded-xl bg-[#1B5E4B] text-white text-xs font-bold flex items-center justify-center space-x-2"
                   >
                     <LogIn className="w-4 h-4 text-[#D4AF37]" />
-                    <span>Masuk Portal ZIFORA</span>
+                    <span>Masuk</span>
                   </Link>
                 </div>
               )
@@ -318,7 +306,7 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileMenuPath(null)}
                   className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#1B5E4B] text-xs font-bold text-white"
                 >
-                  <span>Buka Portal ({currentUser.role})</span>
+                  <span>{currentUser.role === 'admin' ? 'Dashboard Admin' : 'Portal Muzaki'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <button
@@ -329,7 +317,7 @@ export const Navbar: React.FC = () => {
                   }}
                   className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-rose-300 bg-rose-950/40 border border-rose-900/60"
                 >
-                  <span>Keluar Sesi</span>
+                  <span>Keluar</span>
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
               </div>
