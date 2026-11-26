@@ -357,6 +357,16 @@ export function getStoredMustahik(): Mustahik[] {
   }
 }
 
+export function updateMustahikStatus(
+  id: string,
+  verificationStatus: Mustahik['verification_status']
+): void {
+  const list = getStoredMustahik().map((m) =>
+    m.id === id ? { ...m, verification_status: verificationStatus } : m
+  );
+  localStorage.setItem(STORAGE_KEYS.MUSTAHIK, JSON.stringify(list));
+}
+
 export function getStoredTransactions(): Transaction[] {
   const data = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
   if (!data) {
@@ -394,6 +404,45 @@ export function verifyTransaction(orderNumber: string): Transaction | null {
     return trx;
   }
   return null;
+}
+
+export function generateOrderNumber(): string {
+  const now = new Date();
+  return `ZFR-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}-${Math.floor(
+    1000 + Math.random() * 9000
+  )}`;
+}
+
+export function buildNewTransaction(params: {
+  orderNumber: string;
+  program: Program;
+  donorName: string;
+  donorEmail: string;
+  donorPhone: string;
+  baseAmount: number;
+  uniqueCode: number;
+  totalAmount: number;
+  notes: string;
+  isAnonymous: boolean;
+}): Transaction {
+  return {
+    id: `trx-${Date.now()}`,
+    order_number: params.orderNumber,
+    program_id: params.program.id,
+    program_title: params.program.title,
+    program_type: params.program.category,
+    donor_name: params.isAnonymous ? 'Hamba Allah' : params.donorName.trim() || 'Donatur ZIFORA',
+    donor_email: params.donorEmail.trim() || 'donatur@zifora.org',
+    donor_phone: params.donorPhone.trim() || '08123456789',
+    base_amount: params.baseAmount,
+    unique_code: params.uniqueCode,
+    total_amount: params.totalAmount,
+    payment_method: 'QRIS_DANA',
+    status: 'PENDING',
+    notes: params.notes.trim(),
+    is_anonymous: params.isAnonymous,
+    created_at: new Date().toISOString(),
+  };
 }
 
 /**

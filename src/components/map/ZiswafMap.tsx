@@ -1,0 +1,142 @@
+import React, { useEffect, useRef } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { getCategoryLabel } from '../../utils/format';
+
+export interface MapPoint {
+  id: string;
+  type: 'zakat' | 'wakaf' | 'infak_sedekah' | 'mustahik';
+  title: string;
+  subtitle: string;
+  location: string;
+  latitude: number;
+  longitude: number;
+  amountLabel: string;
+  imageUrl?: string;
+  beneficiaries?: number;
+  asnaf?: string;
+}
+
+interface ZiswafMapProps {
+  points: MapPoint[];
+  selectedPoint: MapPoint | null;
+  onSelectPoint: (pt: MapPoint) => void;
+}
+
+const MARKER_COLORS: Record<MapPoint['type'], { fill: string; ring: string }> = {
+  zakat: { fill: '#1B5E4B', ring: 'rgba(27, 94, 75, 0.28)' },
+  wakaf: { fill: '#C5A059', ring: 'rgba(197, 160, 89, 0.34)' },
+  infak_sedekah: { fill: '#0F766E', ring: 'rgba(15, 118, 110, 0.28)' },
+  mustahik: { fill: '#BE123C', ring: 'rgba(190, 18, 60, 0.26)' },
+};
+
+function createMarkerIcon(type: MapPoint['type'], isSelected: boolean): L.DivIcon {
+  const palette = MARKER_COLORS[type];
+  const size = isSelected ? 30 : 22;
+  const ringStyle = isSelected ? `box-shadow: 0 0 0 6px ${palette.ring};` : `box-shadow: 0 3px 10px rgba(0,0,0,0.28);`;
+
+  return L.divIcon({
+    className: 'zifora-marker-wrapper',
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    html: `<div style="
+      width:${size}px;
+      height:${size}px;
+      border-radius:9999px;
+      background:${palette.fill};
+      border:3px solid #FFFFFF;
+      ${ringStyle}
+      transition:transform 0.2s ease;
+    "></div>`,
+  });
+}
+
+export const ZiswafMap: React.FC<ZiswafMapProps> = ({
+  points,
+  selectedPoint,
+  onSelectPoint,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const layerGroupRef = useRef<L.LayerGroup | null>(null);
+
+  // Initialize Leaflet map once
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = L.map(containerRef.current, {
+      center: [-7.05, 108.4],
+      zoom: 7,
+      scrollWheelZoom: true,
+      zoomControl: false,
+    });
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18,
+    }).addTo(map);
+
+    const layerGroup = L.layerGroup().addTo(map);
+
+    mapRef.current = map;
+    layerGroupRef.current = layerGroup;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+      layerGroupRef.current = null;
+    };
+  }, []);
+
+  // Re-render markers whenever filtered points or selected point change
+  useEffect(() => {
+    const map = mapRef.current;
+    const layerGroup = layerGroupRef.current;
+    if (!map || !layerGroup) return;
+
+    layerGroup.clearLayers();
+
+    points.forEach((pt) => {
+      const isSelected = selectedPoint?.id === pt.id;
+      const marker = L.marker([pt.latitude, pt.longitude], {
+        icon: createMarkerIcon(pt.type, isSelected),
+        zIndexOffset: isSelected ? 500 : 0,
+      });
+
+      marker.bindTooltip(
+        `<div style="font-size:11px;line-height:1.35;">
+          <strong style="color:#092820;">${pt.title}</strong><br/>
+          <span style="color:#4B5563;">${getCategoryLabel(pt.type)} • ${pt.location}</span>
+        </div>`,
+        { direction: 'top', offset: [0, -10] }
+      );
+
+      marker.on('click', () => {
+        onSelectPoint(pt);
+      });
+
+      marker.addTo(layerGroup);
+    });
+  }, [points, selectedPoint, onSelectPoint]);
+
+  // Fly smoothly to selected point, or fit all markers when selection is cleared
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (selectedPoint) {
+      map.flyTo([selectedPoint.latitude, selectedPoint.longitude], 10, {
+        duration: 0.65,
+      });
+    } else if (points.length > 0) {
+      const bounds = L.latLngBounds(points.map((p) => [p.latitude, p.longitude] as [number, number]));
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 8 });
+      }
+    }
+  }, [selectedPoint, points]);
+
+  return <div ref={containerRef} className="w-full h-full bg-[#E8F3EE]" />;
+};

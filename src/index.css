@@ -8,9 +8,9 @@
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
-  
+
   body {
-    background-color: #F8FAF9;
+    background-color: #F7F9F8;
     color: #111827;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -18,47 +18,98 @@
   }
 }
 
-/* Custom Islamic Geometric Pattern Overlay */
+/* Tabular figures for crisp alignment across calculators, ledgers & KPIs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Islamic Dot Grid Overlay */
 .bg-islamic-pattern {
-  background-color: #0F3E32;
-  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 0);
+  background-color: #092820;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
-/* Subtle Card Glow */
+/* Reusable Glass Surfaces */
 .glass-emerald {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(27, 94, 75, 0.1);
+  border: 1px solid rgba(27, 94, 75, 0.12);
 }
 
 .glass-dark {
-  background: rgba(15, 62, 50, 0.92);
+  background: rgba(9, 40, 32, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+/* Purposeful subtle entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out forwards;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3FAF6;
+  background: #F1F6F4;
 }
 ::-webkit-scrollbar-thumb {
   background: #2D7D67;
-  border-radius: 4px;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #0F3E32;
 }
 
-/* Leaflet container fix */
+/* Leaflet map container & custom marker polish */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  border-radius: 0.75rem;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
   z-index: 10;
+}
+
+.zifora-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 62, 50, 0.14);
+  box-shadow: 0 14px 30px -8px rgba(9, 40, 32, 0.22);
+  padding: 2px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+}
+
+/* Clean print output for certificates and official reports */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+  }
 }
