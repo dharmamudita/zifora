@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { handleCloudinarySignRequest } from './api/_lib/cloudinarySign.ts';
+import { handleCloudinarySignRequest } from './api/cloudinary-sign.ts';
 
 function cloudinarySignDevPlugin(env: Record<string, string>): Plugin {
   return {
