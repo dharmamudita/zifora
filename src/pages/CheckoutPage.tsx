@@ -79,9 +79,6 @@ export const CheckoutPage: React.FC = () => {
 
   const qrisMeta = parseQrisMetadata(settings.qris_static_payload);
   const dynamicQrisPayload = generateDynamicQris(settings.qris_static_payload, totalAmount);
-  const displayMerchantCity = qrisMeta.merchantCity.startsWith('Kota Bandar Lam')
-    ? 'Kota Bandar Lampung'
-    : qrisMeta.merchantCity;
 
   // Listen in real time if Admin clicks Verifikasi or proof attaches on this invoice
   useEffect(() => {
@@ -689,15 +686,6 @@ export const CheckoutPage: React.FC = () => {
                             size={220}
                             onReady={setQrPngUrl}
                           />
-                        </div>
-
-                        <div>
-                          <div className="text-sm font-extrabold text-[#13265E] font-display">
-                            {settings.qris_merchant_name || qrisMeta.merchantName}
-                          </div>
-                          <div className="text-[11px] text-gray-500 mt-0.5">
-                            {displayMerchantCity}
-                          </div>
                         </div>
 
                         {qrPngUrl && (
