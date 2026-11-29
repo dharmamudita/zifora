@@ -75,7 +75,7 @@ export interface Transaction {
   base_amount: number;
   unique_code: number; // 1 s.d. 499 IDR
   total_amount: number; // base_amount + unique_code
-  payment_method: 'QRIS_DANA' | 'QRIS_UNIVERSAL' | 'MANUAL_TRANSFER';
+  payment_method: 'QRIS_DINAMIS' | 'QRIS_DANA' | 'QRIS_UNIVERSAL' | 'MANUAL_TRANSFER';
   status: PaymentStatus;
   notes?: string;
   is_anonymous: boolean;
@@ -100,6 +100,11 @@ export interface PlatformSettings {
   gold_price_per_gram: number;
   fitrah_per_soul: number;
   disbursement_ratio_pct: number;
+  qris_static_payload: string;
+  qris_merchant_name: string;
+  bank_name: string;
+  bank_account_number: string;
+  bank_account_holder: string;
   updated_at: string;
 }
 

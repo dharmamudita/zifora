@@ -5,33 +5,45 @@ interface QrCodeSvgProps {
   value: string;
   size?: number;
   className?: string;
+  onReady?: (dataUrl: string) => void;
 }
 
-export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 224, className = '' }) => {
+export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
+  value,
+  size = 224,
+  className = '',
+  onReady,
+}) => {
   const [dataUrl, setDataUrl] = useState<string>('');
 
   useEffect(() => {
     let active = true;
     QRCode.toDataURL(value, {
-      width: size * 2,
-      margin: 2,
-      errorCorrectionLevel: 'H',
+      width: Math.max(520, size * 2),
+      margin: 4,
+      errorCorrectionLevel: 'M',
       color: {
-        dark: '#13265E',
+        dark: '#000000',
         light: '#FFFFFF',
       },
     })
       .then((url) => {
-        if (active) setDataUrl(url);
+        if (active) {
+          setDataUrl(url);
+          onReady?.(url);
+        }
       })
       .catch(() => {
-        if (active) setDataUrl('');
+        if (active) {
+          setDataUrl('');
+          onReady?.('');
+        }
       });
 
     return () => {
       active = false;
     };
-  }, [value, size]);
+  }, [value, size, onReady]);
 
   if (!dataUrl) {
     return (
@@ -47,7 +59,7 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 224, classNa
   return (
     <img
       src={dataUrl}
-      alt="QR Code Pembayaran QRIS ZIFORA"
+      alt="QR Code Pembayaran QRIS"
       width={size}
       height={size}
       className={`object-contain rounded-lg ${className}`}

@@ -114,6 +114,11 @@ model PlatformSettings {
   gold_price_per_gram    BigInt   @default(1350000)
   fitrah_per_soul        BigInt   @default(45000)
   disbursement_ratio_pct Int      @default(91)
+  qris_static_payload    String   @default("00020101021126570011ID.DANA.WWW011893600915391050518502099105051850303UMI51440014ID.CO.QRIS.WWW0215ID10254046504300303UMI5204561153033605802ID5907VONETIS6015Kota Bandar Lam61053511263043A1C")
+  qris_merchant_name     String   @default("VONETIS")
+  bank_name              String   @default("")
+  bank_account_number    String   @default("")
+  bank_account_holder    String   @default("")
   updated_at             DateTime @default(now()) @updatedAt @db.Timestamptz(6)
 
   @@map("platform_settings")

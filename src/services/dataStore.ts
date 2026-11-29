@@ -9,6 +9,7 @@ import {
   PlatformSettings,
 } from '../types';
 import { isLiveSupabaseConfigured, supabase } from './supabaseClient';
+import { DEFAULT_STATIC_QRIS } from '../utils/qris';
 
 export type RealtimeConnectionState = 'live' | 'connecting' | 'error' | 'unconfigured';
 
@@ -24,6 +25,11 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
   gold_price_per_gram: 1350000,
   fitrah_per_soul: 45000,
   disbursement_ratio_pct: 91,
+  qris_static_payload: DEFAULT_STATIC_QRIS,
+  qris_merchant_name: 'VONETIS',
+  bank_name: '',
+  bank_account_number: '',
+  bank_account_holder: '',
   updated_at: new Date().toISOString(),
 };
 
@@ -152,6 +158,7 @@ function normalizeReport(row: Record<string, unknown>): DistributionReport {
 }
 
 function normalizeSettings(row: Record<string, unknown>): PlatformSettings {
+  const rawQris = String(row.qris_static_payload ?? '').trim();
   return {
     id: String(row.id ?? 'default'),
     gold_price_per_gram: toNum(row.gold_price_per_gram, DEFAULT_PLATFORM_SETTINGS.gold_price_per_gram),
@@ -160,6 +167,12 @@ function normalizeSettings(row: Record<string, unknown>): PlatformSettings {
       100,
       Math.max(1, toNum(row.disbursement_ratio_pct, DEFAULT_PLATFORM_SETTINGS.disbursement_ratio_pct))
     ),
+    qris_static_payload: rawQris || DEFAULT_PLATFORM_SETTINGS.qris_static_payload,
+    qris_merchant_name:
+      String(row.qris_merchant_name ?? '').trim() || DEFAULT_PLATFORM_SETTINGS.qris_merchant_name,
+    bank_name: String(row.bank_name ?? '').trim(),
+    bank_account_number: String(row.bank_account_number ?? '').trim(),
+    bank_account_holder: String(row.bank_account_holder ?? '').trim(),
     updated_at: String(row.updated_at ?? new Date().toISOString()),
   };
 }
@@ -700,6 +713,11 @@ export async function saveSettings(next: PlatformSettings): Promise<ActionResult
         gold_price_per_gram: next.gold_price_per_gram,
         fitrah_per_soul: next.fitrah_per_soul,
         disbursement_ratio_pct: next.disbursement_ratio_pct,
+        qris_static_payload: next.qris_static_payload,
+        qris_merchant_name: next.qris_merchant_name,
+        bank_name: next.bank_name,
+        bank_account_number: next.bank_account_number,
+        bank_account_holder: next.bank_account_holder,
         updated_at: next.updated_at,
       }),
     () => {
@@ -722,11 +740,14 @@ export function buildNewTransaction(params: {
   donorEmail: string;
   donorPhone: string;
   baseAmount: number;
-  uniqueCode: number;
-  totalAmount: number;
+  uniqueCode?: number;
+  totalAmount?: number;
+  paymentMethod?: Transaction['payment_method'];
   notes: string;
   isAnonymous: boolean;
 }): Transaction {
+  const code = params.uniqueCode ?? 0;
+  const total = params.totalAmount ?? params.baseAmount + code;
   return {
     id: `trx-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
     order_number: params.orderNumber,
@@ -734,12 +755,12 @@ export function buildNewTransaction(params: {
     program_title: params.program.title,
     program_type: params.program.category,
     donor_name: params.isAnonymous ? 'Donatur Anonim' : params.donorName.trim() || 'Donatur ZIFORA',
-    donor_email: params.donorEmail.trim() || 'donatur@zifora.org',
-    donor_phone: params.donorPhone.trim() || '08123456789',
+    donor_email: params.donorEmail.trim(),
+    donor_phone: params.donorPhone.trim(),
     base_amount: params.baseAmount,
-    unique_code: params.uniqueCode,
-    total_amount: params.totalAmount,
-    payment_method: 'QRIS_DANA',
+    unique_code: code,
+    total_amount: total,
+    payment_method: params.paymentMethod || 'QRIS_DINAMIS',
     status: 'PENDING',
     notes: params.notes.trim(),
     is_anonymous: params.isAnonymous,

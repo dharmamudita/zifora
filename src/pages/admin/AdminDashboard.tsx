@@ -22,6 +22,10 @@ import {
   Layers,
   ExternalLink,
   ShieldCheck,
+  QrCode,
+  Landmark,
+  RotateCcw,
+  AlertCircle,
 } from 'lucide-react';
 import {
   getStoredPrograms,
@@ -67,6 +71,12 @@ import { ZiforaLogo } from '../../components/common/ZiforaLogo';
 import { DocumentModal, DocumentModalData } from '../../components/common/DocumentModal';
 import { LocationPickerMap } from '../../components/map/LocationPickerMap';
 import { AnimatedNumber } from '../../components/common/MotionReveal';
+import {
+  DEFAULT_STATIC_QRIS,
+  decodeQrisFromImageFile,
+  parseQrisMetadata,
+} from '../../utils/qris';
+import { QrCodeSvg } from '../../components/common/QrCodeSvg';
 
 interface AdminDashboardProps {
   currentUser: UserProfile;
@@ -209,11 +219,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
   const [goldPriceDraft, setGoldPriceDraft] = useState<number | null>(null);
   const [fitrahDraft, setFitrahDraft] = useState<number | null>(null);
   const [ratioDraft, setRatioDraft] = useState<number | null>(null);
+  const [qrisPayloadDraft, setQrisPayloadDraft] = useState<string | null>(null);
+  const [bankNameDraft, setBankNameDraft] = useState<string | null>(null);
+  const [bankAccountDraft, setBankAccountDraft] = useState<string | null>(null);
+  const [bankHolderDraft, setBankHolderDraft] = useState<string | null>(null);
+  const [isDecodingQris, setIsDecodingQris] = useState(false);
+  const [qrisDecodeMsg, setQrisDecodeMsg] = useState('');
   const [settingsSavedMsg, setSettingsSavedMsg] = useState('');
 
   const currentGoldPrice = goldPriceDraft ?? settings.gold_price_per_gram;
   const currentFitrah = fitrahDraft ?? settings.fitrah_per_soul;
   const currentRatio = ratioDraft ?? settings.disbursement_ratio_pct;
+  const currentQrisPayload = qrisPayloadDraft ?? settings.qris_static_payload ?? DEFAULT_STATIC_QRIS;
+  const currentBankName = bankNameDraft ?? settings.bank_name ?? '';
+  const currentBankAccount = bankAccountDraft ?? settings.bank_account_number ?? '';
+  const currentBankHolder = bankHolderDraft ?? settings.bank_account_holder ?? '';
+  const currentQrisMeta = parseQrisMetadata(currentQrisPayload);
 
   // Aggregates aligned with public pages
   const totalCollected = programs.reduce((acc, p) => acc + p.collected_amount, 0);
@@ -661,6 +682,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     }
   };
 
+  const handleQrisImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setModalError('');
+    setQrisDecodeMsg('');
+    setIsDecodingQris(true);
+    try {
+      const payload = await decodeQrisFromImageFile(file);
+      const meta = parseQrisMetadata(payload);
+      setQrisPayloadDraft(payload);
+      setQrisDecodeMsg(
+        `QRIS terbaca: ${meta.merchantName || 'Merchant QRIS'}${meta.nmid ? ` (${meta.nmid})` : ''}. Klik "Simpan Pengaturan Real-Time" untuk mengaktifkan.`
+      );
+    } catch (err) {
+      setModalError(err instanceof Error ? err.message : 'Gagal membaca kode QR dari gambar.');
+    } finally {
+      setIsDecodingQris(false);
+    }
+  };
+
   const handleSaveSettingsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSavingModal) return;
@@ -669,11 +712,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     setIsSavingModal(true);
 
     try {
+      const normalizedQris = currentQrisPayload.trim();
+      const qrisMeta = parseQrisMetadata(normalizedQris);
+      if (!normalizedQris || !qrisMeta.isValid) {
+        setModalError(
+          'Payload QRIS statis tidak valid (checksum EMVCo/CRC-16 gagal). Unggah ulang gambar QRIS yang jelas atau klik Reset ke VONETIS.'
+        );
+        return;
+      }
+
       const res = await saveSettings({
         id: 'default',
         gold_price_per_gram: Math.max(100000, currentGoldPrice),
         fitrah_per_soul: Math.max(10000, currentFitrah),
         disbursement_ratio_pct: Math.min(99, Math.max(50, currentRatio)),
+        qris_static_payload: normalizedQris,
+        qris_merchant_name: qrisMeta.merchantName || 'VONETIS',
+        bank_name: currentBankName.trim(),
+        bank_account_number: currentBankAccount.trim(),
+        bank_account_holder: currentBankHolder.trim(),
         updated_at: nowIso(),
       });
       if (!res.ok) {
@@ -725,7 +782,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     },
     transactions: {
       title: 'Verifikasi Pembayaran & QRIS',
-      subtitle: 'Pantau buku kas real-time, validasi kode unik QRIS, dan kelola direktori muzaki.',
+      subtitle: 'Pantau buku kas real-time, mutasi QRIS Dinamis / transfer bank, dan kelola direktori muzaki.',
     },
     assets: {
       title: 'Portofolio Aset Wakaf Produktif',
@@ -740,8 +797,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
       subtitle: 'Terbitkan laporan penyaluran resmi yang tampil di halaman Transparansi publik.',
     },
     settings: {
-      title: 'Pengaturan Layanan & Nisab',
-      subtitle: 'Atur harga emas acuan, zakat fitrah per jiwa, dan rasio penyaluran publik.',
+      title: 'Pengaturan Layanan, Nisab & QRIS',
+      subtitle: 'Atur harga emas, zakat fitrah, QRIS Dinamis otomatis, dan rekening transfer bank.',
     },
   };
 
@@ -1429,7 +1486,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               {formatRupiah(trx.total_amount)}
                             </span>
                             <span className="text-[10px] text-[#1F3A8B]">
-                              Pokok {formatRupiah(trx.base_amount)} (+{trx.unique_code})
+                              {trx.unique_code > 0
+                                ? `Pokok ${formatRupiah(trx.base_amount)} (+${trx.unique_code})`
+                                : trx.payment_method === 'MANUAL_TRANSFER'
+                                  ? 'Transfer Bank (Nominal Persis)'
+                                  : 'QRIS Dinamis (Nominal Persis)'}
                             </span>
                           </td>
                           <td className="py-3 px-4">
@@ -2106,6 +2167,164 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                   <span className="text-xs text-gray-600 tabular-nums">
                     Hak Operasional Amil: <strong>{100 - currentRatio}%</strong>
                   </span>
+                </div>
+              </div>
+
+              {/* Section Kanal Pembayaran: Static-to-Dynamic QRIS + Transfer Bank */}
+              <div className="pt-5 border-t border-gray-200 space-y-5">
+                <div>
+                  <h4 className="text-sm font-extrabold text-[#13265E] flex items-center gap-2">
+                    <QrCode className="w-4 h-4 text-[#1F3A8B]" />
+                    Kanal Pembayaran QRIS Dinamis (Static-to-Dynamic)
+                  </h4>
+                  <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+                    Sistem menyisipkan nominal pilihan donatur (EMVCo Tag 54 &amp; CRC-16 Tag 63) secara otomatis ke QRIS statis Anda. Aplikasi DANA, GoPay, OVO, ShopeePay, dan m-Banking langsung mengunci nominal transfer tanpa cek mutasi otomatis.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-5 items-start bg-[#F8FAFD] border border-[#D4E0F0] rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-col items-center">
+                    <div className="bg-white p-2.5 rounded-xl border border-gray-200 shadow-xs">
+                      <QrCodeSvg value={currentQrisPayload} size={136} />
+                    </div>
+                    <span
+                      className={`mt-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        currentQrisMeta.isValid
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-red-100 text-red-800'
+                      }`}
+                    >
+                      {currentQrisMeta.isValid ? (
+                        <>
+                          <CheckCircle2 className="w-3 h-3" /> Checksum Valid
+                        </>
+                      ) : (
+                        <>
+                          <AlertCircle className="w-3 h-3" /> QRIS Tidak Valid
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 min-w-0">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      <div className="bg-white border border-gray-200 rounded-xl px-3 py-2">
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                          Nama Merchant
+                        </span>
+                        <span className="font-bold text-[#13265E] break-words">
+                          {currentQrisMeta.merchantName || '-'}
+                        </span>
+                      </div>
+                      <div className="bg-white border border-gray-200 rounded-xl px-3 py-2">
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                          NMID QRIS
+                        </span>
+                        <span className="font-mono font-bold text-[#13265E] break-all">
+                          {currentQrisMeta.nmid || '-'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] cursor-pointer transition shadow-xs">
+                        <Upload className="w-3.5 h-3.5" />
+                        {isDecodingQris ? 'Membaca QR...' : 'Upload Foto QRIS Baru'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          disabled={isDecodingQris}
+                          onChange={handleQrisImageUpload}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQrisPayloadDraft(DEFAULT_STATIC_QRIS);
+                          setQrisDecodeMsg('Payload dikembalikan ke QRIS DANA Bisnis VONETIS.');
+                          setModalError('');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        Reset ke VONETIS
+                      </button>
+                    </div>
+
+                    {qrisDecodeMsg && (
+                      <div className="p-2.5 rounded-xl bg-[#EEF2FA] border border-[#D4E0F0] text-[11px] font-medium text-[#1F3A8B]">
+                        {qrisDecodeMsg}
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                        String Payload EMVCo QRIS Statis
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={currentQrisPayload}
+                        onChange={(e) => {
+                          setQrisPayloadDraft(e.target.value);
+                          setQrisDecodeMsg('');
+                        }}
+                        placeholder="000201010211..."
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-[11px] font-mono text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 space-y-3">
+                  <div>
+                    <h4 className="text-sm font-extrabold text-[#13265E] flex items-center gap-2">
+                      <Landmark className="w-4 h-4 text-[#1F3A8B]" />
+                      Rekening Transfer Bank Alternatif (Opsional)
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Jika diisi lengkap, halaman Checkout menampilkan tab Transfer Bank dengan nominal transfer persis sesuai input donatur (tanpa kode acak). Kosongkan jika hanya memakai QRIS Dinamis.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                        Nama Bank / E-Wallet
+                      </label>
+                      <input
+                        type="text"
+                        value={currentBankName}
+                        onChange={(e) => setBankNameDraft(e.target.value)}
+                        placeholder="cth: Bank BSI / BCA / DANA"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                        Nomor Rekening / VA
+                      </label>
+                      <input
+                        type="text"
+                        value={currentBankAccount}
+                        onChange={(e) => setBankAccountDraft(e.target.value)}
+                        placeholder="cth: 7123456789"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-mono font-semibold text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                        Atas Nama Pemilik
+                      </label>
+                      <input
+                        type="text"
+                        value={currentBankHolder}
+                        onChange={(e) => setBankHolderDraft(e.target.value)}
+                        placeholder="cth: VONETIS"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 
