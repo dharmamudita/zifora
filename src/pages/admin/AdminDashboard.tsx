@@ -793,6 +793,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     setConfirmDeleteKey(null);
     setModalError('');
     setSidebarOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const errorBanner = modalError ? (

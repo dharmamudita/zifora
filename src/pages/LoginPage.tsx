@@ -53,7 +53,7 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#F5F8FE]">
       {/* Left Executive Branding Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:w-[44%] xl:w-[42%] relative overflow-hidden bg-gradient-to-br from-[#0B1942] via-[#13265E] to-[#1F3A8B] text-white p-10 xl:p-14 flex-col justify-between">
+      <aside className="hidden lg:flex lg:w-[44%] xl:w-[42%] relative z-20 overflow-hidden bg-gradient-to-br from-[#0B1942] via-[#13265E] to-[#1F3A8B] text-white p-10 xl:p-14 flex-col justify-between">
         <GeometricBackdrop variant="hero" />
 
         <div className="relative z-10 flex items-center justify-between">
@@ -126,8 +126,8 @@ export const LoginPage: React.FC = () => {
       </aside>
 
       {/* Right Standalone Login Form Panel */}
-      <div className="flex-1 flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 relative overflow-hidden">
-        <GeometricBackdrop variant="light-canvas" />
+      <div className="flex-1 flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 relative overflow-hidden bg-[#F5F8FE]">
+        <GeometricBackdrop variant="light-band" />
 
         <div className="max-w-md w-full space-y-6 relative z-10">
           {/* Mobile Brand Header */}

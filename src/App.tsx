@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -17,6 +17,25 @@ import { LoginPage } from './pages/LoginPage';
 
 const ADMIN_PATHS = new Set(['/admin', '/portal', '/login', '/admin-login']);
 
+const ScrollToTop: React.FC = () => {
+  const { pathname, search, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, search, hash]);
+
+  return null;
+};
+
 const AppLayout: React.FC = () => {
   const location = useLocation();
   const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
@@ -24,6 +43,7 @@ const AppLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F8FE] text-[#111827] relative">
+      <ScrollToTop />
       {!isAdminRoute && <GeometricBackdrop variant="light-canvas" />}
       {!isAdminRoute && <Navbar />}
       {/* Main body with smooth route transition */}
