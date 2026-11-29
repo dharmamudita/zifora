@@ -25,9 +25,9 @@ interface SignPayload {
   signature: string;
 }
 
-async function fetchSignedParams(): Promise<SignPayload | null> {
+async function fetchSignedParams(querySuffix = ''): Promise<SignPayload | null> {
   const headers: Record<string, string> = {};
-  if (isLiveSupabaseConfigured()) {
+  if (!querySuffix && isLiveSupabaseConfigured()) {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
     if (token) {
@@ -35,7 +35,7 @@ async function fetchSignedParams(): Promise<SignPayload | null> {
     }
   }
 
-  const res = await fetch('/api/cloudinary-sign', {
+  const res = await fetch(`/api/cloudinary-sign${querySuffix}`, {
     method: 'POST',
     headers,
   });
@@ -95,7 +95,10 @@ async function uploadFormToCloudinary(
   };
 }
 
-export async function uploadToCloudinary(file: File): Promise<UploadResult> {
+async function uploadWithSignedOrPreset(
+  file: File,
+  options?: { querySuffix?: string; presetFolder?: string }
+): Promise<UploadResult> {
   const maxBytes = 10 * 1024 * 1024;
   if (file.size > maxBytes) {
     throw new Error('Ukuran gambar melebihi batas 10 MB.');
@@ -104,7 +107,7 @@ export async function uploadToCloudinary(file: File): Promise<UploadResult> {
   // 1. Try signed upload via /api/cloudinary-sign (works out of the box without preset setup)
   let signError: Error | null = null;
   try {
-    const signed = await fetchSignedParams();
+    const signed = await fetchSignedParams(options?.querySuffix || '');
     if (signed) {
       const formData = new FormData();
       formData.append('file', file);
@@ -123,7 +126,7 @@ export async function uploadToCloudinary(file: File): Promise<UploadResult> {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('upload_preset', UPLOAD_PRESET);
-    formData.append('folder', 'zifora_programs');
+    formData.append('folder', options?.presetFolder || 'zifora_programs');
     return await uploadFormToCloudinary(CLOUD_NAME, formData);
   }
 
@@ -134,4 +137,19 @@ export async function uploadToCloudinary(file: File): Promise<UploadResult> {
   throw new Error(
     'Konfigurasi Cloudinary belum aktif. Pastikan CLOUD_NAME, API_KEY, dan API_SECRET terpasang.'
   );
+}
+
+export async function uploadToCloudinary(file: File): Promise<UploadResult> {
+  return uploadWithSignedOrPreset(file, { presetFolder: 'zifora_programs' });
+}
+
+export async function uploadPaymentProofToCloudinary(
+  file: File,
+  orderNumber: string
+): Promise<UploadResult> {
+  const query = `?scope=payment_proof&orderNumber=${encodeURIComponent(orderNumber)}`;
+  return uploadWithSignedOrPreset(file, {
+    querySuffix: query,
+    presetFolder: 'zifora_proofs',
+  });
 }

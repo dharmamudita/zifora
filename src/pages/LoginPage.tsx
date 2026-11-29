@@ -126,7 +126,7 @@ export const LoginPage: React.FC = () => {
       </aside>
 
       {/* Right Standalone Login Form Panel */}
-      <div className="flex-1 flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 relative overflow-hidden bg-[#F5F8FE]">
+      <div className="flex-1 flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] lg:pb-12 relative overflow-hidden bg-[#F5F8FE]">
         <GeometricBackdrop variant="light-band" />
 
         <div className="max-w-md w-full space-y-6 relative z-10">
@@ -180,7 +180,7 @@ export const LoginPage: React.FC = () => {
                   Email Pengelola
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+                  <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="login-email"
                     type="email"
@@ -202,7 +202,7 @@ export const LoginPage: React.FC = () => {
                   Kata Sandi
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+                  <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
@@ -216,7 +216,7 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                     aria-label="Tampilkan atau sembunyikan kata sandi"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

@@ -187,19 +187,19 @@ export const WakafPage: React.FC = () => {
                       {selectedAsset.latitude}, {selectedAsset.longitude}
                     </span>
                   </div>
-                  {selectedAsset.area_sqm && (
+                  {Boolean(selectedAsset.area_sqm) && (
                     <div className="flex justify-between gap-4">
                       <span className="text-gray-600">Luas Aset</span>
                       <span className="font-semibold text-gray-900 tabular-nums">
-                        {selectedAsset.area_sqm.toLocaleString('id-ID')} m²
+                        {selectedAsset.area_sqm!.toLocaleString('id-ID')} m²
                       </span>
                     </div>
                   )}
-                  {selectedAsset.yield_monthly && (
+                  {Boolean(selectedAsset.yield_monthly) && (
                     <div className="flex justify-between gap-4">
                       <span className="text-gray-600">Imbal Hasil</span>
                       <span className="font-bold text-[#1F3A8B] tabular-nums">
-                        {formatRupiah(selectedAsset.yield_monthly)} / bulan
+                        {formatRupiah(selectedAsset.yield_monthly!)} / bulan
                       </span>
                     </div>
                   )}
@@ -247,7 +247,10 @@ export const WakafPage: React.FC = () => {
           ) : (
           <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
             {wakafPrograms.map((prog, idx) => {
-              const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
+              const pct =
+                prog.target_amount > 0
+                  ? Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100)
+                  : 0;
               return (
                 <MotionReveal
                   key={prog.id}

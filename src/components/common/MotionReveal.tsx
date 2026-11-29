@@ -26,6 +26,17 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
     const el = ref.current;
     if (!el || visible) return;
 
+    const checkRect = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120 && rect.bottom > -80) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkRect()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -33,11 +44,20 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    // Safety fallback for iOS Safari horizontal carousels or fast momentum scrolls
+    const fallbackTimer = setTimeout(() => {
+      setVisible(true);
+      observer.disconnect();
+    }, 950);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [visible]);
 
   const hiddenClass =

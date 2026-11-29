@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setSpotlightVisible(true)}
       onMouseLeave={() => setSpotlightVisible(false)}
-      className="no-print relative overflow-hidden z-10 bg-gradient-to-b from-[#13265E] to-[#0D1B44] text-[#B5C9EC] border-t border-[#2749A3]/50 pt-9 sm:pt-14 pb-28 lg:pb-9"
+      className="no-print relative overflow-hidden z-10 bg-gradient-to-b from-[#13265E] to-[#0D1B44] text-[#B5C9EC] border-t border-[#2749A3]/50 pt-9 sm:pt-14 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] lg:pb-9"
     >
       <GeometricBackdrop variant="footer" />
 
@@ -134,12 +134,12 @@ export const Footer: React.FC = () => {
                 <span>ZIFORA Center, Jakarta &amp; Bandung, Indonesia</span>
               </div>
               <a
-                href="mailto:layanan@zifora.org"
-                className="group inline-flex items-center space-x-2.5 text-xs text-[#C7D8F5] hover:text-white transition-all"
+                href="mailto:delfimeilindap@gmail.com"
+                className="group inline-flex items-center space-x-2.5 text-xs text-[#C7D8F5] hover:text-white transition-all min-w-0"
               >
                 <Mail className="w-4 h-4 text-[#8FAEE2] group-hover:text-[#D2E3FF] group-hover:scale-110 transition-all flex-shrink-0" />
-                <span className="relative">
-                  layanan@zifora.org
+                <span className="relative break-all">
+                  delfimeilindap@gmail.com
                   <span
                     aria-hidden="true"
                     className="absolute left-0 -bottom-0.5 h-[1.5px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#D2E3FF] to-[#5C8AE0] transition-transform duration-300 group-hover:scale-x-100"
@@ -147,12 +147,12 @@ export const Footer: React.FC = () => {
                 </span>
               </a>
               <a
-                href="tel:+6281299009436"
+                href="tel:+6281632167931"
                 className="group inline-flex items-center space-x-2.5 text-xs text-[#C7D8F5] hover:text-white transition-all tabular-nums"
               >
                 <Phone className="w-4 h-4 text-[#8FAEE2] group-hover:text-[#D2E3FF] group-hover:scale-110 transition-all flex-shrink-0" />
                 <span className="relative">
-                  +62 812-9900-9436
+                  081632167931
                   <span
                     aria-hidden="true"
                     className="absolute left-0 -bottom-0.5 h-[1.5px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#D2E3FF] to-[#5C8AE0] transition-transform duration-300 group-hover:scale-x-100"
@@ -166,10 +166,10 @@ export const Footer: React.FC = () => {
         <div className="pt-5 sm:pt-7 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8FAEE2] gap-2.5">
           <p>© {CURRENT_YEAR} ZIFORA. Hak Cipta Dilindungi.</p>
           <a
-            href="mailto:layanan@zifora.org"
+            href="mailto:delfimeilindap@gmail.com"
             className="group relative text-[#C7D8F5] hover:text-white transition-colors"
           >
-            <span>layanan@zifora.org</span>
+            <span>delfimeilindap@gmail.com</span>
             <span
               aria-hidden="true"
               className="absolute left-0 -bottom-0.5 h-[1.5px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#D2E3FF] to-[#5C8AE0] transition-transform duration-300 group-hover:scale-x-100"

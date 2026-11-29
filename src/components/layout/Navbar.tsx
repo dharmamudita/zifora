@@ -344,10 +344,14 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
-      {/* MOBILE BOTTOM APP NAVIGATION BAR (App-Style Sliding Spring Dock) */}
+      {/* MOBILE BOTTOM APP NAVIGATION BAR (App-Style Sliding Spring Dock, iPhone Safe-Area) */}
       <nav
         aria-label="Navigasi aplikasi mobile"
-        className="no-print lg:hidden fixed bottom-3 inset-x-3 z-50 pointer-events-none"
+        className="no-print lg:hidden fixed inset-x-3 z-50 pointer-events-none"
+        style={{
+          bottom: 'max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem))',
+          transform: 'translate3d(0, 0, 0)',
+        }}
       >
         <div
           className="relative max-w-lg mx-auto rounded-2xl p-1.5 border border-[#D2E3FF]/30 shadow-2xl shadow-[#0D1B44]/40 backdrop-blur-xl pointer-events-auto"

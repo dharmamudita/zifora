@@ -76,6 +76,7 @@ export interface Transaction {
   unique_code: number; // 1 s.d. 499 IDR
   total_amount: number; // base_amount + unique_code
   payment_method: 'QRIS_DINAMIS' | 'QRIS_DANA' | 'QRIS_UNIVERSAL' | 'MANUAL_TRANSFER';
+  payment_proof_url?: string;
   status: PaymentStatus;
   notes?: string;
   is_anonymous: boolean;

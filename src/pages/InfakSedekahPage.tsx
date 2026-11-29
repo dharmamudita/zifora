@@ -113,7 +113,10 @@ export const InfakSedekahPage: React.FC = () => {
           ) : (
           <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
             {infakPrograms.map((prog, idx) => {
-              const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
+              const pct =
+                prog.target_amount > 0
+                  ? Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100)
+                  : 0;
               return (
                 <MotionReveal
                   key={prog.id}

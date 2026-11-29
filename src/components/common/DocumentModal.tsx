@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, Printer, ShieldCheck, CheckCircle2, FileText } from 'lucide-react';
+import { X, Printer, ShieldCheck, CheckCircle2, FileText, Image as ImageIcon, ExternalLink, Clock } from 'lucide-react';
 import { formatRupiah, formatDateID, getCategoryLabel } from '../../utils/format';
+import { PaymentStatus } from '../../types';
 import { ZiforaLogo } from './ZiforaLogo';
 
 export interface CertificateDocumentData {
@@ -12,6 +13,8 @@ export interface CertificateDocumentData {
   totalAmount: number;
   createdAt: string;
   notes?: string;
+  paymentProofUrl?: string;
+  status?: PaymentStatus;
 }
 
 export interface BeritaAcaraDocumentData {
@@ -43,7 +46,7 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ document, onClose 
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-[#1F3A8B]/20 overflow-hidden animate-fadeIn"
+        className="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-[#1F3A8B]/20 animate-fadeIn"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="no-print flex items-center justify-between px-6 py-4 bg-[#F5F8FE] border-b border-gray-200">
@@ -107,16 +110,25 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ document, onClose 
                     <span className="font-bold text-gray-900 mt-0.5 block">{document.programTitle}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block">Nominal Terverifikasi</span>
+                    <span className="text-gray-500 block">
+                      {document.status === 'PENDING' ? 'Nominal Tercatat' : 'Nominal Terverifikasi'}
+                    </span>
                     <span className="font-extrabold text-lg text-[#13265E] font-mono tabular-nums mt-0.5 block">
                       {formatRupiah(document.totalAmount)}
                     </span>
                   </div>
                   <div className="flex items-end">
-                    <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#E8F0FC] text-[#1F3A8B] text-[11px] font-bold">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Terverifikasi</span>
-                    </span>
+                    {document.status === 'PENDING' ? (
+                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>Menunggu Verifikasi</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#E8F0FC] text-[#1F3A8B] text-[11px] font-bold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Terverifikasi</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -124,6 +136,42 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ document, onClose 
                   <div className="p-3 rounded-xl bg-white border border-blue-100 text-xs text-gray-600">
                     <span className="text-gray-400 font-semibold block text-[10px] uppercase mb-0.5">Catatan</span>
                     <span>“{document.notes}”</span>
+                  </div>
+                )}
+
+                {document.paymentProofUrl ? (
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#1F3A8B]/20 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center space-x-1.5 text-[11px] font-bold text-[#13265E]">
+                        <ImageIcon className="w-3.5 h-3.5 text-[#1F3A8B]" />
+                        <span>Screenshot Bukti Transfer Donatur</span>
+                      </span>
+                      <a
+                        href={document.paymentProofUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-1 text-[11px] font-bold text-[#1F3A8B] hover:underline"
+                      >
+                        <span>Buka Penuh</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                    <a
+                      href={document.paymentProofUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block overflow-hidden rounded-xl border border-gray-200 bg-[#F8FAFD]"
+                    >
+                      <img
+                        src={document.paymentProofUrl}
+                        alt={`Screenshot bukti transfer ${document.orderNumber}`}
+                        className="w-full max-h-72 object-contain mx-auto"
+                      />
+                    </a>
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-xl bg-white/80 border border-dashed border-gray-200 text-[11px] text-gray-500 text-center">
+                    Belum ada lampiran screenshot bukti transfer pada transaksi ini.
                   </div>
                 )}
               </>

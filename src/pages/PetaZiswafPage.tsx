@@ -108,6 +108,73 @@ export const PetaZiswafPage: React.FC = () => {
     ? resolveCheckoutTargetForPoint(selectedPoint, programs)
     : null;
 
+  const selectedPointCard = selectedPoint ? (
+    <>
+      <div className="flex items-start justify-between">
+        <span
+          className={`inline-flex items-center space-x-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded border uppercase ${getCategoryBadgeClass(
+            selectedPoint.type
+          )}`}
+        >
+          <span className={`w-2 h-2 rounded-full ${TYPE_DOT_COLORS[selectedPoint.type]}`} />
+          <span>{getCategoryLabel(selectedPoint.type)}</span>
+        </span>
+        <button
+          type="button"
+          onClick={() => setSelectedPoint(null)}
+          className="p-1 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100"
+          aria-label="Tutup detail titik"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <h4 className="font-bold text-sm text-[#13265E] mt-2.5">{selectedPoint.title}</h4>
+      <p className="text-xs text-gray-500 mt-0.5">{selectedPoint.subtitle}</p>
+
+      {selectedPoint.imageUrl && (
+        <img
+          src={selectedPoint.imageUrl}
+          alt={selectedPoint.title}
+          className="w-full h-32 sm:h-28 object-cover rounded-xl mt-2.5 border border-gray-100"
+        />
+      )}
+
+      <div className="mt-3 p-3 bg-[#F0F6FE] rounded-xl text-xs space-y-1">
+        <div className="flex justify-between gap-2">
+          <span className="text-gray-600">Lokasi</span>
+          <span className="font-semibold text-gray-900 text-right">{selectedPoint.location}</span>
+        </div>
+        <div className="flex justify-between gap-2 tabular-nums">
+          <span className="text-gray-600">Realisasi</span>
+          <span className="font-bold text-[#1F3A8B] text-right">{selectedPoint.amountLabel}</span>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        {selectedCheckout ? (
+          <Link
+            to={`/checkout?programId=${selectedCheckout.programId}&type=${selectedCheckout.type}`}
+            className="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition flex items-center justify-center space-x-1.5 shadow-sm"
+          >
+            <span>
+              {selectedPoint.type === 'mustahik'
+                ? 'Dukung Program Wilayah Ini'
+                : selectedPoint.type === 'wakaf'
+                  ? 'Tunaikan Wakaf Aset Ini'
+                  : 'Salurkan Bantuan'}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        ) : (
+          <div className="w-full py-2 px-3 rounded-xl text-[11px] font-semibold bg-[#F0F6FE] text-[#1F3A8B] text-center border border-[#D2E3FF]">
+            Belum ada program penyaluran aktif tertaut.
+          </div>
+        )}
+      </div>
+    </>
+  ) : null;
+
   return (
     <div className="min-h-screen pt-6 sm:pt-8 lg:pt-28 pb-24 lg:pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -159,7 +226,7 @@ export const PetaZiswafPage: React.FC = () => {
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-2.5" />
+              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -205,73 +272,18 @@ export const PetaZiswafPage: React.FC = () => {
                 </div>
               </div>
 
-              {selectedPoint && (
-                <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 bg-white/95 backdrop-blur-md p-5 rounded-2xl border border-[#1F3A8B]/25 shadow-2xl z-30 animate-fadeIn">
-                  <div className="flex items-start justify-between">
-                    <span
-                      className={`inline-flex items-center space-x-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded border uppercase ${getCategoryBadgeClass(
-                        selectedPoint.type
-                      )}`}
-                    >
-                      <span className={`w-2 h-2 rounded-full ${TYPE_DOT_COLORS[selectedPoint.type]}`} />
-                      <span>{getCategoryLabel(selectedPoint.type)}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPoint(null)}
-                      className="p-1 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100"
-                      aria-label="Tutup detail titik"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <h4 className="font-bold text-sm text-[#13265E] mt-2.5">{selectedPoint.title}</h4>
-                  <p className="text-xs text-gray-500 mt-0.5">{selectedPoint.subtitle}</p>
-
-                  {selectedPoint.imageUrl && (
-                    <img
-                      src={selectedPoint.imageUrl}
-                      alt={selectedPoint.title}
-                      className="w-full h-28 object-cover rounded-xl mt-2.5 border border-gray-100"
-                    />
-                  )}
-
-                  <div className="mt-3 p-3 bg-[#F0F6FE] rounded-xl text-xs space-y-1">
-                    <div className="flex justify-between gap-2">
-                      <span className="text-gray-600">Lokasi</span>
-                      <span className="font-semibold text-gray-900 text-right">{selectedPoint.location}</span>
-                    </div>
-                    <div className="flex justify-between gap-2 tabular-nums">
-                      <span className="text-gray-600">Realisasi</span>
-                      <span className="font-bold text-[#1F3A8B] text-right">{selectedPoint.amountLabel}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-3">
-                    {selectedCheckout ? (
-                      <Link
-                        to={`/checkout?programId=${selectedCheckout.programId}&type=${selectedCheckout.type}`}
-                        className="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition flex items-center justify-center space-x-1.5 shadow-sm"
-                      >
-                        <span>
-                          {selectedPoint.type === 'mustahik'
-                            ? 'Dukung Program Wilayah Ini'
-                            : selectedPoint.type === 'wakaf'
-                              ? 'Tunaikan Wakaf Aset Ini'
-                              : 'Salurkan Bantuan'}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    ) : (
-                      <div className="w-full py-2 px-3 rounded-xl text-[11px] font-semibold bg-[#F0F6FE] text-[#1F3A8B] text-center border border-[#D2E3FF]">
-                        Belum ada program penyaluran aktif tertaut.
-                      </div>
-                    )}
-                  </div>
+              {selectedPointCard && (
+                <div className="hidden sm:block absolute bottom-4 right-4 w-96 max-h-[calc(100%-2rem)] overflow-y-auto bg-white/95 backdrop-blur-md p-5 rounded-2xl border border-[#1F3A8B]/25 shadow-2xl z-30 animate-fadeIn">
+                  {selectedPointCard}
                 </div>
               )}
             </div>
+
+            {selectedPointCard && (
+              <div className="sm:hidden bg-[#F8FAFD] p-4 rounded-2xl border border-[#1F3A8B]/20 shadow-sm animate-fadeIn">
+                {selectedPointCard}
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-4">

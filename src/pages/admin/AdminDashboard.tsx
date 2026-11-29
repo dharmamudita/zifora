@@ -26,6 +26,7 @@ import {
   Landmark,
   RotateCcw,
   AlertCircle,
+  Image as ImageIcon,
 } from 'lucide-react';
 import {
   getStoredPrograms,
@@ -754,6 +755,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
       totalAmount: trx.total_amount,
       createdAt: trx.verified_at || trx.created_at,
       notes: trx.notes,
+      paymentProofUrl: trx.payment_proof_url,
+      status: trx.status,
     });
   };
 
@@ -850,7 +853,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     setConfirmDeleteKey(null);
     setModalError('');
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo(0, 0);
   };
 
   const errorBanner = modalError ? (
@@ -1456,7 +1460,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                         <th className="py-3 px-4">Invoice</th>
                         <th className="py-3 px-4">Donatur</th>
                         <th className="py-3 px-4">Program</th>
-                        <th className="py-3 px-4">Total (+Kode)</th>
+                        <th className="py-3 px-4">Nominal</th>
+                        <th className="py-3 px-4">SS Bukti</th>
                         <th className="py-3 px-4">Status</th>
                         <th className="py-3 px-4 text-center">Tindakan</th>
                       </tr>
@@ -1494,8 +1499,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                             </span>
                           </td>
                           <td className="py-3 px-4">
+                            {trx.payment_proof_url ? (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenReceipt(trx)}
+                                className="inline-flex items-center space-x-2 p-1 pr-2.5 rounded-xl bg-[#F0F6FE] hover:bg-[#D2E3FF] border border-[#D2E3FF] transition group"
+                                title="Lihat screenshot bukti transfer donatur"
+                              >
+                                <img
+                                  src={trx.payment_proof_url}
+                                  alt={`SS ${trx.order_number}`}
+                                  className="w-8 h-8 rounded-lg object-cover border border-white shadow-xs flex-shrink-0"
+                                />
+                                <span className="text-[10px] font-bold text-[#1F3A8B] whitespace-nowrap">
+                                  Lihat SS
+                                </span>
+                              </button>
+                            ) : (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-gray-100 text-gray-400 whitespace-nowrap">
+                                Tanpa SS
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3 px-4">
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${
                                 trx.status === 'VERIFIED'
                                   ? 'bg-[#E8F0FC] text-[#1F3A8B]'
                                   : 'bg-amber-100 text-amber-800'
@@ -1509,7 +1537,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               <button
                                 type="button"
                                 onClick={() => verifyTransaction(trx.order_number)}
-                                className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition shadow-sm"
+                                className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition shadow-sm whitespace-nowrap"
                               >
                                 Verifikasi
                               </button>
@@ -1517,10 +1545,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               <button
                                 type="button"
                                 onClick={() => handleOpenReceipt(trx)}
-                                className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F0F6FE] text-[#1F3A8B] hover:bg-[#D2E3FF] transition"
+                                className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F0F6FE] text-[#1F3A8B] hover:bg-[#D2E3FF] transition whitespace-nowrap"
                               >
-                                <FileText className="w-3.5 h-3.5" />
-                                <span>Bukti</span>
+                                {trx.payment_proof_url ? (
+                                  <ImageIcon className="w-3.5 h-3.5" />
+                                ) : (
+                                  <FileText className="w-3.5 h-3.5" />
+                                )}
+                                <span>{trx.payment_proof_url ? 'Bukti & SS' : 'Bukti'}</span>
                               </button>
                             )}
                           </td>

@@ -49,6 +49,7 @@ let hasFinishedInitialFetch = !isLiveSupabaseConfigured();
 let syncInFlight: Promise<void> | null = null;
 let realtimeChannel: RealtimeChannel | null = null;
 let visibilityBound = false;
+let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
 function notifyDataChange(): void {
   if (typeof window !== 'undefined') {
@@ -135,6 +136,7 @@ function normalizeTransaction(row: Record<string, unknown>): Transaction {
     unique_code: toNum(row.unique_code),
     total_amount: toNum(row.total_amount),
     payment_method: (row.payment_method as Transaction['payment_method']) || 'QRIS_DANA',
+    payment_proof_url: row.payment_proof_url != null ? String(row.payment_proof_url) : undefined,
     status: (row.status as Transaction['status']) || 'PENDING',
     notes: row.notes != null ? String(row.notes) : undefined,
     is_anonymous: Boolean(row.is_anonymous),
@@ -260,9 +262,19 @@ export function ensureRealtimeSubscribed(): void {
         void syncAllFromSupabase();
       }
     });
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => {
+        void syncAllFromSupabase();
+      });
+    }
   }
 
   if (realtimeChannel) return;
+
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
 
   realtimeChannel = supabase
     .channel('zifora-realtime-db')
@@ -302,17 +314,29 @@ export function ensureRealtimeSubscribed(): void {
     )
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') {
-        if (!realtimeErrorMessage) {
-          realtimeState = 'live';
-          notifyDataChange();
+        if (reconnectTimer) {
+          clearTimeout(reconnectTimer);
+          reconnectTimer = null;
         }
+        realtimeErrorMessage = '';
+        realtimeState = 'live';
+        notifyDataChange();
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-        realtimeChannel = null;
+        if (realtimeChannel) {
+          void supabase.removeChannel(realtimeChannel);
+          realtimeChannel = null;
+        }
         if (!realtimeErrorMessage) {
-          realtimeState = 'error';
-          realtimeErrorMessage = 'Koneksi WebSocket Realtime terputus. Klik Sinkronkan untuk menyambung ulang.';
+          realtimeState = 'connecting';
+          realtimeErrorMessage = 'Menyambungkan ulang WebSocket Realtime...';
         }
         notifyDataChange();
+        if (!reconnectTimer && typeof window !== 'undefined') {
+          reconnectTimer = setTimeout(() => {
+            reconnectTimer = null;
+            void syncAllFromSupabase();
+          }, 3500);
+        }
       }
     });
 }
@@ -600,10 +624,33 @@ export async function createTransaction(trx: Transaction): Promise<ActionResult>
         unique_code: trx.unique_code,
         total_amount: trx.total_amount,
         payment_method: trx.payment_method,
+        payment_proof_url: trx.payment_proof_url ?? null,
         status: trx.status,
         notes: trx.notes ?? null,
         is_anonymous: trx.is_anonymous,
         created_at: trx.created_at,
+      }),
+    () => {
+      transactionsStore = snapshot;
+    }
+  );
+}
+
+export async function attachTransactionProof(
+  orderNumber: string,
+  proofUrl: string
+): Promise<ActionResult> {
+  const snapshot = transactionsStore;
+  transactionsStore = transactionsStore.map((t) =>
+    t.order_number === orderNumber ? { ...t, payment_proof_url: proofUrl } : t
+  );
+  notifyDataChange();
+
+  return persistMutation(
+    () =>
+      supabase.rpc('attach_zifora_payment_proof', {
+        p_order_number: orderNumber,
+        p_proof_url: proofUrl,
       }),
     () => {
       transactionsStore = snapshot;

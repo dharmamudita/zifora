@@ -2,8 +2,11 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1F3A8B" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
 
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -34,6 +37,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var p = window.location.pathname.replace(/\/+$/, '') || '/';
+          var isAdmin = p === '/admin' || p === '/login' || p === '/portal' || p === '/admin-login';
+          var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var skip = window.location.search.indexOf('noIntro=1') !== -1;
+          if (!isAdmin && !rm && !skip) {
+            document.documentElement.classList.add('zf-intro-pending');
+            window.setTimeout(function () {
+              document.documentElement.classList.remove('zf-intro-pending');
+            }, 3500);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#F5F8FE] text-[#111827] antialiased selection:bg-[#1F3A8B] selection:text-white">
     <div id="root"></div>

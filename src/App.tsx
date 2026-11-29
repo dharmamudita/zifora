@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { GeometricBackdrop } from './components/common/GeometricBackdrop';
+import { ZiforaIntroSplash } from './components/common/ZiforaIntroSplash';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -28,9 +29,13 @@ const ScrollToTop: React.FC = () => {
         return;
       }
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    document.documentElement.scrollTop = 0;
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.scrollTop = 0;
     document.body.scrollTop = 0;
+    html.style.scrollBehavior = prevBehavior;
   }, [pathname, search, hash]);
 
   return null;
@@ -42,8 +47,9 @@ const AppLayout: React.FC = () => {
   const isAdminRoute = ADMIN_PATHS.has(normalizedPath);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8FE] text-[#111827] relative">
+    <div className="min-h-screen flex flex-col bg-[#F5F8FE] text-[#111827] relative overflow-x-clip">
       <ScrollToTop />
+      <ZiforaIntroSplash isAdminRoute={isAdminRoute} />
       {!isAdminRoute && <GeometricBackdrop variant="light-canvas" />}
       {!isAdminRoute && <Navbar />}
       {/* Main body with smooth route transition */}

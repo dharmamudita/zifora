@@ -3,12 +3,56 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 export type ServerEnvMap = Record<string, string | undefined>;
 
-const UPLOAD_FOLDER = 'zifora_programs';
+const ADMIN_UPLOAD_FOLDER = 'zifora_programs';
+const PROOF_UPLOAD_FOLDER = 'zifora_proofs';
+const ORDER_NUMBER_PATTERN = /^ZFR-\d{6}-\d{3,8}$/;
 
 function sendJson(res: ServerResponse, status: number, body: Record<string, unknown>): void {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(body));
+}
+
+async function verifyPendingInvoiceForProof(
+  orderNumber: string,
+  env: ServerEnvMap
+): Promise<{ ok: boolean; error?: string }> {
+  if (!ORDER_NUMBER_PATTERN.test(orderNumber)) {
+    return { ok: false, error: 'Nomor invoice transaksi tidak valid untuk unggah bukti.' };
+  }
+
+  const supabaseUrl = (env.SUPABASE_URL || env.VITE_SUPABASE_URL || '').trim();
+  const supabaseAnonKey = (env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '').trim();
+
+  if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('mock')) {
+    return { ok: true };
+  }
+
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/transactions?order_number=eq.${encodeURIComponent(orderNumber)}&select=id,status&limit=1`,
+      {
+        headers: {
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${supabaseAnonKey}`,
+        },
+      }
+    );
+    if (!res.ok) {
+      return { ok: false, error: 'Gagal memverifikasi nomor invoice transaksi.' };
+    }
+    const rows = (await res.json()) as Array<{ id?: string; status?: string }>;
+    const row = rows[0];
+    if (!row || !row.id) {
+      return { ok: false, error: 'Invoice transaksi tidak ditemukan di database.' };
+    }
+    if (row.status !== 'PENDING') {
+      return { ok: false, error: 'Transaksi sudah diverifikasi sehingga tidak perlu unggah ulang.' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Koneksi ke Supabase gagal saat memvalidasi invoice.' };
+  }
 }
 
 async function verifySupabaseBearer(
@@ -47,7 +91,7 @@ export function createCloudinarySignature(
   cloudName: string,
   apiKey: string,
   apiSecret: string,
-  folder = UPLOAD_FOLDER
+  folder = ADMIN_UPLOAD_FOLDER
 ): {
   cloudName: string;
   apiKey: string;
@@ -78,10 +122,24 @@ export async function handleCloudinarySignRequest(
     return;
   }
 
-  const authCheck = await verifySupabaseBearer(req.headers.authorization, env);
-  if (!authCheck.ok) {
-    sendJson(res, 401, { error: authCheck.error || 'Unauthorized' });
-    return;
+  const parsedUrl = new URL(req.url || '/', 'http://localhost');
+  const scope = parsedUrl.searchParams.get('scope') || '';
+  const orderNumber = (parsedUrl.searchParams.get('orderNumber') || '').trim();
+
+  let targetFolder = ADMIN_UPLOAD_FOLDER;
+  if (scope === 'payment_proof') {
+    const proofCheck = await verifyPendingInvoiceForProof(orderNumber, env);
+    if (!proofCheck.ok) {
+      sendJson(res, 403, { error: proofCheck.error || 'Akses unggah bukti ditolak.' });
+      return;
+    }
+    targetFolder = PROOF_UPLOAD_FOLDER;
+  } else {
+    const authCheck = await verifySupabaseBearer(req.headers.authorization, env);
+    if (!authCheck.ok) {
+      sendJson(res, 401, { error: authCheck.error || 'Unauthorized' });
+      return;
+    }
   }
 
   const cloudName = (env.CLOUDINARY_CLOUD_NAME || env.VITE_CLOUDINARY_CLOUD_NAME || '').trim();
@@ -95,6 +153,6 @@ export async function handleCloudinarySignRequest(
     return;
   }
 
-  const payload = createCloudinarySignature(cloudName, apiKey, apiSecret);
+  const payload = createCloudinarySignature(cloudName, apiKey, apiSecret, targetFolder);
   sendJson(res, 200, payload);
 }

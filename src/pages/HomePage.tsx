@@ -118,7 +118,7 @@ export const HomePage: React.FC = () => {
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D2E3FF]" />
-                  <span>Kode Unik QRIS</span>
+                  <span>QRIS Dinamis Otomatis</span>
                 </span>
               </div>
             </div>
@@ -316,8 +316,8 @@ export const HomePage: React.FC = () => {
                 icon: Landmark,
               },
               {
-                title: 'Verifikasi QRIS',
-                desc: 'Rekonsiliasi pembayaran lewat kode verifikasi unik.',
+                title: 'QRIS Dinamis',
+                desc: 'Nominal pembayaran langsung terkunci otomatis pada QRIS DANA.',
                 icon: CheckCircle2,
               },
               {
@@ -378,7 +378,10 @@ export const HomePage: React.FC = () => {
         ) : (
         <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-3 no-scrollbar">
           {programs.slice(0, 3).map((prog, idx) => {
-            const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
+            const pct =
+              prog.target_amount > 0
+                ? Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100)
+                : 0;
             return (
               <MotionReveal
                 key={prog.id}

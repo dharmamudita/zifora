@@ -7,14 +7,37 @@
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F5F8FE;
     color: #111827;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Dynamic viewport height for iOS Safari bottom address bar */
+@supports (min-height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+  .max-h-\[90vh\] {
+    max-height: 90dvh;
+  }
+}
+
+/* Prevent iOS Safari zoom-on-focus for form controls below 16px */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -63,7 +86,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -74,7 +97,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -131,7 +154,7 @@
   animation: zfMarkerPulse 2s ease-in-out infinite;
 }
 
-/* Tactile Card Elevation */
+/* Tactile Card Elevation (only on true hover pointers so iOS taps never stick) */
 .zifora-card-hover {
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -139,16 +162,20 @@
     border-color 0.32s ease;
 }
 
-.zifora-card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 38px -12px rgba(19, 38, 94, 0.16), 0 6px 14px -4px rgba(31, 58, 139, 0.08);
-  border-color: rgba(31, 58, 139, 0.26);
+@media (hover: hover) and (pointer: fine) {
+  .zifora-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px -12px rgba(19, 38, 94, 0.16), 0 6px 14px -4px rgba(31, 58, 139, 0.08);
+    border-color: rgba(31, 58, 139, 0.26);
+  }
 }
 
-/* Hide scrollbars cleanly for horizontal mobile snap strips */
+/* Hide scrollbars cleanly with smooth iOS momentum for horizontal mobile snap strips */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -200,8 +227,10 @@
   pointer-events: none;
 }
 
-.btn-specular:hover::after {
-  animation: ctaSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+@media (hover: hover) and (pointer: fine) {
+  .btn-specular:hover::after {
+    animation: ctaSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -210,13 +239,288 @@
   .animate-modalIn,
   .animate-floatSlow,
   .zifora-marker-pulse,
-  .btn-specular:hover::after {
+  .btn-specular:hover::after,
+  .zf-splash-aura,
+  .zf-splash-orbit,
+  .zf-splash-sonar,
+  .zf-draw-rim,
+  .zf-facets-bloom,
+  .zf-draw-ledger,
+  .zf-bar-1,
+  .zf-bar-2,
+  .zf-bar-3,
+  .zf-hand-left,
+  .zf-hand-right,
+  .zf-pin-drop,
+  .zf-wave-1,
+  .zf-wave-2,
+  .zf-splash-wordmark,
+  .zf-splash-sheen,
+  .zf-splash-tagline,
+  .zf-splash-progress {
     animation: none !important;
   }
 
   .zifora-card-hover:hover {
     transform: none !important;
   }
+}
+
+/* Pre-mount public intro dark surface preventing flash on initial load */
+html.zf-intro-pending,
+html.zf-intro-pending body {
+  background-color: #0b1942;
+  overflow: hidden;
+}
+
+/* Original ZIFORA Splash Choreography (Pure GPU transform / stroke / opacity) */
+@keyframes zfDrawStroke {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes zfFacetBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+}
+
+@keyframes zfHandLeftIn {
+  0% {
+    opacity: 0;
+    transform: translate(-14px, 8px) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes zfHandRightIn {
+  0% {
+    opacity: 0;
+    transform: translate(14px, 8px) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes zfBarGrow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes zfPinDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zfSonarPing {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(3.2);
+  }
+}
+
+@keyframes zfWaveSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes zfWordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zfSheenPass {
+  0% {
+    transform: translateX(0) skewX(-16deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340px) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes zfOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zfProgressSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.zf-splash-aura {
+  animation: fadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zf-splash-orbit {
+  animation: zfOrbitSlow 28s linear infinite;
+}
+
+.zf-draw-rim {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: zfDrawStroke 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.zf-draw-rim-r {
+  animation-delay: 0.3s;
+}
+
+.zf-facets-bloom {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zfFacetBloom 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.zf-draw-ledger {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: zfDrawStroke 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.zf-bar-1,
+.zf-bar-2,
+.zf-bar-3 {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.zf-bar-1 {
+  animation: zfBarGrow 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+.zf-bar-2 {
+  animation: zfBarGrow 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.82s forwards;
+}
+
+.zf-bar-3 {
+  animation: zfBarGrow 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.99s forwards;
+}
+
+.zf-hand-left,
+.zf-hand-right {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.zf-hand-left {
+  animation: zfHandLeftIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.zf-hand-right {
+  animation: zfHandRightIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.zf-pin-drop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: zfPinDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.9s forwards;
+}
+
+.zf-splash-sonar {
+  opacity: 0;
+  animation: zfSonarPing 1.25s cubic-bezier(0.22, 1, 0.36, 1) 2.42s forwards;
+}
+
+.zf-wave-1,
+.zf-wave-2 {
+  opacity: 0;
+}
+
+.zf-wave-1 {
+  animation: zfWaveSlide 0.75s cubic-bezier(0.22, 1, 0.36, 1) 2.15s forwards;
+}
+
+.zf-wave-2 {
+  animation: zfWaveSlide 0.75s cubic-bezier(0.22, 1, 0.36, 1) 2.35s forwards;
+}
+
+.zf-splash-wordmark {
+  opacity: 0;
+  animation: zfWordReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+}
+
+.zf-splash-sheen {
+  opacity: 0;
+  animation: zfSheenPass 1.15s cubic-bezier(0.25, 1, 0.5, 1) 2.65s forwards;
+}
+
+.zf-splash-tagline {
+  opacity: 0;
+  animation: zfWordReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.25s forwards;
+}
+
+.zf-splash-progress {
+  transform: scaleX(0);
+  animation: zfProgressSweep 3.7s cubic-bezier(0.35, 0, 0.25, 1) 0.15s forwards;
 }
 
 /* Custom Scrollbar */
