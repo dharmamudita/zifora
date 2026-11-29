@@ -416,49 +416,51 @@ export const ZakatPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Zakat Programs */}
-        <div className="space-y-5">
-          <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
+        {/* Zakat Programs (Kiri-kanan horizontal snap di mobile) */}
+        <div className="space-y-4 sm:space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#13265E] font-display tracking-tight">
             Program Penyaluran Zakat
           </h2>
 
           {zakatPrograms.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
-              <p className="text-sm font-semibold text-[#13265E]">
+            <div className="max-w-md mx-auto bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center border border-[#D2E3FF] shadow-zifora">
+              <p className="text-xs sm:text-sm font-semibold text-[#13265E]">
                 Belum ada program zakat yang dipublikasikan.
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-[11px] sm:text-xs text-gray-500 mt-1">
                 Program yang ditambahkan oleh pengelola akan tampil real-time di sini.
               </p>
             </div>
           ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
             {zakatPrograms.map((prog) => {
               const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
               return (
                 <div
                   key={prog.id}
-                  className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10 flex flex-col justify-between space-y-4"
+                  className={`w-[78vw] max-w-[300px] md:w-auto md:max-w-none flex-shrink-0 snap-start bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover flex flex-col justify-between space-y-4 ${
+                    zakatPrograms.length === 1 ? 'mx-auto md:mx-0' : ''
+                  }`}
                 >
-                  <div className="flex items-start space-x-4">
+                  <div className="flex items-start space-x-3 sm:space-x-4">
                     <img
                       src={prog.image_url}
                       alt={prog.title}
                       loading="lazy"
-                      className="w-24 h-24 rounded-2xl object-cover flex-shrink-0"
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover flex-shrink-0"
                     />
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded">
                         {prog.subcategory}
                       </span>
-                      <h3 className="font-bold text-base text-[#13265E] leading-snug">{prog.title}</h3>
-                      <p className="text-xs text-gray-500 line-clamp-2">{prog.description}</p>
+                      <h3 className="font-bold text-sm sm:text-base text-[#13265E] leading-snug line-clamp-2">{prog.title}</h3>
+                      <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-2">{prog.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="w-full bg-[#EEF4FC] rounded-full h-1.5 overflow-hidden">
-                      <div className="bg-[#1F3A8B] h-1.5 rounded-full" style={{ width: `${pct}%` }} />
+                      <div className="bg-[#1F3A8B] h-1.5 rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
                     </div>
                     <div className="flex items-center justify-between pt-1.5 text-xs tabular-nums">
                       <span className="text-gray-600">
@@ -466,7 +468,7 @@ export const ZakatPage: React.FC = () => {
                       </span>
                       <Link
                         to={`/checkout?programId=${prog.id}&type=zakat`}
-                        className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition"
+                        className="py-2 px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition whitespace-nowrap"
                       >
                         Salurkan
                       </Link>

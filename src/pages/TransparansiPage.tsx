@@ -16,6 +16,7 @@ import {
 } from '../utils/format';
 import { DocumentModal, BeritaAcaraDocumentData } from '../components/common/DocumentModal';
 import { GeometricBackdrop } from '../components/common/GeometricBackdrop';
+import { MotionReveal, AnimatedNumber } from '../components/common/MotionReveal';
 
 export const TransparansiPage: React.FC = () => {
   useZiforaSync();
@@ -78,43 +79,49 @@ export const TransparansiPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Summary */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Total Dana Masuk
-            </span>
-            <span className="text-2xl font-black text-[#13265E] font-display tabular-nums mt-1.5 block">
-              {formatRupiah(totalCollected)}
-            </span>
-            <span className="text-xs text-[#1F3A8B] font-medium mt-1 block">
-              {programs.length} program aktif
-            </span>
-          </div>
+        {/* Summary (2-col kiri-kanan on mobile) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+          <MotionReveal delayMs={0}>
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Total Dana Masuk
+              </span>
+              <span className="text-base sm:text-2xl font-black text-[#13265E] font-display tabular-nums mt-1 block truncate">
+                <AnimatedNumber value={totalCollected} format={formatRupiah} />
+              </span>
+              <span className="text-[10px] sm:text-xs text-[#1F3A8B] font-medium mt-1 block">
+                {programs.length} program aktif
+              </span>
+            </div>
+          </MotionReveal>
 
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Dana Tersalurkan ({ratioPct}%)
-            </span>
-            <span className="text-2xl font-black text-[#1F3A8B] font-display tabular-nums mt-1.5 block">
-              {formatRupiah(totalDisbursed)}
-            </span>
-            <span className="text-xs text-gray-500 mt-1 block tabular-nums">
-              Operasional amil {amilRatioPct}% ({formatRupiah(totalAmil)})
-            </span>
-          </div>
+          <MotionReveal delayMs={65}>
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Dana Tersalurkan ({ratioPct}%)
+              </span>
+              <span className="text-base sm:text-2xl font-black text-[#1F3A8B] font-display tabular-nums mt-1 block truncate">
+                <AnimatedNumber value={totalDisbursed} format={formatRupiah} />
+              </span>
+              <span className="text-[10px] sm:text-xs text-gray-500 mt-1 block tabular-nums truncate">
+                Amil {amilRatioPct}% ({formatRupiah(totalAmil)})
+              </span>
+            </div>
+          </MotionReveal>
 
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Verifikasi Transaksi
-            </span>
-            <span className="text-2xl font-black text-[#2749A3] font-display tabular-nums mt-1.5 block">
-              {verifiedCount} / {transactions.length} Lunas
-            </span>
-            <span className="text-xs text-gray-500 mt-1 block">
-              Tercatat real-time di buku kas publik
-            </span>
-          </div>
+          <MotionReveal delayMs={130} className="col-span-2 md:col-span-1">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Verifikasi Transaksi
+              </span>
+              <span className="text-lg sm:text-2xl font-black text-[#2749A3] font-display tabular-nums mt-1 block">
+                {verifiedCount} / {transactions.length} Lunas
+              </span>
+              <span className="text-[10px] sm:text-xs text-gray-500 mt-1 block">
+                Tercatat real-time di buku kas publik
+              </span>
+            </div>
+          </MotionReveal>
         </div>
 
         {/* Allocation Ratio Bar */}
@@ -313,24 +320,24 @@ export const TransparansiPage: React.FC = () => {
           )}
         </div>
 
-        {/* Field Distribution Reports */}
-        <div className="space-y-5">
-          <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
+        {/* Field Distribution Reports (Kiri-kanan carousel on mobile) */}
+        <div className="space-y-4 sm:space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#13265E] font-display tracking-tight">
             Berita Acara Penyaluran
           </h2>
 
           {reports.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
-              <p className="text-sm font-semibold text-[#13265E]">
+            <div className="max-w-md mx-auto bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center border border-[#D2E3FF] shadow-zifora">
+              <p className="text-xs sm:text-sm font-semibold text-[#13265E]">
                 Belum ada dokumen berita acara penyaluran.
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-[11px] sm:text-xs text-gray-500 mt-1">
                 Berita acara yang diterbitkan oleh pengelola akan tampil real-time di sini.
               </p>
             </div>
           ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {reports.map((rep) => {
+          <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
+            {reports.map((rep, idx) => {
               const modalDoc: BeritaAcaraDocumentData = {
                 kind: 'berita_acara',
                 docNumber: rep.doc_number,
@@ -342,35 +349,40 @@ export const TransparansiPage: React.FC = () => {
                 summary: rep.summary,
               };
               return (
-              <div
+              <MotionReveal
                 key={rep.id}
-                className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10 flex flex-col justify-between space-y-4"
+                delayMs={idx * 70}
+                className={`w-[78vw] max-w-[300px] md:w-auto md:max-w-none flex-shrink-0 snap-start flex ${
+                  reports.length === 1 ? 'mx-auto md:mx-0' : ''
+                }`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded">
-                      {rep.report_date}
+                <div className="w-full bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover flex flex-col justify-between space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded">
+                        {rep.report_date}
+                      </span>
+                      <h3 className="font-bold text-sm sm:text-base text-[#13265E] leading-snug line-clamp-2">{rep.title}</h3>
+                      <p className="text-[11px] sm:text-xs text-gray-500 truncate">Mitra: {rep.partner}</p>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-[#13265E] tabular-nums whitespace-nowrap">
+                      {rep.amount}
                     </span>
-                    <h3 className="font-bold text-base text-[#13265E] leading-snug">{rep.title}</h3>
-                    <p className="text-xs text-gray-500">Mitra: {rep.partner}</p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#13265E] tabular-nums whitespace-nowrap">
-                    {rep.amount}
-                  </span>
-                </div>
 
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="text-[#1F3A8B] font-semibold">{rep.status}</span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDoc(modalDoc)}
-                    className="inline-flex items-center space-x-1.5 text-xs text-[#1F3A8B] font-bold hover:text-[#13265E] transition"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>Lihat BA</span>
-                  </button>
+                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span className="text-[#1F3A8B] font-semibold">{rep.status}</span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDoc(modalDoc)}
+                      className="inline-flex items-center space-x-1.5 text-xs text-[#1F3A8B] font-bold hover:text-[#13265E] transition"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Lihat BA</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </MotionReveal>
               );
             })}
           </div>

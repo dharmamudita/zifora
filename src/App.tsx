@@ -26,24 +26,26 @@ const AppLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#F5F8FE] text-[#111827] relative">
       {!isAdminRoute && <GeometricBackdrop variant="light-canvas" />}
       {!isAdminRoute && <Navbar />}
-      {/* Main body without gap so hero flows to top */}
+      {/* Main body with smooth route transition */}
       <main className="flex-grow flex flex-col relative z-10">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/zakat" element={<ZakatPage />} />
-          <Route path="/wakaf" element={<WakafPage />} />
-          <Route path="/infak-sedekah" element={<InfakSedekahPage />} />
-          <Route path="/peta" element={<PetaZiswafPage />} />
-          <Route path="/transparansi" element={<TransparansiPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          {/* Hidden Admin Portal */}
-          <Route path="/admin" element={<PortalPage />} />
-          <Route path="/portal" element={<PortalPage />} />
-          <Route path="/admin-login" element={<LoginPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          {/* Fallback route */}
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+        <div key={normalizedPath} className="flex-grow flex flex-col animate-pageEnter">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/zakat" element={<ZakatPage />} />
+            <Route path="/wakaf" element={<WakafPage />} />
+            <Route path="/infak-sedekah" element={<InfakSedekahPage />} />
+            <Route path="/peta" element={<PetaZiswafPage />} />
+            <Route path="/transparansi" element={<TransparansiPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            {/* Hidden Admin Portal */}
+            <Route path="/admin" element={<PortalPage />} />
+            <Route path="/portal" element={<PortalPage />} />
+            <Route path="/admin-login" element={<LoginPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            {/* Fallback route */}
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
       </main>
       {!isAdminRoute && <Footer />}
     </div>

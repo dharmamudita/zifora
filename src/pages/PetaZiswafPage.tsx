@@ -123,9 +123,9 @@ export const PetaZiswafPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-zifora border border-[#1F3A8B]/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div className="bg-white rounded-2xl p-3.5 sm:p-5 shadow-zifora border border-[#1F3A8B]/10">
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0 md:flex-wrap">
               {[
                 { id: 'ALL', label: `Semua (${points.length})`, dot: null },
                 { id: 'zakat', label: 'Zakat', dot: TYPE_DOT_COLORS.zakat },
@@ -139,7 +139,7 @@ export const PetaZiswafPage: React.FC = () => {
                     key={btn.id}
                     type="button"
                     onClick={() => handleFilterChange(btn.id as FilterType)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition inline-flex items-center space-x-2 border ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition inline-flex items-center space-x-2 border ${
                       active
                         ? 'bg-[#1F3A8B] text-white border-[#1F3A8B] shadow-sm'
                         : 'bg-[#F5F8FE] text-gray-700 border-gray-200 hover:bg-[#E8F0FC]'
@@ -179,7 +179,7 @@ export const PetaZiswafPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="relative w-full h-[540px] rounded-2xl overflow-hidden border border-gray-200">
+            <div className="relative w-full h-[390px] sm:h-[490px] lg:h-[540px] rounded-2xl overflow-hidden border border-gray-200">
               <ZiswafMap
                 points={filteredPoints}
                 selectedPoint={selectedPoint}

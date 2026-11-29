@@ -55,11 +55,11 @@
   border: 1px solid rgba(210, 227, 255, 0.22);
 }
 
-/* Purposeful subtle entrance animation */
+/* Modern Motion Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -67,8 +67,92 @@
   }
 }
 
+@keyframes zfPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zfModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes zfFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes zfMarkerPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .animate-fadeIn {
-  animation: fadeIn 0.22s ease-out forwards;
+  animation: fadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pageEnter {
+  animation: zfPageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modalIn {
+  animation: zfModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-floatSlow {
+  animation: zfFloat 4.5s ease-in-out infinite;
+}
+
+.zifora-marker-pulse {
+  animation: zfMarkerPulse 2s ease-in-out infinite;
+}
+
+/* Tactile Card Elevation */
+.zifora-card-hover {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.zifora-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px -12px rgba(19, 38, 94, 0.16), 0 6px 14px -4px rgba(31, 58, 139, 0.08);
+  border-color: rgba(31, 58, 139, 0.26);
+}
+
+/* Hide scrollbars cleanly for horizontal mobile snap strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Modern Cursor-Tracking Navbar Glass Spotlight */
@@ -122,8 +206,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fadeIn,
+  .animate-pageEnter,
+  .animate-modalIn,
+  .animate-floatSlow,
+  .zifora-marker-pulse,
   .btn-specular:hover::after {
     animation: none !important;
+  }
+
+  .zifora-card-hover:hover {
+    transform: none !important;
   }
 }
 

@@ -4,6 +4,7 @@ import { Sun, ArrowRight } from 'lucide-react';
 import { getStoredPrograms, useZiforaSync } from '../services/dataStore';
 import { formatRupiah, parsePositiveNumber } from '../utils/format';
 import { GeometricBackdrop } from '../components/common/GeometricBackdrop';
+import { MotionReveal } from '../components/common/MotionReveal';
 
 export const InfakSedekahPage: React.FC = () => {
   useZiforaSync();
@@ -94,70 +95,75 @@ export const InfakSedekahPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Program List */}
-        <div className="space-y-5">
-          <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
+        {/* Program List (Kiri-kanan horizontal snap di mobile) */}
+        <div className="space-y-4 sm:space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#13265E] font-display tracking-tight">
             Program Kemanusiaan Aktif
           </h2>
 
           {infakPrograms.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
-              <p className="text-sm font-semibold text-[#13265E]">
+            <div className="max-w-md mx-auto bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center border border-[#D2E3FF] shadow-zifora">
+              <p className="text-xs sm:text-sm font-semibold text-[#13265E]">
                 Belum ada program infak &amp; sedekah aktif.
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-[11px] sm:text-xs text-gray-500 mt-1">
                 Program yang ditambahkan oleh pengelola akan tampil real-time di sini.
               </p>
             </div>
           ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {infakPrograms.map((prog) => {
+          <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
+            {infakPrograms.map((prog, idx) => {
               const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
               return (
-                <div
+                <MotionReveal
                   key={prog.id}
-                  className="bg-white rounded-3xl p-6 shadow-zifora border border-[#1F3A8B]/10 flex flex-col justify-between space-y-4"
+                  delayMs={idx * 70}
+                  className={`w-[78vw] max-w-[300px] md:w-auto md:max-w-none flex-shrink-0 snap-start flex ${
+                    infakPrograms.length === 1 ? 'mx-auto md:mx-0' : ''
+                  }`}
                 >
-                  <div className="flex items-start space-x-4">
-                    <img
-                      src={prog.image_url}
-                      alt={prog.title}
-                      loading="lazy"
-                      className="w-24 h-24 rounded-2xl object-cover flex-shrink-0"
-                    />
-                    <div className="space-y-1">
-                      <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded uppercase">
-                        {prog.category} • {prog.subcategory}
-                      </span>
-                      <h3 className="font-bold text-base text-[#13265E] leading-snug">{prog.title}</h3>
-                      <p className="text-xs text-gray-500 line-clamp-2">{prog.description}</p>
+                  <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover flex flex-col justify-between space-y-4">
+                    <div className="flex items-start space-x-3 sm:space-x-4">
+                      <img
+                        src={prog.image_url}
+                        alt={prog.title}
+                        loading="lazy"
+                        className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover flex-shrink-0"
+                      />
+                      <div className="space-y-1 min-w-0">
+                        <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded uppercase">
+                          {prog.category} • {prog.subcategory}
+                        </span>
+                        <h3 className="font-bold text-sm sm:text-base text-[#13265E] leading-snug line-clamp-2">{prog.title}</h3>
+                        <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-2">{prog.description}</p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <div className="w-full bg-[#EEF4FC] rounded-full h-2 overflow-hidden">
-                      <div className="bg-[#1F3A8B] h-2 rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="space-y-2">
+                      <div className="w-full bg-[#EEF4FC] rounded-full h-2 overflow-hidden">
+                        <div className="bg-[#1F3A8B] h-2 rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
+                      </div>
+                      <div className="flex justify-between text-[11px] sm:text-xs text-gray-600 tabular-nums">
+                        <span>
+                          Terkumpul <strong className="text-[#1F3A8B]">{formatRupiah(prog.collected_amount)}</strong>
+                        </span>
+                        <span>Target {formatRupiah(prog.target_amount)}</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between text-xs text-gray-600 tabular-nums">
-                      <span>
-                        Terkumpul <strong className="text-[#1F3A8B]">{formatRupiah(prog.collected_amount)}</strong>
-                      </span>
-                      <span>Target {formatRupiah(prog.target_amount)}</span>
-                    </div>
-                  </div>
 
-                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-xs text-gray-500 tabular-nums">
-                      {prog.beneficiary_count.toLocaleString('id-ID')} Penerima Manfaat
-                    </span>
-                    <Link
-                      to={`/checkout?programId=${prog.id}&type=${prog.category}`}
-                      className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition"
-                    >
-                      Salurkan
-                    </Link>
+                    <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
+                      <span className="text-[11px] sm:text-xs text-gray-500 tabular-nums">
+                        {prog.beneficiary_count.toLocaleString('id-ID')} Penerima
+                      </span>
+                      <Link
+                        to={`/checkout?programId=${prog.id}&type=${prog.category}`}
+                        className="py-2 px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition"
+                      >
+                        Salurkan
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                </MotionReveal>
               );
             })}
           </div>

@@ -4,6 +4,7 @@ import { MapPin, ArrowRight } from 'lucide-react';
 import { getStoredAssets, getStoredPrograms, useZiforaSync } from '../services/dataStore';
 import { formatRupiah, resolveCheckoutTargetForPoint } from '../utils/format';
 import { GeometricBackdrop } from '../components/common/GeometricBackdrop';
+import { MotionReveal, AnimatedNumber } from '../components/common/MotionReveal';
 
 export const WakafPage: React.FC = () => {
   useZiforaSync();
@@ -44,54 +45,60 @@ export const WakafPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Valuasi Aset Wakaf
-            </span>
-            <span className="text-2xl font-black text-[#13265E] font-display tabular-nums mt-1.5 block">
-              {formatRupiah(totalWakafValuation)}
-            </span>
-            <span className="text-xs text-[#1F3A8B] font-medium mt-1 block">
-              {assets.length} aset aktif
-            </span>
-          </div>
+        {/* Stats (kiri-kanan 2-col on mobile) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+          <MotionReveal delayMs={0}>
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Valuasi Aset Wakaf
+              </span>
+              <span className="text-base sm:text-2xl font-black text-[#13265E] font-display tabular-nums mt-1 block truncate">
+                <AnimatedNumber value={totalWakafValuation} format={formatRupiah} />
+              </span>
+              <span className="text-[10px] sm:text-xs text-[#1F3A8B] font-medium mt-1 block">
+                {assets.length} aset aktif
+              </span>
+            </div>
+          </MotionReveal>
 
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Imbal Hasil Bulanan
-            </span>
-            <span className="text-2xl font-black text-[#1F3A8B] font-display tabular-nums mt-1.5 block">
-              {formatRupiah(totalYieldMonthly)} / bln
-            </span>
-            <span className="text-xs text-gray-500 mt-1 block">
-              Surplus dialirkan ke program mustahik
-            </span>
-          </div>
+          <MotionReveal delayMs={65}>
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Imbal Hasil Bulanan
+              </span>
+              <span className="text-base sm:text-2xl font-black text-[#1F3A8B] font-display tabular-nums mt-1 block truncate">
+                <AnimatedNumber value={totalYieldMonthly} format={(n) => `${formatRupiah(n)} / bln`} />
+              </span>
+              <span className="text-[10px] sm:text-xs text-gray-500 mt-1 block">
+                Surplus ke program mustahik
+              </span>
+            </div>
+          </MotionReveal>
 
-          <div className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10">
-            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
-              Status Operasional Aset
-            </span>
-            <span className="text-xl font-extrabold text-[#2749A3] font-display mt-1.5 block tabular-nums">
-              {operationalCount} Aset Aktif
-            </span>
-            <span className="text-xs text-gray-500 mt-1 block tabular-nums">
-              {assets.length - operationalCount} aset dalam progres pembangunan
-            </span>
-          </div>
+          <MotionReveal delayMs={130} className="col-span-2 md:col-span-1">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover h-full">
+              <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+                Status Operasional Aset
+              </span>
+              <span className="text-lg sm:text-xl font-extrabold text-[#2749A3] font-display mt-1 block tabular-nums">
+                {operationalCount} Aset Aktif
+              </span>
+              <span className="text-[10px] sm:text-xs text-gray-500 mt-1 block tabular-nums">
+                {assets.length - operationalCount} aset dalam progres pembangunan
+              </span>
+            </div>
+          </MotionReveal>
         </div>
 
         {/* Physical Asset Tracker */}
         {selectedAsset ? (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#13265E] font-display tracking-tight">
               Aset Wakaf dalam Pengelolaan
             </h2>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5 space-y-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+              <div className="lg:col-span-5 flex lg:flex-col gap-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 no-scrollbar">
                 {assets.map((asset) => {
                   const selected = selectedAsset.id === asset.id;
                   return (
@@ -99,7 +106,7 @@ export const WakafPage: React.FC = () => {
                       type="button"
                       key={asset.id}
                       onClick={() => setSelectedAssetId(asset.id)}
-                      className={`w-full text-left p-5 rounded-2xl border transition-all ${
+                      className={`w-[68vw] max-w-[250px] lg:w-full lg:max-w-none flex-shrink-0 snap-start text-left p-4 sm:p-5 rounded-2xl border transition-all ${
                         selected
                           ? 'border-[#1F3A8B] bg-[#E8F0FC] shadow-sm'
                           : 'border-gray-200 bg-white hover:border-[#1F3A8B]/35'
@@ -113,14 +120,14 @@ export const WakafPage: React.FC = () => {
                           {asset.progress_percentage}%
                         </span>
                       </div>
-                      <h3 className="font-bold text-sm text-[#13265E]">{asset.name}</h3>
-                      <p className="text-xs text-gray-500 flex items-center space-x-1 mt-1">
+                      <h3 className="font-bold text-xs sm:text-sm text-[#13265E] line-clamp-1">{asset.name}</h3>
+                      <p className="text-[11px] sm:text-xs text-gray-500 flex items-center space-x-1 mt-1">
                         <MapPin className="w-3 h-3 text-[#1F3A8B] flex-shrink-0" />
-                        <span>{asset.location}</span>
+                        <span className="truncate">{asset.location}</span>
                       </p>
                       <div className="w-full bg-white rounded-full h-1.5 mt-3 overflow-hidden border border-blue-200/70">
                         <div
-                          className="bg-[#1F3A8B] h-1.5 rounded-full"
+                          className="bg-[#1F3A8B] h-1.5 rounded-full transition-all duration-500"
                           style={{ width: `${asset.progress_percentage}%` }}
                         />
                       </div>
@@ -215,37 +222,41 @@ export const WakafPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
-            <p className="text-sm font-semibold text-[#13265E]">
+          <div className="max-w-md mx-auto bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center border border-[#D2E3FF] shadow-zifora">
+            <p className="text-xs sm:text-sm font-semibold text-[#13265E]">
               Belum ada aset wakaf produktif yang terdaftar.
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-[11px] sm:text-xs text-gray-500 mt-1">
               Data aset wakaf yang ditambahkan oleh pengelola akan tampil real-time di halaman ini.
             </p>
           </div>
         )}
 
         {/* Active Wakaf Programs */}
-        <div className="space-y-5">
-          <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
+        <div className="space-y-4 sm:space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#13265E] font-display tracking-tight">
             Program Wakaf Uang Berjalan
           </h2>
 
           {wakafPrograms.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
-              <p className="text-sm font-semibold text-[#13265E]">
+            <div className="max-w-md mx-auto bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center border border-[#D2E3FF] shadow-zifora">
+              <p className="text-xs sm:text-sm font-semibold text-[#13265E]">
                 Belum ada program wakaf uang aktif.
               </p>
             </div>
           ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {wakafPrograms.map((prog) => {
+          <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 no-scrollbar">
+            {wakafPrograms.map((prog, idx) => {
               const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
               return (
-                <div
+                <MotionReveal
                   key={prog.id}
-                  className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10 flex flex-col justify-between space-y-4"
+                  delayMs={idx * 70}
+                  className={`w-[78vw] max-w-[300px] md:w-auto md:max-w-none flex-shrink-0 snap-start flex ${
+                    wakafPrograms.length === 1 ? 'mx-auto md:mx-0' : ''
+                  }`}
                 >
+                  <div className="w-full bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-zifora border border-[#1F3A8B]/10 zifora-card-hover flex flex-col justify-between space-y-4">
                   <div className="flex items-start space-x-4">
                     <img
                       src={prog.image_url}
@@ -272,13 +283,14 @@ export const WakafPage: React.FC = () => {
                       </span>
                       <Link
                         to={`/checkout?programId=${prog.id}&type=wakaf`}
-                        className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition"
+                        className="py-2 px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition whitespace-nowrap"
                       >
-                        Tunaikan Wakaf
+                        Tunaikan
                       </Link>
                     </div>
                   </div>
                 </div>
+                </MotionReveal>
               );
             })}
           </div>

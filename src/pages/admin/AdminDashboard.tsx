@@ -65,6 +65,8 @@ import {
 import { GeometricBackdrop } from '../../components/common/GeometricBackdrop';
 import { ZiforaLogo } from '../../components/common/ZiforaLogo';
 import { DocumentModal, DocumentModalData } from '../../components/common/DocumentModal';
+import { LocationPickerMap } from '../../components/map/LocationPickerMap';
+import { AnimatedNumber } from '../../components/common/MotionReveal';
 
 interface AdminDashboardProps {
   currentUser: UserProfile;
@@ -1024,28 +1026,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
             </div>
           )}
 
-          {/* 4 INTERACTIVE KPI CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums">
+          {/* 4 INTERACTIVE KPI CARDS (2x2 kiri-kanan on mobile) */}
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 tabular-nums">
             <button
               type="button"
               onClick={() => selectTab('programs')}
-              className={`text-left bg-white p-5 rounded-3xl shadow-zifora border transition-all flex items-center space-x-4 hover:-translate-y-0.5 ${
+              className={`text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-zifora border zifora-card-hover flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 ${
                 activeTab === 'programs'
                   ? 'border-[#1F3A8B]/40 ring-2 ring-[#1F3A8B]/10'
                   : 'border-[#1F3A8B]/10'
               }`}
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
-                <TrendingUp className="w-6 h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
+                <TrendingUp className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="min-w-0">
-                <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+              <div className="min-w-0 w-full">
+                <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
                   Dana Terhimpun
                 </span>
-                <span className="text-xl font-black text-[#13265E] font-display block mt-0.5 truncate">
-                  {formatRupiah(totalCollected)}
+                <span className="text-sm sm:text-xl font-black text-[#13265E] font-display block mt-0.5 truncate">
+                  <AnimatedNumber value={totalCollected} format={formatRupiah} />
                 </span>
-                <span className="text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-[#1F3A8B] font-medium block mt-0.5 truncate">
                   {programs.length} program • {settings.disbursement_ratio_pct}% disalurkan
                 </span>
               </div>
@@ -1054,23 +1056,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
             <button
               type="button"
               onClick={() => selectTab('assets')}
-              className={`text-left bg-white p-5 rounded-3xl shadow-zifora border transition-all flex items-center space-x-4 hover:-translate-y-0.5 ${
+              className={`text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-zifora border zifora-card-hover flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 ${
                 activeTab === 'assets'
                   ? 'border-[#1F3A8B]/40 ring-2 ring-[#1F3A8B]/10'
                   : 'border-[#1F3A8B]/10'
               }`}
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#2749A3] flex-shrink-0">
-                <Building2 className="w-6 h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#2749A3] flex-shrink-0">
+                <Building2 className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="min-w-0">
-                <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+              <div className="min-w-0 w-full">
+                <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
                   Valuasi Wakaf
                 </span>
-                <span className="text-xl font-black text-[#13265E] font-display block mt-0.5 truncate">
-                  {formatRupiah(totalAssetValue)}
+                <span className="text-sm sm:text-xl font-black text-[#13265E] font-display block mt-0.5 truncate">
+                  <AnimatedNumber value={totalAssetValue} format={formatRupiah} />
                 </span>
-                <span className="text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
                   {assets.length} aset terdata
                 </span>
               </div>
@@ -1079,23 +1081,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
             <button
               type="button"
               onClick={() => selectTab('mustahik')}
-              className={`text-left bg-white p-5 rounded-3xl shadow-zifora border transition-all flex items-center space-x-4 hover:-translate-y-0.5 ${
+              className={`text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-zifora border zifora-card-hover flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 ${
                 activeTab === 'mustahik'
                   ? 'border-[#1F3A8B]/40 ring-2 ring-[#1F3A8B]/10'
                   : 'border-[#1F3A8B]/10'
               }`}
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
-                <Users className="w-6 h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
+                <Users className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="min-w-0">
-                <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+              <div className="min-w-0 w-full">
+                <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
                   Mustahik GIS
                 </span>
-                <span className="text-xl font-black text-[#13265E] font-display block mt-0.5">
+                <span className="text-sm sm:text-xl font-black text-[#13265E] font-display block mt-0.5">
                   {mustahikList.length} Penerima
                 </span>
-                <span className="text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
                   {verifiedMustahikCount} terverifikasi asnaf
                 </span>
               </div>
@@ -1104,29 +1106,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
             <button
               type="button"
               onClick={() => selectTab('transactions')}
-              className={`text-left bg-white p-5 rounded-3xl shadow-zifora border transition-all flex items-center space-x-4 hover:-translate-y-0.5 ${
+              className={`text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-zifora border zifora-card-hover flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 ${
                 activeTab === 'transactions'
                   ? 'border-[#1F3A8B]/40 ring-2 ring-[#1F3A8B]/10'
                   : 'border-[#1F3A8B]/10'
               }`}
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
-                <Receipt className="w-6 h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F0FC] flex items-center justify-center text-[#1F3A8B] flex-shrink-0">
+                <Receipt className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="min-w-0">
-                <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
+              <div className="min-w-0 w-full">
+                <span className="text-[10px] sm:text-[11px] text-gray-500 font-bold uppercase tracking-wider block">
                   Transaksi QRIS
                 </span>
-                <span className="text-xl font-black text-[#13265E] font-display block mt-0.5">
+                <span className="text-sm sm:text-xl font-black text-[#13265E] font-display block mt-0.5">
                   {transactions.length} Invoice
                 </span>
-                <span className="text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-[#1F3A8B] font-medium block mt-0.5">
                   {verifiedTrxCount} lunas • {pendingTrxCount} menunggu
                 </span>
               </div>
             </button>
           </div>
 
+          <div key={activeTab} className="animate-pageEnter space-y-6">
           {/* TAB 1: PROGRAMS */}
         {activeTab === 'programs' && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-zifora border border-[#1F3A8B]/10 space-y-6">
@@ -2117,6 +2120,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
             </form>
           </div>
         )}
+          </div>
         </div>
       </div>
 
@@ -2127,7 +2131,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-modalIn">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-xl font-bold text-[#13265E] font-display tracking-tight">
                 {editingProgramId ? 'Edit Program ZISWAF' : 'Tambah Program ZISWAF'}
@@ -2270,46 +2274,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="space-y-3">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Wilayah
+                    Nama Wilayah Program
                   </label>
                   <input
                     type="text"
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
-                    placeholder="Contoh: Bandung"
-                    className="w-full px-3 py-2 rounded-xl border text-xs"
+                    placeholder="Contoh: Bandung, Jawa Barat (otomatis terisi saat klik peta)"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-[#1F3A8B]"
                     required
                   />
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Latitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={newLat}
-                    onChange={(e) => setNewLat(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Longitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={newLng}
-                    onChange={(e) => setNewLng(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
+                <LocationPickerMap
+                  latitude={newLat}
+                  longitude={newLng}
+                  locationLabel={newLocation}
+                  onChangeLocation={({ lat, lng, suggestedLabel }) => {
+                    setNewLat(lat);
+                    setNewLng(lng);
+                    if (suggestedLabel) setNewLocation(suggestedLabel);
+                  }}
+                />
               </div>
 
               <div className="pt-4 flex justify-end space-x-2">
@@ -2344,7 +2332,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-modalIn">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-xl font-bold text-[#13265E] font-display tracking-tight">
                 {editingAssetId ? 'Edit Aset Wakaf Produktif' : 'Tambah Aset Wakaf Produktif'}
@@ -2521,46 +2509,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="space-y-3">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Lokasi
+                    Nama Lokasi Aset Wakaf
                   </label>
                   <input
                     type="text"
                     value={assetLocation}
                     onChange={(e) => setAssetLocation(e.target.value)}
-                    placeholder="Kota / Provinsi"
-                    className="w-full px-3 py-2 rounded-xl border text-xs"
+                    placeholder="Contoh: Pandeglang, Banten (otomatis terisi saat klik peta)"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-[#1F3A8B]"
                     required
                   />
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Latitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={assetLat}
-                    onChange={(e) => setAssetLat(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Longitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={assetLng}
-                    onChange={(e) => setAssetLng(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
+                <LocationPickerMap
+                  latitude={assetLat}
+                  longitude={assetLng}
+                  locationLabel={assetLocation}
+                  onChangeLocation={({ lat, lng, suggestedLabel }) => {
+                    setAssetLat(lat);
+                    setAssetLng(lng);
+                    if (suggestedLabel) setAssetLocation(suggestedLabel);
+                  }}
+                />
               </div>
 
               <div className="pt-4 flex justify-end space-x-2">
@@ -2595,7 +2567,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-modalIn">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-xl font-bold text-[#13265E] font-display tracking-tight">
                 {editingMstId ? 'Edit Data Mustahik' : 'Tambah Data Mustahik'}
@@ -2686,57 +2658,46 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Kota
-                  </label>
-                  <input
-                    type="text"
-                    value={mstCity}
-                    onChange={(e) => setMstCity(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border text-xs"
-                    required
-                  />
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
+                      Kota / Kabupaten
+                    </label>
+                    <input
+                      type="text"
+                      value={mstCity}
+                      onChange={(e) => setMstCity(e.target.value)}
+                      placeholder="Otomatis dari peta"
+                      className="w-full px-3 py-2 rounded-xl border text-xs focus:ring-2 focus:ring-[#1F3A8B]"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
+                      Provinsi
+                    </label>
+                    <input
+                      type="text"
+                      value={mstProvince}
+                      onChange={(e) => setMstProvince(e.target.value)}
+                      placeholder="Otomatis dari peta"
+                      className="w-full px-3 py-2 rounded-xl border text-xs focus:ring-2 focus:ring-[#1F3A8B]"
+                      required
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Provinsi
-                  </label>
-                  <input
-                    type="text"
-                    value={mstProvince}
-                    onChange={(e) => setMstProvince(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border text-xs"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Lat
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={mstLat}
-                    onChange={(e) => setMstLat(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                    Lng
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    value={mstLng}
-                    onChange={(e) => setMstLng(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 rounded-xl border text-xs font-mono"
-                    required
-                  />
-                </div>
+                <LocationPickerMap
+                  latitude={mstLat}
+                  longitude={mstLng}
+                  locationLabel={[mstCity, mstProvince].filter(Boolean).join(', ')}
+                  onChangeLocation={({ lat, lng, suggestedCity, suggestedProvince }) => {
+                    setMstLat(lat);
+                    setMstLng(lng);
+                    if (suggestedCity) setMstCity(suggestedCity);
+                    if (suggestedProvince) setMstProvince(suggestedProvince);
+                  }}
+                />
               </div>
 
               <div>
@@ -2784,7 +2745,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto space-y-5 animate-modalIn">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-xl font-bold text-[#13265E] font-display tracking-tight">
                 {editingReportId ? 'Edit Berita Acara' : 'Terbitkan Berita Acara'}
