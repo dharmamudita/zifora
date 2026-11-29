@@ -144,7 +144,7 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ document, onClose 
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center space-x-1.5 text-[11px] font-bold text-[#13265E]">
                         <ImageIcon className="w-3.5 h-3.5 text-[#1F3A8B]" />
-                        <span>Screenshot Bukti Transfer Donatur</span>
+                        <span>Lampiran Bukti Pembayaran</span>
                       </span>
                       <a
                         href={document.paymentProofUrl}
@@ -164,14 +164,14 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ document, onClose 
                     >
                       <img
                         src={document.paymentProofUrl}
-                        alt={`Screenshot bukti transfer ${document.orderNumber}`}
+                        alt={`Bukti pembayaran ${document.orderNumber}`}
                         className="w-full max-h-72 object-contain mx-auto"
                       />
                     </a>
                   </div>
                 ) : (
                   <div className="p-3 rounded-xl bg-white/80 border border-dashed border-gray-200 text-[11px] text-gray-500 text-center">
-                    Belum ada lampiran screenshot bukti transfer pada transaksi ini.
+                    Belum ada lampiran bukti pembayaran pada transaksi ini.
                   </div>
                 )}
               </>

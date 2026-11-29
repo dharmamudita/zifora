@@ -118,7 +118,7 @@ export const HomePage: React.FC = () => {
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D2E3FF]" />
-                  <span>QRIS Dinamis Otomatis</span>
+                  <span>Pembayaran QRIS Terintegrasi</span>
                 </span>
               </div>
             </div>
@@ -316,8 +316,8 @@ export const HomePage: React.FC = () => {
                 icon: Landmark,
               },
               {
-                title: 'QRIS Dinamis',
-                desc: 'Nominal pembayaran langsung terkunci otomatis pada QRIS DANA.',
+                title: 'Pembayaran QRIS',
+                desc: 'Nominal transaksi langsung terisi otomatis saat pemindaian kode QRIS.',
                 icon: CheckCircle2,
               },
               {

@@ -26,7 +26,7 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
   fitrah_per_soul: 45000,
   disbursement_ratio_pct: 91,
   qris_static_payload: DEFAULT_STATIC_QRIS,
-  qris_merchant_name: 'VONETIS',
+  qris_merchant_name: 'ZIFORA, Organisasi',
   bank_name: '',
   bank_account_number: '',
   bank_account_holder: '',

@@ -349,13 +349,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     if (!file) return;
     setBusy(true);
     setModalError('');
-    setUploadMessage('Mengunggah foto ke Cloudinary...');
+    setUploadMessage('Mengunggah foto...');
     try {
       const res = await uploadToCloudinary(file);
       onDone(res.url);
-      setUploadMessage('Foto berhasil diunggah ke Cloudinary CDN.');
+      setUploadMessage('Foto berhasil diunggah.');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Gagal mengunggah foto ke Cloudinary.';
+      const msg = err instanceof Error ? err.message : 'Gagal mengunggah foto.';
       setUploadMessage(`Gagal: ${msg}`);
     } finally {
       setBusy(false);
@@ -717,7 +717,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
       const qrisMeta = parseQrisMetadata(normalizedQris);
       if (!normalizedQris || !qrisMeta.isValid) {
         setModalError(
-          'Payload QRIS statis tidak valid (checksum EMVCo/CRC-16 gagal). Unggah ulang gambar QRIS yang jelas atau klik Reset ke VONETIS.'
+          'Payload QRIS statis tidak valid (checksum CRC-16 gagal). Unggah ulang gambar QRIS yang jelas atau klik Reset Default.'
         );
         return;
       }
@@ -728,7 +728,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
         fitrah_per_soul: Math.max(10000, currentFitrah),
         disbursement_ratio_pct: Math.min(99, Math.max(50, currentRatio)),
         qris_static_payload: normalizedQris,
-        qris_merchant_name: qrisMeta.merchantName || 'VONETIS',
+        qris_merchant_name: qrisMeta.merchantName || 'ZIFORA, Organisasi',
         bank_name: currentBankName.trim(),
         bank_account_number: currentBankAccount.trim(),
         bank_account_holder: currentBankHolder.trim(),
@@ -785,7 +785,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     },
     transactions: {
       title: 'Verifikasi Pembayaran & QRIS',
-      subtitle: 'Pantau buku kas real-time, mutasi QRIS Dinamis / transfer bank, dan kelola direktori muzaki.',
+      subtitle: 'Pantau buku kas real-time, transaksi QRIS maupun transfer bank, dan kelola direktori muzaki.',
     },
     assets: {
       title: 'Portofolio Aset Wakaf Produktif',
@@ -801,7 +801,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
     },
     settings: {
       title: 'Pengaturan Layanan, Nisab & QRIS',
-      subtitle: 'Atur harga emas, zakat fitrah, QRIS Dinamis otomatis, dan rekening transfer bank.',
+      subtitle: 'Atur harga emas, zakat fitrah, kode QRIS, dan rekening transfer bank.',
     },
   };
 
@@ -1461,7 +1461,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                         <th className="py-3 px-4">Donatur</th>
                         <th className="py-3 px-4">Program</th>
                         <th className="py-3 px-4">Nominal</th>
-                        <th className="py-3 px-4">SS Bukti</th>
+                        <th className="py-3 px-4">Bukti Bayar</th>
                         <th className="py-3 px-4">Status</th>
                         <th className="py-3 px-4 text-center">Tindakan</th>
                       </tr>
@@ -1494,8 +1494,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                               {trx.unique_code > 0
                                 ? `Pokok ${formatRupiah(trx.base_amount)} (+${trx.unique_code})`
                                 : trx.payment_method === 'MANUAL_TRANSFER'
-                                  ? 'Transfer Bank (Nominal Persis)'
-                                  : 'QRIS Dinamis (Nominal Persis)'}
+                                  ? 'Transfer Bank'
+                                  : 'QRIS'}
                             </span>
                           </td>
                           <td className="py-3 px-4">
@@ -1504,20 +1504,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                                 type="button"
                                 onClick={() => handleOpenReceipt(trx)}
                                 className="inline-flex items-center space-x-2 p-1 pr-2.5 rounded-xl bg-[#F0F6FE] hover:bg-[#D2E3FF] border border-[#D2E3FF] transition group"
-                                title="Lihat screenshot bukti transfer donatur"
+                                title="Lihat bukti pembayaran donatur"
                               >
                                 <img
                                   src={trx.payment_proof_url}
-                                  alt={`SS ${trx.order_number}`}
+                                  alt={`Bukti ${trx.order_number}`}
                                   className="w-8 h-8 rounded-lg object-cover border border-white shadow-xs flex-shrink-0"
                                 />
                                 <span className="text-[10px] font-bold text-[#1F3A8B] whitespace-nowrap">
-                                  Lihat SS
+                                  Lihat Bukti
                                 </span>
                               </button>
                             ) : (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-gray-100 text-gray-400 whitespace-nowrap">
-                                Tanpa SS
+                                Belum Ada
                               </span>
                             )}
                           </td>
@@ -1552,7 +1552,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                                 ) : (
                                   <FileText className="w-3.5 h-3.5" />
                                 )}
-                                <span>{trx.payment_proof_url ? 'Bukti & SS' : 'Bukti'}</span>
+                                <span>{trx.payment_proof_url ? 'Bukti & Lampiran' : 'Bukti'}</span>
                               </button>
                             )}
                           </td>
@@ -2202,15 +2202,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                 </div>
               </div>
 
-              {/* Section Kanal Pembayaran: Static-to-Dynamic QRIS + Transfer Bank */}
+              {/* Section Kanal Pembayaran: QRIS + Transfer Bank */}
               <div className="pt-5 border-t border-gray-200 space-y-5">
                 <div>
                   <h4 className="text-sm font-extrabold text-[#13265E] flex items-center gap-2">
                     <QrCode className="w-4 h-4 text-[#1F3A8B]" />
-                    Kanal Pembayaran QRIS Dinamis (Static-to-Dynamic)
+                    Kanal Pembayaran QRIS
                   </h4>
                   <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                    Sistem menyisipkan nominal pilihan donatur (EMVCo Tag 54 &amp; CRC-16 Tag 63) secara otomatis ke QRIS statis Anda. Aplikasi DANA, GoPay, OVO, ShopeePay, dan m-Banking langsung mengunci nominal transfer tanpa cek mutasi otomatis.
+                    Atur kode QRIS resmi penerima dana ZISWAF. Sistem menyisipkan nominal transaksi donatur secara otomatis.
                   </p>
                 </div>
 
@@ -2274,13 +2274,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                         type="button"
                         onClick={() => {
                           setQrisPayloadDraft(DEFAULT_STATIC_QRIS);
-                          setQrisDecodeMsg('Payload dikembalikan ke QRIS DANA Bisnis VONETIS.');
+                          setQrisDecodeMsg('Payload dikembalikan ke QRIS default ZIFORA, Organisasi.');
                           setModalError('');
                         }}
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
-                        Reset ke VONETIS
+                        Reset Default
                       </button>
                     </div>
 
@@ -2292,7 +2292,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
 
                     <div>
                       <label className="block text-[11px] font-bold text-gray-700 mb-1">
-                        String Payload EMVCo QRIS Statis
+                        String Payload QRIS
                       </label>
                       <textarea
                         rows={2}
@@ -2315,20 +2315,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                       Rekening Transfer Bank Alternatif (Opsional)
                     </h4>
                     <p className="text-xs text-gray-500 mt-1">
-                      Jika diisi lengkap, halaman Checkout menampilkan tab Transfer Bank dengan nominal transfer persis sesuai input donatur (tanpa kode acak). Kosongkan jika hanya memakai QRIS Dinamis.
+                      Jika diisi lengkap, halaman checkout menampilkan opsi transfer bank sesuai rekening tujuan di bawah ini. Kosongkan jika hanya menggunakan QRIS.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                        Nama Bank / E-Wallet
+                        Nama Bank / Kanal
                       </label>
                       <input
                         type="text"
                         value={currentBankName}
                         onChange={(e) => setBankNameDraft(e.target.value)}
-                        placeholder="cth: Bank BSI / BCA / DANA"
+                        placeholder="cth: Bank Syariah Indonesia (BSI)"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
@@ -2352,7 +2352,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
                         type="text"
                         value={currentBankHolder}
                         onChange={(e) => setBankHolderDraft(e.target.value)}
-                        placeholder="cth: VONETIS"
+                        placeholder="cth: ZIFORA"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#13265E] focus:outline-none focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
@@ -2449,7 +2449,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
               <div className="p-4 bg-[#F0F6FE] rounded-2xl border border-[#1F3A8B]/20 space-y-2">
                 <label className="block text-xs font-bold text-[#13265E] uppercase flex items-center space-x-1.5">
                   <Upload className="w-4 h-4 text-[#1F3A8B]" />
-                  <span>Unggah Foto Dokumentasi (Cloudinary)</span>
+                  <span>Unggah Foto Dokumentasi</span>
                 </label>
                 <input
                   type="file"
@@ -2678,7 +2678,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser }) =
               <div className="p-4 bg-[#F0F6FE] rounded-2xl border border-[#1F3A8B]/20 space-y-2">
                 <label className="block text-xs font-bold text-[#13265E] uppercase flex items-center space-x-1.5">
                   <Upload className="w-4 h-4 text-[#1F3A8B]" />
-                  <span>Foto Aset (Cloudinary)</span>
+                  <span>Unggah Foto Aset</span>
                 </label>
                 <input
                   type="file"
