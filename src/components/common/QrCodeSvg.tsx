@@ -17,7 +17,7 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 224, classNa
       margin: 2,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#092820',
+        dark: '#13265E',
         light: '#FFFFFF',
       },
     })

@@ -24,10 +24,10 @@ interface ZiswafMapProps {
 }
 
 const MARKER_COLORS: Record<MapPoint['type'], { fill: string; ring: string }> = {
-  zakat: { fill: '#1B5E4B', ring: 'rgba(27, 94, 75, 0.28)' },
-  wakaf: { fill: '#C5A059', ring: 'rgba(197, 160, 89, 0.34)' },
-  infak_sedekah: { fill: '#0F766E', ring: 'rgba(15, 118, 110, 0.28)' },
-  mustahik: { fill: '#BE123C', ring: 'rgba(190, 18, 60, 0.26)' },
+  zakat: { fill: '#1F3A8B', ring: 'rgba(31, 58, 139, 0.28)' },
+  wakaf: { fill: '#E59A1A', ring: 'rgba(229, 154, 26, 0.34)' },
+  infak_sedekah: { fill: '#0284C7', ring: 'rgba(2, 132, 199, 0.28)' },
+  mustahik: { fill: '#E11D48', ring: 'rgba(225, 29, 72, 0.26)' },
 };
 
 function createMarkerIcon(type: MapPoint['type'], isSelected: boolean): L.DivIcon {
@@ -107,7 +107,7 @@ export const ZiswafMap: React.FC<ZiswafMapProps> = ({
 
       marker.bindTooltip(
         `<div style="font-size:11px;line-height:1.35;">
-          <strong style="color:#092820;">${pt.title}</strong><br/>
+          <strong style="color:#13265E;">${pt.title}</strong><br/>
           <span style="color:#4B5563;">${getCategoryLabel(pt.type)} • ${pt.location}</span>
         </div>`,
         { direction: 'top', offset: [0, -10] }
@@ -138,5 +138,5 @@ export const ZiswafMap: React.FC<ZiswafMapProps> = ({
     }
   }, [selectedPoint, points]);
 
-  return <div ref={containerRef} className="w-full h-full bg-[#E8F3EE]" />;
+  return <div ref={containerRef} className="w-full h-full bg-[#E8F0FC]" />;
 };

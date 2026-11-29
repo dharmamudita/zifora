@@ -8,16 +8,16 @@ export default {
     extend: {
       colors: {
         zifora: {
-          dark: '#092820',
-          base: '#0F3E32',
-          jade: '#1B5E4B',
-          light: '#2D7D67',
-          soft: '#4E9B84',
-          mint: '#E8F3EE',
-          mintLight: '#F3FAF6',
-          gold: '#D4AF37',
-          goldWarm: '#C5A059',
-          goldSoft: '#FAF5E8',
+          dark: '#13265E',
+          base: '#1F3A8B',
+          jade: '#2749A3',
+          light: '#3B5FA8',
+          soft: '#5C7EC2',
+          mint: '#E8F0FC',
+          mintLight: '#F0F6FE',
+          gold: '#FEC955',
+          goldWarm: '#F5B335',
+          goldSoft: '#FFF9EB',
         }
       },
       fontFamily: {
@@ -26,9 +26,9 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'zifora': '0 10px 30px -5px rgba(15, 62, 50, 0.07), 0 4px 6px -2px rgba(15, 62, 50, 0.03)',
-        'zifora-lg': '0 20px 40px -10px rgba(15, 62, 50, 0.12)',
-        'glass': '0 8px 32px 0 rgba(15, 62, 50, 0.06)',
+        'zifora': '0 10px 30px -5px rgba(19, 38, 94, 0.08), 0 4px 6px -2px rgba(19, 38, 94, 0.04)',
+        'zifora-lg': '0 20px 40px -10px rgba(19, 38, 94, 0.14)',
+        'glass': '0 8px 32px 0 rgba(19, 38, 94, 0.08)',
       }
     },
   },

@@ -1,23 +1,32 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { getStoredPrograms } from '../services/dataStore';
+import { getStoredPrograms, getStoredSettings, useZiforaSync } from '../services/dataStore';
 import { formatRupiah, parsePositiveNumber } from '../utils/format';
+import { GeometricBackdrop } from '../components/common/GeometricBackdrop';
 
 type ZakatTab = 'penghasilan' | 'emas' | 'tabungan' | 'perdagangan' | 'fitrah';
 
-const GOLD_PRICE_PER_GRAM = 1350000;
-const NISAB_TAHUNAN = 85 * GOLD_PRICE_PER_GRAM;
-const NISAB_BULANAN = NISAB_TAHUNAN / 12;
-const FITRAH_PER_SOUL = 45000;
-
 export const ZakatPage: React.FC = () => {
-  const zakatPrograms = getStoredPrograms().filter((p) => p.category === 'zakat');
+  useZiforaSync();
+  const allPrograms = getStoredPrograms();
+  const settings = getStoredSettings();
+  const zakatPrograms = allPrograms.filter((p) => p.category === 'zakat');
+  const infakFallbackProg =
+    allPrograms.find((p) => p.category === 'infak' || p.category === 'sedekah') || allPrograms[0];
+
+  const GOLD_PRICE_PER_GRAM = settings.gold_price_per_gram;
+  const NISAB_TAHUNAN = 85 * GOLD_PRICE_PER_GRAM;
+  const NISAB_BULANAN = NISAB_TAHUNAN / 12;
+  const FITRAH_PER_SOUL = settings.fitrah_per_soul;
 
   const [activeTab, setActiveTab] = useState<ZakatTab>('penghasilan');
-  const [selectedProgramId, setSelectedProgramId] = useState<string>(
-    zakatPrograms[0]?.id || 'prog-zakat-1'
-  );
+  const [selectedProgramId, setSelectedProgramId] = useState<string>('');
+  const effectiveProgramId =
+    zakatPrograms.find((p) => p.id === selectedProgramId)?.id ||
+    zakatPrograms[0]?.id ||
+    allPrograms[0]?.id ||
+    '';
 
   const [income, setIncome] = useState<number>(12000000);
   const [otherIncome, setOtherIncome] = useState<number>(0);
@@ -100,28 +109,32 @@ export const ZakatPage: React.FC = () => {
 
   const result = calcZakat();
   const hasDue = result.due > 0;
-  const checkoutUrl = hasDue
-    ? `/checkout?programId=${selectedProgramId}&amount=${Math.round(result.due)}&type=zakat`
-    : `/checkout?programId=prog-infak-1&amount=50000&type=infak`;
+  const targetProgramId = hasDue ? effectiveProgramId : infakFallbackProg?.id || '';
+  const checkoutUrl = targetProgramId
+    ? hasDue
+      ? `/checkout?programId=${targetProgramId}&amount=${Math.round(result.due)}&type=zakat`
+      : `/checkout?programId=${targetProgramId}&amount=50000&type=infak`
+    : '';
 
   return (
-    <div className="min-h-screen bg-[#F7F9F8] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-6 sm:pt-8 lg:pt-28 pb-24 lg:pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-9">
-        {/* Compact Header */}
-        <div className="bg-gradient-to-r from-[#092820] via-[#0F3E32] to-[#1B5E4B] text-white rounded-3xl p-7 sm:p-10 shadow-zifora-lg">
-          <div className="max-w-2xl space-y-2.5">
-            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FAF5E8] tracking-tight">
+        {/* Header */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#13265E] via-[#1F3A8B] to-[#2C4A92] text-white rounded-3xl p-7 sm:p-10 shadow-zifora-lg">
+          <GeometricBackdrop variant="banner" />
+          <div className="max-w-2xl space-y-2.5 relative z-10">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-white tracking-tight">
               Kalkulator &amp; Penyaluran Zakat
             </h1>
-            <p className="text-sm text-[#CDE1D9] leading-relaxed">
+            <p className="text-sm text-[#DCE7F9] leading-relaxed">
               Perhitungan otomatis sesuai nisab emas terkini ({formatRupiah(GOLD_PRICE_PER_GRAM)}/gr) untuk 8 golongan asnaf.
             </p>
           </div>
         </div>
 
         {/* Interactive Calculator */}
-        <div className="bg-white rounded-3xl shadow-zifora-lg border border-[#1B5E4B]/10 overflow-hidden">
-          <div className="flex border-b border-gray-100 overflow-x-auto bg-[#F8FAF9]">
+        <div className="bg-white rounded-3xl shadow-zifora-lg border border-[#1F3A8B]/10 overflow-hidden">
+          <div className="flex border-b border-gray-100 overflow-x-auto bg-[#F5F8FE]">
             {[
               { id: 'penghasilan', label: 'Zakat Penghasilan' },
               { id: 'emas', label: 'Zakat Emas' },
@@ -135,8 +148,8 @@ export const ZakatPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as ZakatTab)}
                 className={`py-4 px-5 sm:px-6 text-xs sm:text-sm font-bold whitespace-nowrap transition-all border-b-2 ${
                   activeTab === tab.id
-                    ? 'border-[#1B5E4B] text-[#0F3E32] bg-white'
-                    : 'border-transparent text-gray-500 hover:text-gray-900 hover:bg-gray-100/70'
+                    ? 'border-[#1F3A8B] text-[#13265E] bg-white'
+                    : 'border-transparent text-gray-500 hover:text-gray-900 hover:bg-blue-50/70'
                 }`}
               >
                 {tab.label}
@@ -160,7 +173,7 @@ export const ZakatPage: React.FC = () => {
                         step={500000}
                         value={income}
                         onChange={(e) => setIncome(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -177,7 +190,7 @@ export const ZakatPage: React.FC = () => {
                         step={250000}
                         value={otherIncome}
                         onChange={(e) => setOtherIncome(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -194,7 +207,7 @@ export const ZakatPage: React.FC = () => {
                         step={250000}
                         value={expenses}
                         onChange={(e) => setExpenses(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -213,7 +226,7 @@ export const ZakatPage: React.FC = () => {
                       step={1}
                       value={goldGrams}
                       onChange={(e) => setGoldGrams(parsePositiveNumber(e.target.value))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                     />
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
                       Nisab 85 gram emas (haul 1 tahun).
@@ -236,7 +249,7 @@ export const ZakatPage: React.FC = () => {
                         step={1000000}
                         value={savingsAmount}
                         onChange={(e) => setSavingsAmount(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
@@ -260,7 +273,7 @@ export const ZakatPage: React.FC = () => {
                         step={1000000}
                         value={tradeAssets}
                         onChange={(e) => setTradeAssets(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -276,7 +289,7 @@ export const ZakatPage: React.FC = () => {
                         step={500000}
                         value={tradeReceivables}
                         onChange={(e) => setTradeReceivables(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -292,7 +305,7 @@ export const ZakatPage: React.FC = () => {
                         step={500000}
                         value={tradeDebts}
                         onChange={(e) => setTradeDebts(parsePositiveNumber(e.target.value))}
-                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                        className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                       />
                     </div>
                   </div>
@@ -311,7 +324,7 @@ export const ZakatPage: React.FC = () => {
                       max={50}
                       value={fitrahSouls}
                       onChange={(e) => setFitrahSouls(Math.max(1, parsePositiveNumber(e.target.value)))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1B5E4B]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-900 text-sm tabular-nums focus:ring-2 focus:ring-[#1F3A8B]"
                     />
                     <p className="text-xs text-gray-500 mt-1.5 tabular-nums">
                       Tarif standar: {formatRupiah(FITRAH_PER_SOUL)} per jiwa.
@@ -321,9 +334,9 @@ export const ZakatPage: React.FC = () => {
               )}
 
               {/* Akad Niat */}
-              <div className="p-4 bg-[#F3FAF6] rounded-2xl border border-[#1B5E4B]/15 space-y-1">
-                <span className="text-xs font-bold text-[#092820] flex items-center space-x-1.5">
-                  <BookOpen className="w-4 h-4 text-[#1B5E4B]" />
+              <div className="p-4 bg-[#F0F6FE] rounded-2xl border border-[#1F3A8B]/15 space-y-1">
+                <span className="text-xs font-bold text-[#13265E] flex items-center space-x-1.5">
+                  <BookOpen className="w-4 h-4 text-[#1F3A8B]" />
                   <span>Niat Menunaikan Zakat</span>
                 </span>
                 <p className="text-xs italic text-gray-800">
@@ -336,28 +349,28 @@ export const ZakatPage: React.FC = () => {
             </div>
 
             {/* Result Panel */}
-            <div className="lg:col-span-5 bg-[#0F3E32] text-white p-6 sm:p-8 rounded-3xl space-y-5 shadow-xl">
+            <div className="lg:col-span-5 bg-[#1F3A8B] text-white p-6 sm:p-8 rounded-3xl space-y-5 shadow-xl">
               <div>
-                <h3 className="text-2xl font-extrabold font-display text-[#FAF5E8]">
+                <h3 className="text-2xl font-extrabold font-display text-white">
                   {result.isWajib ? 'Wajib Zakat' : 'Belum Wajib Zakat'}
                 </h3>
-                <p className="text-xs text-[#CDE1D9] mt-1 leading-relaxed">{result.desc}</p>
+                <p className="text-xs text-[#DCE7F9] mt-1 leading-relaxed">{result.desc}</p>
               </div>
 
               <div className="space-y-2.5 pt-3 border-t border-white/15 tabular-nums">
                 {result.nisab > 0 && (
-                  <div className="flex justify-between text-xs text-[#CDE1D9]">
+                  <div className="flex justify-between text-xs text-[#DCE7F9]">
                     <span>Ambang Nisab</span>
                     <span className="font-mono font-semibold">{formatRupiah(result.nisab)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-xs text-[#CDE1D9]">
+                <div className="flex justify-between text-xs text-[#DCE7F9]">
                   <span>Nilai Harta Bersih</span>
                   <span className="font-mono font-semibold">{formatRupiah(result.totalBase)}</span>
                 </div>
                 <div className="flex justify-between items-baseline pt-3 border-t border-white/15">
                   <span className="text-sm font-bold text-white">Nominal Zakat</span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37] font-mono">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
                     {formatRupiah(result.due)}
                   </span>
                 </div>
@@ -365,13 +378,13 @@ export const ZakatPage: React.FC = () => {
 
               {hasDue && zakatPrograms.length > 0 && (
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#CDE1D9] mb-1.5">
+                  <label className="block text-[11px] font-semibold text-[#DCE7F9] mb-1.5">
                     Program Penyaluran Tujuan
                   </label>
                   <select
-                    value={selectedProgramId}
+                    value={effectiveProgramId}
                     onChange={(e) => setSelectedProgramId(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#092820] border border-[#2D7D67] text-xs font-semibold text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#13265E] border border-[#3B5FA8] text-xs font-semibold text-white focus:outline-none focus:border-white"
                   >
                     {zakatPrograms.map((prog) => (
                       <option key={prog.id} value={prog.id}>
@@ -382,34 +395,50 @@ export const ZakatPage: React.FC = () => {
                 </div>
               )}
 
-              <Link
-                to={checkoutUrl}
-                className="w-full py-3.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#092820] hover:brightness-105 shadow-md transition flex items-center justify-center space-x-2"
-              >
-                <span>
-                  {hasDue
-                    ? `Tunaikan Zakat (${formatRupiah(Math.round(result.due))})`
-                    : 'Salurkan sebagai Infak (Rp 50.000)'}
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {checkoutUrl ? (
+                <Link
+                  to={checkoutUrl}
+                  className="w-full py-3.5 px-4 rounded-xl text-xs font-bold bg-white text-[#13265E] hover:bg-[#E8F0FC] shadow-md transition flex items-center justify-center space-x-2"
+                >
+                  <span>
+                    {hasDue
+                      ? `Tunaikan Zakat (${formatRupiah(Math.round(result.due))})`
+                      : 'Salurkan sebagai Infak (Rp 50.000)'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#1F3A8B]" />
+                </Link>
+              ) : (
+                <div className="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-white/15 text-[#DCE7F9] text-center border border-white/20">
+                  Belum ada program zakat aktif tersedia saat ini.
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Zakat Programs */}
         <div className="space-y-5">
-          <h2 className="text-2xl font-bold text-[#092820] font-display tracking-tight">
+          <h2 className="text-2xl font-bold text-[#13265E] font-display tracking-tight">
             Program Penyaluran Zakat
           </h2>
 
+          {zakatPrograms.length === 0 ? (
+            <div className="bg-white rounded-3xl p-8 text-center border border-[#D2E3FF] shadow-zifora">
+              <p className="text-sm font-semibold text-[#13265E]">
+                Belum ada program zakat yang dipublikasikan.
+              </p>
+              <p className="text-xs text-gray-500 mt-1">
+                Program yang ditambahkan oleh pengelola akan tampil real-time di sini.
+              </p>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {zakatPrograms.map((prog) => {
               const pct = Math.min(Math.round((prog.collected_amount / prog.target_amount) * 100), 100);
               return (
                 <div
                   key={prog.id}
-                  className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1B5E4B]/10 flex flex-col justify-between space-y-4"
+                  className="bg-white p-6 rounded-3xl shadow-zifora border border-[#1F3A8B]/10 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-start space-x-4">
                     <img
@@ -419,25 +448,25 @@ export const ZakatPage: React.FC = () => {
                       className="w-24 h-24 rounded-2xl object-cover flex-shrink-0"
                     />
                     <div className="space-y-1">
-                      <span className="inline-block text-[10px] font-bold text-[#1B5E4B] bg-[#E8F3EE] px-2 py-0.5 rounded">
+                      <span className="inline-block text-[10px] font-bold text-[#1F3A8B] bg-[#E8F0FC] px-2 py-0.5 rounded">
                         {prog.subcategory}
                       </span>
-                      <h3 className="font-bold text-base text-[#092820] leading-snug">{prog.title}</h3>
+                      <h3 className="font-bold text-base text-[#13265E] leading-snug">{prog.title}</h3>
                       <p className="text-xs text-gray-500 line-clamp-2">{prog.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-                      <div className="bg-[#1B5E4B] h-1.5 rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="w-full bg-[#EEF4FC] rounded-full h-1.5 overflow-hidden">
+                      <div className="bg-[#1F3A8B] h-1.5 rounded-full" style={{ width: `${pct}%` }} />
                     </div>
                     <div className="flex items-center justify-between pt-1.5 text-xs tabular-nums">
                       <span className="text-gray-600">
-                        Terkumpul <strong className="text-[#1B5E4B]">{formatRupiah(prog.collected_amount)}</strong> ({pct}%)
+                        Terkumpul <strong className="text-[#1F3A8B]">{formatRupiah(prog.collected_amount)}</strong> ({pct}%)
                       </span>
                       <Link
                         to={`/checkout?programId=${prog.id}&type=zakat`}
-                        className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1B5E4B] text-white hover:bg-[#0F3E32] transition"
+                        className="py-2 px-4 rounded-xl text-xs font-bold bg-[#1F3A8B] text-white hover:bg-[#13265E] transition"
                       >
                         Salurkan
                       </Link>
@@ -447,6 +476,7 @@ export const ZakatPage: React.FC = () => {
               );
             })}
           </div>
+          )}
         </div>
       </div>
     </div>

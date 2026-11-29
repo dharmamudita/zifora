@@ -1,6 +1,6 @@
-import { ProgramType } from '../types';
+import { Program, ProgramType } from '../types';
 
-export const CURRENT_YEAR = 2026;
+export const CURRENT_YEAR = new Date().getFullYear();
 
 export function formatRupiah(val: number): string {
   const safeVal = Number.isFinite(val) ? val : 0;
@@ -60,44 +60,56 @@ export function getCategoryLabel(category: ProgramType | 'infak_sedekah' | 'must
 export function getCategoryBadgeClass(category: ProgramType | 'infak_sedekah' | 'mustahik'): string {
   switch (category) {
     case 'zakat':
-      return 'bg-emerald-50 text-[#0F3E32] border-emerald-200';
+      return 'bg-[#E8F0FC] text-[#1F3A8B] border-[#C5D8F8]';
     case 'wakaf':
       return 'bg-amber-50 text-amber-900 border-amber-200';
     case 'infak':
     case 'sedekah':
     case 'infak_sedekah':
-      return 'bg-teal-50 text-teal-800 border-teal-200';
+      return 'bg-sky-50 text-sky-800 border-sky-200';
     case 'mustahik':
       return 'bg-rose-50 text-rose-800 border-rose-200';
   }
 }
 
 /**
- * Resolve asset/mustahik map points to a concrete ZISWAF program ID
- * so checkout links never silently fall back to an unrelated program.
+ * Resolve map points dynamically to a real active program in Supabase without hardcoded IDs.
  */
-export function resolveCheckoutTargetForPoint(point: {
-  id: string;
-  type: 'zakat' | 'wakaf' | 'infak_sedekah' | 'mustahik';
-  location: string;
-}): { programId: string; type: ProgramType } {
+export function resolveCheckoutTargetForPoint(
+  point: {
+    id: string;
+    type: 'zakat' | 'wakaf' | 'infak_sedekah' | 'mustahik';
+    location: string;
+  },
+  programs: Program[]
+): { programId: string; type: ProgramType } | null {
+  if (programs.length === 0) return null;
+
   if (point.type === 'zakat') {
     return { programId: point.id, type: 'zakat' };
   }
   if (point.type === 'infak_sedekah') {
     return { programId: point.id, type: 'infak' };
   }
+
+  const loc = point.location.toLowerCase();
+
   if (point.type === 'wakaf') {
-    if (point.id === 'asset-3' || point.location.toLowerCase().includes('gunungkidul')) {
-      return { programId: 'prog-wakaf-2', type: 'wakaf' };
-    }
-    return { programId: 'prog-wakaf-1', type: 'wakaf' };
+    const wakafProgs = programs.filter((p) => p.category === 'wakaf');
+    const matched =
+      wakafProgs.find((p) =>
+        loc.split(/[, ]+/).some((w) => w.length > 3 && p.location_name.toLowerCase().includes(w))
+      ) || wakafProgs[0];
+    if (matched) return { programId: matched.id, type: 'wakaf' };
   }
 
-  // Mustahik points map to the regional active program serving that area
-  const loc = point.location.toLowerCase();
-  if (loc.includes('cianjur')) return { programId: 'prog-zakat-2', type: 'zakat' };
-  if (loc.includes('demak')) return { programId: 'prog-infak-2', type: 'infak' };
-  if (loc.includes('pandeglang')) return { programId: 'prog-wakaf-1', type: 'wakaf' };
-  return { programId: 'prog-zakat-1', type: 'zakat' };
+  const areaMatch = programs.find((p) =>
+    loc.split(/[, ]+/).some((w) => w.length > 3 && p.location_name.toLowerCase().includes(w))
+  );
+  if (areaMatch) {
+    return { programId: areaMatch.id, type: areaMatch.category };
+  }
+
+  const fallback = programs.find((p) => p.status === 'ACTIVE') || programs[0];
+  return { programId: fallback.id, type: fallback.category };
 }

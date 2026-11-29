@@ -7,7 +7,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
@@ -24,6 +31,7 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@prisma/client": "^6.19.3",
     "@types/canvas-confetti": "^1.9.0",
     "@types/leaflet": "^1.9.22",
     "@types/node": "^24.19.2",
@@ -33,6 +41,7 @@
     "autoprefixer": "^10.6.1",
     "oxlint": "^1.88.0",
     "postcss": "^8.5.31",
+    "prisma": "^6.19.3",
     "tailwindcss": "^3.4.17",
     "typescript": "~7.0.2",
     "vite": "^8.3.4"

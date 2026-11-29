@@ -10,7 +10,7 @@
   }
 
   body {
-    background-color: #F7F9F8;
+    background-color: #F5F8FE;
     color: #111827;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -23,26 +23,36 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle Islamic Dot Grid Overlay */
+/* Subtle Geometric Dot Grid Overlay (Dark Blue Surfaces) */
 .bg-islamic-pattern {
-  background-color: #092820;
-  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0);
+  background-color: transparent;
+  background-image: radial-gradient(rgba(210, 227, 255, 0.22) 1px, transparent 0);
   background-size: 24px 24px;
+}
+
+/* Subtle Architectural Light Surface (Light Blue / White Surfaces) */
+.bg-light-geometric {
+  background-color: #F5F8FE;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(59, 111, 212, 0.08) 0px, transparent 48%),
+    radial-gradient(at 88% 72%, rgba(31, 58, 139, 0.07) 0px, transparent 50%),
+    radial-gradient(rgba(31, 58, 139, 0.075) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
 }
 
 /* Reusable Glass Surfaces */
 .glass-emerald {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(27, 94, 75, 0.12);
+  border: 1px solid rgba(31, 58, 139, 0.12);
 }
 
 .glass-dark {
-  background: rgba(9, 40, 32, 0.92);
+  background: rgba(19, 38, 94, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(210, 227, 255, 0.22);
 }
 
 /* Purposeful subtle entrance animation */
@@ -61,20 +71,76 @@
   animation: fadeIn 0.22s ease-out forwards;
 }
 
+/* Modern Cursor-Tracking Navbar Glass Spotlight */
+.nav-cursor-glow {
+  background: radial-gradient(
+    240px circle at var(--spot-x, -200px) var(--spot-y, -200px),
+    rgba(210, 227, 255, 0.22) 0%,
+    rgba(147, 197, 253, 0.08) 44%,
+    transparent 74%
+  );
+}
+
+.nav-top-sheen {
+  background: radial-gradient(
+    180px circle at var(--spot-x, -200px) 0%,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(210, 227, 255, 0.16) 50%,
+    transparent 75%
+  );
+}
+
+/* Specular Sweep on Primary CTA Hover */
+@keyframes ctaSweep {
+  from {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.btn-specular::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(31, 58, 139, 0.14),
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-specular:hover::after {
+  animation: ctaSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .btn-specular:hover::after {
+    animation: none !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F6F4;
+  background: #EEF4FC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2D7D67;
+  background: #3B5FA8;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F3E32;
+  background: #1F3A8B;
 }
 
 /* Leaflet map container & custom marker polish */
@@ -92,8 +158,8 @@
 
 .leaflet-popup-content-wrapper {
   border-radius: 1rem;
-  border: 1px solid rgba(15, 62, 50, 0.14);
-  box-shadow: 0 14px 30px -8px rgba(9, 40, 32, 0.22);
+  border: 1px solid rgba(31, 58, 139, 0.15);
+  box-shadow: 0 14px 30px -8px rgba(19, 38, 94, 0.22);
   padding: 2px;
 }
 

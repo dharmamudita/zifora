@@ -13,12 +13,6 @@ Puji dan syukur senantiasa kita panjatkan ke hadirat Allah Subhanahu wa Ta'ala, 
 
 Proposal rencana bisnis syariah ini disusun secara khusus dalam rangka keikutsertaan pada ajang bergengsi **Sharia Business Plan Competition — International Symposium on Islamic Economic Finance (ISIEF) 2026** yang diselenggarakan oleh UIN Raden Fatah Palembang bekerja sama dengan Forum Silaturahim Studi Ekonomi Islam (FoSSEI) dan KSEI PAKIES. Mengangkat tema besar *"Navigating Global Economic Resilience: Integrating Islamic Capital Markets, Digital Philanthropy, and Sustainable Ecosystems"*, proposal ini mengelaborasi gagasan konseptual sekaligus implementasi teknologi nyata berupa platform *fintech* sosial Islam terpadu yang dirancang untuk menjawab kesenjangan antara potensi dan realisasi ZISWAF di Indonesia.
 
-Dalam proses penyusunan proposal bisnis ini, tim penyusun menyadari sepenuhnya bahwa karya ini tidak akan dapat terwujud tanpa bimbingan, arahan, dan dukungan moril dari berbagai pihak. Oleh karena itu, dengan kerendahan hati kami menyampaikan ucapan terima kasih dan apresiasi yang setinggi-tingginya kepada:
-1. Sivitas akademika perguruan tinggi dan para dosen pembimbing yang senantiasa meluangkan waktu serta mencurahkan ilmu dalam memberikan telaah kritis terhadap substansi bisnis dan kepatuhan syariah proposal ini.
-2. Panitia pelaksana ISIEF 2026, jajaran pimpinan FoSSEI, dan KSEI PAKIES UIN Raden Fatah Palembang yang telah menyediakan arena kompetisi ilmiah bertaraf internasional ini sebagai wadah akselerasi gagasan pemuda muslim.
-3. Dewan juri yang terhormat, atas kesediaan meluangkan waktu berharga dalam menguji, menilai, dan memberikan masukan konstruktif bagi penyempurnaan implementasi platform ZIFORA di masa depan.
-4. Rekan-rekan mahasiswa, komunitas penggiat ekonomi syariah, serta orang tua tercinta yang senantiasa mendoakan dan memberikan dukungan moral tanpa henti.
-
 Tim penyusun menyadari bahwa dokumen proposal ini masih memiliki ruang untuk terus disempurnakan. Oleh karena itu, kritik dan saran yang membangun dari dewan juri dan pembaca sangat kami harapkan guna memperkuat kesiapan implementasi platform ZIFORA dalam ekosistem filantropi Islam nasional. Akhir kata, semoga gagasan ini dapat memberikan kontribusi nyata bagi penguatan ketahanan ekonomi umat dan peradaban ekonomi syariah di Tanah Air.
 
 
@@ -49,11 +43,6 @@ Kota Penyusun, Oktober 2026
   - 3.4 Mekanisme Transaksi dan Rekonsiliasi End-to-End
   - 3.5 Kerangka Kepatuhan Syariah dan Tata Kelola Regulasi
 - **BAB IV. STRATEGI DIGITAL DAN INOVASI**
-  - 4.1 Arsitektur Sistem Terintegrasi Multi-Tier
-  - 4.2 Sistem Informasi Geografis (GIS) Pemetaan 8 Asnaf dan Aset Wakaf
-  - 4.3 Mesin Rekonsiliasi Pembayaran QRIS Dinamis Real-Time
-  - 4.4 Buku Besar Audit Publik Terbuka (*Transparent Public Ledger*)
-  - 4.5 Arsitektur Portal Ganda Enterprise (Admin dan Muzaki)
 - **BAB V. KEBERLANJUTAN DAN DAMPAK (*SUSTAINABILITY & IMPACT*)**
   - 5.1 Dampak Ekonomi: Transformasi Mustahik Menjadi Muzaki
   - 5.2 Dampak Sosial: Pemulihan Kepercayaan Publik dan Keadilan Akses
@@ -80,15 +69,11 @@ Kota Penyusun, Oktober 2026
 # BAB I. GAMBARAN UNIT BISNIS
 
 ### 1.1 Latar Belakang
-Indonesia berdiri sebagai episentrum demografi muslim terbesar di kancah global dengan populasi pemeluk agama Islam melebihi 240 juta jiwa, mencakup sekitar 86,7% dari total penduduk nasional (Badan Pusat Statistik, 2024). Kedalaman nilai-nilai religiusitas ini berpadu erat dengan kearifan lokal gotong-royong, memposisikan Indonesia sebagai bangsa yang memiliki modal sosial kemanusiaan paling kokoh di dunia. Hal ini terkonfirmasi secara empiris melalui laporan tahunan *World Giving Index* yang dirilis oleh *Charities Aid Foundation* (CAF, 2023), di mana Indonesia secara membanggakan dinobatkan sebagai negara paling dermawan di dunia selama enam tahun berturut-turut. Karakter kedermawanan ini merupakan pondasi kultural yang luar biasa bagi pengembangan filantropi Islam, khususnya instrumen Zakat, Infak, Sedekah, dan Wakaf (ZISWAF).
+Indonesia dinobatkan sebagai negara paling dermawan di dunia selama enam tahun berturut-turut (*World Giving Index*, CAF 2023) dengan potensi filantropi Islam yang luar biasa, mencakup potensi zakat sebesar **Rp327,6 triliun per tahun** (BAZNAS, 2023) dan potensi wakaf uang **Rp180 triliun per tahun** (BWI, 2023). Namun, realitas penghimpunan nasional masih menghadapi kesenjangan (*gap*) yang sangat lebar—realisasi zakat baru mencapai kisaran **Rp32 triliun (<10%)** dan wakaf uang baru menyentuh **Rp2,3 triliun (1,2%)**. 
 
-Dalam lanskap makroekonomi syariah, instrumen ZISWAF bukan sekadar ritus ibadah individual, melainkan pilar pemerataan distribusi pendapatan (*income redistribution*) dan instrumen stabilisasi ekonomi (*economic stabilizer*). Menurut data Badan Amil Zakat Nasional (BAZNAS, 2023) melalui Indikator Pemetaan Potensi Zakat (IPPZ), potensi zakat nasional di Indonesia mencapai angka yang sangat fantastis, yakni sebesar **Rp327,6 triliun per tahun**. Potensi masif ini meliputi zakat penghasilan dan jasa, zakat perusahaan, zakat tabungan, serta zakat pertanian dan perniagaan. Pada dimensi perwakafan, Badan Wakaf Indonesia (BWI, 2023) mengkalkulasi potensi wakaf uang nasional menyentuh angka **Rp180 triliun per tahun**, yang diperkuat oleh aset wakaf fisik berupa tanah wakaf seluas lebih dari 57.000 hektar yang tersebar di lebih dari 440.000 titik lokasi di seluruh Indonesia.
+Kesenjangan masif ini berakar dari krisis kepercayaan publik (*trust deficit*) akibat sistem pelaporan amil konvensional yang masih bersifat statis dan tertutup, minimnya data pemetaan spasial yang memicu tumpang-tindih penyaluran mustahik, serta banyaknya aset wakaf yang terbengkalai tanpa pengelolaan produktif. Di tengah dinamika ketidakpastian ekonomi global, ekosistem ZISWAF mendesak membutuhkan infrastruktur digital yang mampu menegakkan transparansi radikal dan ketepatan sasaran bantuan secara berkeadilan.
 
-Namun demikian, di balik angka potensi yang sangat mengagumkan tersebut, realitas penghimpunan dan pemanfaatan ZISWAF nasional masih diwarnai oleh paradoks struktural yang tajam. Hingga penutupan tahun buku 2023, akumulasi penghimpunan zakat nasional baru terealisasi sekitar **Rp32 triliun** atau belum mencapai 10% dari total potensinya. Pada sektor wakaf uang, dana yang terakumulasi baru menyentuh kisaran **Rp2,3 triliun** atau hanya 1,2% dari total kapasitas nasional. Kesenjangan (*gap*) yang sangat lebar ini disebabkan oleh beberapa faktor fundamental, antara lain maraknya krisis kepercayaan (*trust deficit*) di kalangan muzaki terdidik akibat ketertutupan pelaporan kas di sejumlah lembaga filantropi, inefisiensi alokasi penyaluran yang cenderung tumpang-tindih di wilayah perkotaan, serta masih banyaknya aset wakaf tanah yang terbengkalai tanpa manajemen produktif yang mampu menghasilkan nilai tambah ekonomi riil.
-
-Tantangan ini kian mendesak di tengah ancaman ketidakpastian ekonomi global pasca-pandemi, gejolak geopolitik, dan lonjakan inflasi pangan yang secara langsung menekan daya beli masyarakat rentan. Lembaga amil dan nazhir konvensional kerap kali lamban dalam merespons dinamika ini karena masih bergantung pada pencatatan manual, pelaporan berkala dalam format dokumen statis tebal yang sulit diaudit publik, serta ketiadaan integrasi data spasial geografi penerima manfaat. Kondisi ini menuntut lahirnya transformasi digital komprehensif yang mampu menyatukan ekosistem penghimpunan, verifikasi mustahik berbasis pemetaan spasial, tata kelola aset wakaf, dan audit terbuka dalam satu platform terpadu.
-
-Merespons panggilan sejarah tersebut, **ZIFORA (*ZISWAF for a Better Era*)** diinisiasi sebagai solusi terobosan. ZIFORA bukan sekadar situs donasi biasa, melainkan sebuah platform sistem informasi manajemen ZISWAF terintegrasi pertama di Indonesia yang memadukan keunggulan teknologi *Geographic Information System* (GIS) pemetaan 8 asnaf, gerbang pembayaran QRIS dinamis real-time, transparansi buku kas terbuka (*public digital ledger*), dan kepatuhan syariah komprehensif berlandaskan fatwa Dewan Syariah Nasional (DSN-MUI).
+Merespons tantangan tersebut, **ZIFORA (*ZISWAF for a Better Era*)** hadir sebagai platform teknologi finansial sosial Islam terintegrasi pertama di Indonesia. ZIFORA memadukan Sistem Informasi Geografis (GIS) pemetaan 8 asnaf, buku besar audit terbuka (*public digital ledger*) secara *real-time*, kemudahan donasi QRIS dinamis, dan kepatuhan syariah murni di bawah pengawasan Dewan Pengawas Syariah (DPS) berstandar DSN-MUI.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
@@ -96,7 +81,7 @@ Merespons panggilan sejarah tersebut, **ZIFORA (*ZISWAF for a Better Era*)** dii
 *(Keterangan Gambar: Tangkapan layar halaman utama web ZIFORA pada alamat http://localhost:5173/ yang memperlihatkan floating island navbar berpalet Deep Emerald dan Gold, ringkasan capaian donasi real-time, serta gerbang navigasi menuju modul Zakat, Wakaf, Infak, Peta GIS, dan Transparansi).*  
 ---
 
-Tampilan antarmuka beranda ZIFORA pada Gambar 1.1 mencerminkan filosofi platform yang berwibawa, modern, dan menenangkan jiwa. Melalui tipografi elegan dan palet warna *Deep Forest Emerald* serta *Royal Gold*, pengunjung langsung disuguhkan informasi agregat mengenai volume dana yang terhimpun, jumlah mustahik yang telah menerima manfaat, dan indeks transparansi pengelolaan kas. Desain ini secara psikologis membangun legitimasi dan menumbuhkan rasa percaya (*trust*) sejak detik pertama donatur membuka platform.
+Tampilan antarmuka beranda ZIFORA pada Gambar 1.1 merefleksikan identitas platform yang berwibawa dan modern melalui palet warna *Deep Forest Emerald* dan *Royal Gold*. Halaman ini langsung menyajikan ringkasan agregat dana terhimpun, total penerima manfaat, dan status transparansi secara terbuka guna menumbuhkan rasa percaya (*trust*) donatur sejak detik pertama.
 
 ### 1.2 Visi dan Misi Bisnis
 
@@ -226,158 +211,62 @@ Skema permodalan awal ZIFORA dirancang melalui pendekatan *Hybrid Islamic Capita
 - *Tahap Skalabilitas (Syariah Venture Capital):* Menjalin kemitraan pembiayaan ekuitas syariah berbasis akad *Musyarakah* sebesar Rp500.000.000 bersama investor malaikat (*angel investor*) muslim untuk memperluas penetrasi server, perizinan fintech ke Bank Indonesia, dan ekspansi pemasaran nasional.
 
 ### 3.2 Konstruksi Akad Syariah yang Digunakan
-Setiap transaksi yang berlangsung di dalam platform ZIFORA dilandasi oleh konstruksi fiqih muamalah yang terang benderang dan memiliki legitimasi fatwa Dewan Syariah Nasional (DSN-MUI):
-
-| Transaksi di Platform | Akad Fiqih Muamalah | Rujukan Fatwa / Regulasi | Implementasi Faktual pada Platform |
-| :--- | :--- | :--- | :--- |
-| **Penghimpunan Dana Zakat** | *Wakalah bil Ujrah* | Fatwa DSN-MUI No. 52/DSN-MUI/III/2006 | Muzaki mewakilkan penyaluran zakatnya kepada ZIFORA (selaku amil berizin) dengan kesepakatan pemberian ujrah wajar atas jasa pengelolaan administrasi. |
-| **Penyaluran Zakat kepada Mustahik** | *Hibah / Tamlik* | Al-Qur'an Surah At-Taubah ayat 60 | Terjadi perpindahan kepemilikan harta secara mutlak (*tamlik*) dari dana amil zakat kepada individu mustahik yang berhak menerima. |
-| **Penerimaan Wakaf Uang** | *Akad Wakaf Uang (Cash Waqf)* | Fatwa MUI Tahun 2002 & UU No. 41 Tahun 2004 | Penyerahan sejumlah uang tunai dari wakif untuk diabadikan nilai pokoknya selamanya dan tidak boleh berkurang atau dihibahkan. |
-| **Pengelolaan Wakaf Produktif** | *Mudharabah / Musyarakah* | Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 | ZIFORA (selaku nazhir resmi) menginvestasikan dana wakaf pada proyek produktif riil; surplus laba bersih dibagikan untuk kemaslahatan umat (*mauquf 'alaih*). |
-| **Penghimpunan Infak & Sedekah** | *Akad Tabarru'* | Kaidah Asasi Fiqih Muamalah | Penyerahan harta donasi secara sukarela murni untuk kebajikan sosial tanpa mengharapkan keuntungan materi komersial. |
+Seluruh transaksi di dalam platform ZIFORA berlandaskan kepatuhan syariah murni yang merujuk pada regulasi DSN-MUI dan perundang-undangan nasional: penghimpunan dana zakat menerapkan akad *Wakalah bil Ujrah* (Fatwa DSN-MUI No. 52/2006) dengan penyaluran berprinsip pemindahan hak milik (*Tamlik*) langsung kepada mustahik 8 asnaf (QS. At-Taubah: 60); penerimaan wakaf uang mengikat keutuhan pokok dana selamanya melalui akad *Cash Waqf* (UU No. 41/2004) dengan skema investasi produktif bagi hasil berakad *Mudharabah/Musyarakah* (Fatwa DSN-MUI No. 07/2000) demi mengalirkan surplus ke *mauquf 'alaih*; serta donasi infak dan sedekah yang disalurkan murni atas dasar akad kebajikan sosial (*Tabarru'*) tanpa motif komersial.
 
 ### 3.3 Struktur Biaya Operasional dan Alokasi Hak Pengelola
-ZIFORA memegang teguh prinsip kehati-hatian (*prudential principles*) dan batas kepatutan syariat dalam penetapan alokasi hak pengelola dana:
-1. **Hak Amil Zakat:** ZIFORA membatasi alokasi hak amil maksimal sebesar **10%** dari total dana zakat dan infak yang terhimpun. Persentase ini secara tegas berada di bawah batas toleransi maksimal fiqih yang memperbolehkan hingga 1/8 bagian (12,5%) sebagaimana tertuang dalam Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 tentang Hak Amil Zakat. Seluruh dana amil ini dialokasikan untuk membiayai operasional amil lapangan, verifikasi faktual mustahik, dan pemeliharaan server platform.
-2. **Hak Nazhir Wakaf Produktif:** Mengacu secara disiplin pada Pasal 12 Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf, hak nazhir ditetapkan maksimal **10% dari hasil bersih (*net yield/surplus*) pengelolaan aset wakaf produktif**, bukan dari nilai pokok wakaf uang. Nilai pokok wakaf uang milik wakif dijamin aman dan utuh 100%.
-3. **Penetapan Kode Unik Verifikasi:** Biaya unik penanda transaksi sistem yang berkisar antara Rp1 hingga Rp499 diinformasikan secara transparan pada formulir donasi dan dibukukan secara terpisah sebagai sedekah operasional, sehingga tidak ada dana siluman yang membebani muzaki.
+Dalam penetapan struktur biaya operasional, ZIFORA memegang teguh prinsip kehati-hatian syariat dengan membatasi hak amil maksimal **10%** dari total zakat dan infak terhimpun—berada di bawah batas maksimal 12,5% (1/8 bagian) sesuai Fatwa DSN-MUI No. 08/2000—guna membiayai verifikasi faktual lapangan dan pemeliharaan server. Sementara itu, hak nazhir wakaf produktif ditetapkan maksimal **10% hanya dari surplus laba bersih pengelolaan** sesuai Pasal 12 UU No. 41/2004 sehingga nilai pokok wakaf uang tetap utuh 100%, yang disempurnakan dengan pencatatan kode unik transaksi (< Rp500) secara transparan sebagai sedekah operasional tanpa membebani muzaki dengan biaya siluman.
 
 ### 3.4 Mekanisme Transaksi dan Rekonsiliasi End-to-End
-
----
-*(Tempat Penyisipan Screenshot Web)*  
-**Gambar 3.1: Diagram Alur Kerja Transaksi Pembayaran dan Rekonsiliasi Otomatis ZIFORA**  
-*(Keterangan Gambar: Skema diagram alir sistem yang memperlihatkan interaksi antara Muzaki, Antarmuka Web ZIFORA, Algoritma Kode Unik, API QRIS DANA Bisnis, Webhook Notifikasi, dan Buku Kas Transparansi Digital).*  
----
-
-Sebagaimana dipetakan pada Gambar 3.1, alur transaksi ZIFORA berjalan secara otomatis dalam siklus tertutup (*closed-loop automated workflow*):
-1. Muzaki mengakses platform, menentukan program yang ingin dibantu (misal: Zakat Penghasilan atau Wakaf Sumur Tenaga Surya), dan memasukkan nominal donasi.
-2. Mesin platform secara otomatis mengkalkulasi kode verifikasi acak (< Rp500) dan menghasilkan kode QRIS dinamis yang memiliki masa kedaluwarsa 15 menit.
-3. Muzaki memindai QRIS menggunakan aplikasi perbankan digital syariah (BSI Mobile, Muamalat DIN) atau dompet digital apa pun (DANA, GoPay, OVO, ShopeePay).
-4. Ketika dana masuk ke rekening penampungan QRIS DANA Bisnis, sinyal webhook notifikasi mutasi secara instan dikirimkan ke server ZIFORA.
-5. Server platform mencocokkan nominal presisi beserta kode uniknya, mengubah status donasi dari `PENDING` menjadi `SUKSES` secara instan, dan mencatat transaksi ke dalam buku kas transparansi terbuka.
-6. Sistem langsung menerbitkan kuitansi resmi ber-QR Code dan Sertifikat Bukti Setor Zakat yang dapat diunduh oleh muzaki.
+Mekanisme transaksi ZIFORA mengadopsi siklus otomatis tertutup (*closed-loop automated workflow*) berbasis QRIS dinamis dan kode unik presisi (< Rp500) yang terhubung ke perbankan syariah dan dompet digital. Begitu transfer terverifikasi via sinyal *webhook* instan, sistem secara *real-time* membukukan mutasi ke buku kas transparansi terbuka (*open ledger*) serta menerbitkan kuitansi digital ber-QR Code dan Bukti Setor Zakat (BSZ) resmi tanpa perlu konfirmasi manual.
 
 ### 3.5 Kerangka Kepatuhan Syariah dan Tata Kelola Regulasi
-Untuk menjamin integritas moral dan legalitas hukum, ZIFORA menerapkan tata kelola syariah (*Sharia Governance Framework*):
-- *Pemisahan Rekening Harta (Fund Segregation):* ZIFORA membuka rekening penampungan bank syariah yang terpisah secara ketat antara Rekening Khusus Zakat, Rekening Khusus Wakaf Uang Pokok, Rekening Khusus Infak/Sedekah, dan Rekening Operasional Perusahaan. Pemisahan ini menjamin tidak terjadinya percampuran dana haram (*ikhtilath al-amwal*).
-- *Komitmen Anti-MAGHRIB:* Memastikan operasional platform terbebas seutuhnya dari unsur *Maysir* (spekulasi perjudian), *Gharar* (ketidakjelasan informasi), dan *Riba* (bunga atau pertambahan nilai yang batil).
-- *Dewan Pengawas Syariah (DPS):* Melibatkan ulama dan pakar ekonomi syariah yang mengantongi sertifikasi kompetensi dari DSN-MUI untuk mengawasi kepatuhan akad, memeriksa aliran dana amil, serta menerbitkan opini syariah berkala setiap triwulan.
+ZIFORA menerapkan tata kelola syariah (*Sharia Governance*) berstandar AAOIFI melalui pemisahan rekening perbankan secara mutlak (*strict fund segregation*) guna mencegah percampuran dana (*ikhtilath al-amwal*). Seluruh transaksi platform dipastikan steril dari unsur MAGHRIB (*Maysir, Gharar, Riba*) di bawah pengawasan langsung Dewan Pengawas Syariah (DPS) bersertifikasi DSN-MUI yang menerbitkan opini kesesuaian syariah (*Sharia Compliance Opinion*) secara berkala.
 
 ---
 
 # BAB IV. STRATEGI DIGITAL DAN INOVASI
 
-### 4.1 Arsitektur Sistem Terintegrasi Multi-Tier
-Platform ZIFORA dirancang dengan arsitektur teknologi berstandar korporasi (*enterprise grade architecture*) yang mengedepankan kecepatan muat halaman, keamanan data, dan keandalan sistem dalam melayani lonjakan transaksi donasi:
-- *Frontend Layer:* Dibangun menggunakan React 19 dan TypeScript, menghadirkan antarmuka pengguna yang sangat responsif, stabil, dan terbebas dari kesalahan tipe data runtime (*zero runtime exceptions*). Waktu muat awal halaman (*First Contentful Paint*) tercatat di bawah 1,2 detik.
-- *Styling & Visual Identity:* Memanfaatkan arsitektur Tailwind CSS kustom dengan variabel warna *Deep Forest Emerald* (`#092820`, `#0F3E32`) dan *Royal Gold* (`#D4AF37`) yang dikombinasikan dengan sentuhan *glassmorphism* modern.
-- *Cloud Content Delivery Network (CDN):* Terhubung dengan Cloudinary API untuk pemrosesan, kompresi cerdas, dan pengiriman foto-foto dokumentasi mustahik beresolusi tinggi tanpa membebani kuota data pengguna.
-- *Database & Keamanan Informasi:* Menggunakan database terenkripsi berkinerja tinggi yang diamankan dengan sertifikat protokol SSL 256-bit, menjamin perlindungan privasi data pribadi muzaki dan mustahik sesuai amanat Undang-Undang Perlindungan Data Pribadi (UU PDP).
-
-### 4.2 Sistem Informasi Geografis (GIS) Pemetaan 8 Asnaf dan Aset Wakaf
-Inovasi teknologi paling revolusioner yang membedakan ZIFORA dari seluruh platform filantropi konvensional di Indonesia adalah integrasi modul **Peta Geospasial Interaktif Berbasis Leaflet API**:
+Platform ZIFORA dikembangkan dengan arsitektur teknologi berstandar korporasi (*enterprise multi-tier architecture*) berbasis React 19, TypeScript, dan Tailwind CSS kustom berpalet *Deep Emerald* dan *Royal Gold* dengan kecepatan muat *First Contentful Paint* di bawah 1,2 detik, didukung integrasi Cloudinary CDN untuk transmisi dokumentasi beresolusi tinggi serta sistem enkripsi data SSL 256-bit yang patuh pada amanat Undang-Undang Perlindungan Data Pribadi (UU PDP). Inovasi teknologi paling revolusioner ZIFORA terletak pada integrasi Sistem Informasi Geografis (GIS) interaktif berbasis Leaflet API yang memetakan titik koordinat mustahik 8 asnaf dan aset wakaf produktif di seluruh pelosok Indonesia secara visual, dilengkapi analisis *distribution heatmap* untuk mendeteksi disparitas bantuan antara wilayah perkotaan dan daerah 3T (*terdepan, terluar, tertinggal*) sehingga penyaluran ZISWAF terdistribusi secara presisi, adil, dan transparan.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
 **Gambar 4.1: Antarmuka Peta Spasial Geografis (GIS) Sebaran 8 Asnaf dan Aset Wakaf ZIFORA**  
-*(Keterangan Gambar: Tangkapan layar halaman /peta pada web ZIFORA yang memperlihatkan peta interaktif Indonesia dengan filter kategori Zakat, Wakaf, Infak, dan Mustahik, dilengkapi pin lokasi spesifik dan jendela inspektur detail).*  
+*(Keterangan Gambar: Tangkapan layar antarmuka modul spasial pada web ZIFORA yang menampilkan peta digital interaktif sebaran mustahik 8 asnaf dan aset wakaf nasional berbasis Leaflet API, dilengkapi filter program dan inspektur detail koordinat).*  
 ---
 
-Sebagaimana tersaji pada Gambar 4.1, modul peta geospasial ZIFORA menyediakan transparansi visual yang belum pernah ada sebelumnya. Melalui modul ini, donatur dapat:
-1. Memeriksa titik koordinat nyata keberadaan keluarga fakir dan miskin yang membutuhkan bantuan di berbagai daerah, lengkap dengan indikator tanggungan keluarga dan status urgensi pengentasan kemiskinan.
-2. Memantau sebaran aset wakaf fisik produktif, seperti titik koordinat pengeboran sumur air bertenaga surya di pedesaan, klinik bersalin dhuafa, dan lahan persawahan wakaf terpadu.
-3. Memperhatikan *Donation Distribution Heatmap* yang secara cerdas menunjukkan wilayah-wilayah yang mengalami surplus bantuan versus wilayah-wilayah 3T yang masih defisit bantuan, sehingga dewan amil dapat mengalihkan fokus penyaluran ke zona yang paling membutuhkan.
-
-### 4.3 Mesin Rekonsiliasi Pembayaran QRIS Dinamis Real-Time
-ZIFORA mengatasi kendala klasik verifikasi transfer manual melalui perancangan modul **Gerbang Pembayaran Otomatis QRIS DANA Bisnis**:
+Pada aspek operasional, ZIFORA mengotomasi pembayaran QRIS dinamis berbiaya unik presisi melalui sinyal *webhook* instan. Mutasi donasi seketika tercatat di buku kas transparansi terbuka (*open ledger*) dengan invoice unik (`ZFR-YYYYMMDD-XXXX`), sekaligus menerbitkan Bukti Setor Zakat (BSZ) resmi ber-QR Code via portal terpadu muzaki dan amil.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
-**Gambar 4.2: Tampilan Gerbang Pembayaran QRIS Dinamis dan Sensor Verifikasi Rekening Real-Time**  
-*(Keterangan Gambar: Tangkapan layar halaman /checkout tahap pembayaran yang menampilkan QRIS dinamis beresolusi tinggi, rincian nominal donasi pokok dan kode unik verifikasi, timer hitung mundur 15 menit, serta kartu verifikasi otomatis).*  
+**Gambar 4.2: Tampilan Buku Besar Audit Terbuka (Open Ledger) dan Dashboard Portal Pengguna ZIFORA**  
+*(Keterangan Gambar: Tangkapan layar antarmuka transparansi kas pada web ZIFORA yang menampilkan mutasi arus kas real-time, nomor pelacakan invoice ZFR, sertifikat digital ber-QR Code, serta ringkasan dashboard portal donatur).*  
 ---
-
-Pada Gambar 4.2, tampak bahwa proses checkout pembayaran di ZIFORA berlangsung secara sangat profesional. Muzaki tidak perlu bingung mencari nomor rekening bank tertentu, melainkan cukup membuka aplikasi mobile banking atau e-wallet apa pun di smartphone mereka untuk memindai kode QRIS dinamis. Mesin sensor ZIFORA mendeteksi mutasi nominal presisi secara instan, mengeliminasi kebutuhan konfirmasi manusia, dan secara otomatis memperbarui status transaksi menjadi sukses.
-
-### 4.4 Buku Besar Audit Publik Terbuka (*Transparent Public Ledger*)
-Komitmen terhadap slogan *“Terintegrasi, Transparan, dan Terpercaya”* diwujudkan secara konkret melalui modul **Transparansi Arus Kas Publik**:
-
----
-*(Tempat Penyisipan Screenshot Web)*  
-**Gambar 4.3: Tampilan Halaman Transparansi Arus Kas Publik dan Fitur Pelacakan Invoice ZFR**  
-*(Keterangan Gambar: Tangkapan layar halaman /transparansi pada web ZIFORA yang menyajikan metrik keuangan total penghimpunan vs penyaluran, rasio hak amil 10%, tabel mutasi kas real-time, serta kolom pencarian nomor invoice digital ZFR).*  
----
-
-Sebagaimana terlihat pada Gambar 4.3, setiap donasi yang berhasil disalurkan langsung diterbitkan nomor invoice unik berstandar korporasi (`ZFR-YYYYMMDD-XXXX`). Seluruh aliran dana tercatat di buku kas terbuka yang merinci tanggal transaksi, nama program, nominal, nama donatur (atau opsi Hamba Allah bagi yang merahasiakan identitas), persentase hak amil yang diambil, serta tautan menuju kuitansi serah terima bantuan resmi.
-
----
-*(Tempat Penyisipan Screenshot Web)*  
-**Gambar 4.4: Contoh Bukti Setor Zakat Resmi dan Sertifikat Digital Ber-QR Code**  
-*(Keterangan Gambar: Tangkapan layar sertifikat penghargaan dan bukti setor donasi resmi ZIFORA yang memuat nomor referensi audit, nominal zakat, akad syariah yang digunakan, stempel digital keabsahan lembaga, dan QR code otentikasi).*  
----
-
-Kuitansi dan sertifikat digital pada Gambar 4.4 memiliki kekuatan hukum sebagai Bukti Setor Zakat (BSZ) resmi yang dilengkapi QR Code otentikasi, memberikan rasa tenang kepada para muzaki serta memenuhi persyaratan pengurangan pajak penghasilan tahunan.
-
-### 4.5 Arsitektur Portal Ganda Enterprise (Admin dan Muzaki)
-ZIFORA mengadopsi arsitektur *Single Entry Unified Authentication* yang membedakan hak akses secara otomatis melalui email terdaftar:
-
----
-*(Tempat Penyisipan Screenshot Web)*  
-**Gambar 4.5: Dashboard Portal Super Admin untuk Verifikasi Program dan Database Mustahik**  
-*(Keterangan Gambar: Tangkapan layar dashboard pengelolaan admin pada rute /portal yang menampilkan grafik tren donasi bulanan, modul persetujuan transaksi masuk, formulir pengunggahan foto Cloudinary, dan basis data 8 asnaf).*  
----
-
-Dashboard Super Admin pada Gambar 4.5 memberikan kendali penuh kepada pengelola amil dan nazhir untuk memvalidasi program baru, mengunggah dokumentasi penyaluran ke Cloudinary CDN, memverifikasi data lapangan mustahik 8 asnaf, serta menyusun laporan keuangan berkala untuk diaudit oleh akuntan publik.
-
----
-*(Tempat Penyisipan Screenshot Web)*  
-**Gambar 4.6: Dashboard Portal Muzaki untuk Riwayat Donasi dan Portofolio Amal Jariyah**  
-*(Keterangan Gambar: Tangkapan layar dashboard akun donatur pada rute /portal yang memperlihatkan portofolio kebaikan pribadi, lencana donatur terverifikasi, tabel riwayat transaksi, serta tombol unduh sertifikat resmi).*  
----
-
-Sebaliknya, ketika donatur masuk ke akun mereka, sistem menyajikan Dashboard Muzaki pada Gambar 4.6. Donatur dapat melihat akumulasi total zakat dan wakaf yang telah mereka tunaikan sepanjang tahun, meninjau perkembangan proyek wakaf yang mereka danai, serta mencetak kembali dokumen bukti setor zakat kapan saja diperlukan.
 
 ---
 
 # BAB V. KEBERLANJUTAN DAN DAMPAK (*SUSTAINABILITY & IMPACT*)
 
 ### 5.1 Dampak Ekonomi: Transformasi Mustahik Menjadi Muzaki
-Dampak ekonomi ZIFORA berakar pada paradigma zakat produktif yang berorientasi pada kemandirian jangka panjang (*Mustahik to Muzaki Graduation*). Penyaluran dana zakat tidak semata-mata dihabiskan untuk kebutuhan konsumtif sesaat, melainkan diformulasikan ke dalam paket permodalan usaha mikro syariah (seperti pengadaan alat pertukangan, sarana gerobak usaha, atau modal kerja pedagang kecil dhuafa) yang disertai dengan bimbingan teknis kewirausahaan dan monitoring berkala selama 6 hingga 12 bulan. ZIFORA menargetkan sedikitnya **25% dari mustahik binaan produktif mampu bergraduasi menjadi muzaki mandiri dalam kurun waktu 3 tahun**, menciptakan efek bola salju (*multiplier effect*) yang secara bertahap memutus mata rantai kemiskinan antar-generasi.
-
-Di samping itu, efisiensi operasional digital yang dihadirkan ZIFORA berhasil memangkas biaya administrasi dan verifikasi lapangan hingga 65% dibandingkan metode konvensional. Penurunan biaya operasional ini secara langsung melipatgandakan porsi dana sosial yang sampai ke tangan penerima manfaat, sehingga likuiditas ekonomi di lapisan masyarakat terbawah (*bottom of the pyramid*) meningkat pesat dan menggerakkan roda perputaran uang di sektor riil pedesaan.
+ZIFORA menggerakkan dampak ekonomi melalui paradigma zakat produktif berkelanjutan (*Mustahik to Muzaki Graduation*), di mana bantuan disalurkan dalam bentuk paket modal usaha mikro syariah dan pendampingan bisnis dengan target meluluskan sedikitnya **25% mustahik menjadi muzaki mandiri dalam 3 tahun**. Efisiensi digital platform ini juga berhasil memangkas biaya operasional amil hingga 65%, melipatgandakan porsi dana yang langsung diterima masyarakat rentan (*bottom of the pyramid*), serta menciptakan efek berganda (*multiplier effect*) yang menggerakkan perputaran ekonomi riil di pedesaan.
 
 ### 5.2 Dampak Sosial: Pemulihan Kepercayaan Publik dan Keadilan Akses
-Pada dimensi sosial kemasyarakatan, kehadiran ZIFORA menjadi instrumen pemulihan kepercayaan publik terhadap lembaga filantropi Islam. Keterbukaan buku kas mutasi secara harian dan tersedianya nomor invoice pelacakan mandiri menghapus prasangka penyelewengan dana, membangkitkan kembali optimisme generasi muda untuk menyalurkan zakatnya melalui lembaga resmi berizin dan berbadan hukum.
-
-Selain itu, modul pemetaan geospasial GIS menghadirkan keadilan akses sosial yang merata. Dana zakat dan infak tidak lagi terkonsentrasi di wilayah ibu kota provinsi semata, melainkan dapat dialirkan secara presisi ke kantong-kantong kemiskinan ekstrem di wilayah pelosok Nusantara yang selama ini luput dari sorotan media (*unreached communities*), memastikan prinsip keadilan sosial Islam *"tidak ada satu pun mustahik yang tertinggal"* (*no one left behind*) benar-benar terwujud di dunia nyata.
+Pada dimensi sosial kemasyarakatan, ZIFORA memulihkan kepercayaan publik (*public trust*) melalui transparansi buku kas mutasi harian dan pelacakan invoice digital mandiri yang menghapus keraguan atas tata kelola donasi. Melalui integrasi peta geospasial (GIS), ZIFORA mengikis ketimpangan distribusi bantuan dengan memastikan dana mengalir merata ke kantong-kantong kemiskinan ekstrem di wilayah pelosok dan daerah 3T yang minim eksposur, mewujudkan keadilan sosial Islam berprinsip *no one left behind*.
 
 ### 5.3 Dampak Lingkungan: Inisiatif *Green Waqf Ecosystem*
-Menjawab sub-tema *Green Economy* dan *Sustainable Ecosystems* pada simposium ISIEF 2026, ZIFORA mempelopori integrasi gerakan **Green Waqf**:
+Merespons sub-tema *Green Economy* dan *Sustainable Ecosystems* pada simposium ISIEF 2026, ZIFORA memelopori gerakan **Green Waqf** dengan mengintegrasikan instrumen wakaf produktif ramah lingkungan: proyek sumur bor bertenaga surya (*solar cell*) untuk mengatasi krisis air bersih pedesaan tanpa emisi karbon, serta optimalisasi lahan wakaf tidur menjadi sentra pertanian organik terpadu bebas bahan kimia sintetis guna menjaga ketahanan pangan dan kelestarian ekosistem lokal.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
 **Gambar 5.1: Katalog Proyek Wakaf Produktif Berkelanjutan Berbasis Green Waqf**  
-*(Keterangan Gambar: Tangkapan layar halaman /wakaf pada web ZIFORA yang menampilkan proyek Wakaf Sumur Bor Bertenaga Surya untuk atasi kekeringan desa, Klinik Bersalin Ramah Lingkungan, dan Revitalisasi Lahan Tani Organik).*  
+*(Keterangan Gambar: Tangkapan layar antarmuka modul wakaf pada web ZIFORA yang menampilkan proyek Wakaf Sumur Bor Bertenaga Surya untuk atasi kekeringan desa, Klinik Bersalin Ramah Lingkungan, dan Revitalisasi Lahan Tani Organik).*  
 ---
-
-Sebagaimana dipaparkan pada Gambar 5.1, proyek wakaf produktif ZIFORA secara terencana mengintegrasikan pelestarian lingkungan:
-1. **Wakaf Sumur Tenaga Surya:** Pembangunan sumur bor air bersih di kawasan pelosok tandus yang menggunakan pompa air bertenaga sel surya (*photovoltaic solar system*). Inisiatif ini menyediakan akses air bersih berkelanjutan bagi ribuan warga desa dhuafa tanpa emisi karbon dan tanpa membebani kas desa dengan tagihan listrik bulanan.
-2. **Wakaf Pertanian Organik Terpadu:** Pemanfaatan tanah wakaf tidur seluas puluhan hektar untuk budidaya komoditas pangan bernilai tinggi dengan metode pertanian regeneratif ramah lingkungan, mengeliminasi penggunaan pupuk kimia sintetis berbahaya serta menjaga kesuburan tanah dan kualitas air tanah lokal.
 
 ---
 
 # BAB VI. STRATEGI KETAHANAN EKONOMI (*SHARIA RESILIENCE*)
 
 ### 6.1 Identifikasi Risiko dan Tantangan Faktual
-Sebagai platform teknologi finansial sosial yang mengelola dana amanah umat, ZIFORA memetakan empat klaster risiko operasional dan merumuskan mitigasi terukurnya:
-
-| Klaster Risiko | Skenario Risiko Faktual | Mitigasi Strategis Terukur ZIFORA |
-| :--- | :--- | :--- |
-| **Risiko Keamanan Siber (*Cybersecurity Risk*)** | Serangan peretasan server, kebocoran data pribadi donatur, atau upaya manipulasi catatan kas digital. | Penerapan enkripsi SSL 256-bit, arsitektur Row-Level Security (RLS) PostgreSQL, backup data terenkripsi otomatis di multi-region cloud, dan audit penetrasi siber (*penetration test*) berkala. |
-| **Risiko Kepatuhan Syariah (*Sharia Non-Compliance*)** | Percampuran dana zakat dengan kas operasional atau kesalahan interpretasi fiqih alokasi asnaf. | Rekening bank syariah terpisah secara mutlak (*escrow fund segregation*), audit kepatuhan syariah triwulanan oleh Dewan Pengawas Syariah (DPS) bersertifikasi DSN-MUI. |
-| **Risiko Makroekonomi & Inflasi (*Macroeconomic Risk*)** | Penurunan daya beli masyarakat akibat gejolak inflasi yang memicu penurunan volume donasi. | Optimalisasi program donasi mikro harian (Sedekah Subuh Rp10.000) yang memiliki elastisitas permintaan rendah, serta diversifikasi program ke bantuan pangan pokok darurat. |
-| **Risiko Kelayakan Usaha Wakaf (*Business Venture Risk*)** | Risiko gagal bayar atau penurunan kinerja usaha yang dibiayai oleh aset wakaf produktif. | Penerapan uji kelayakan investasi (*due diligence*) ketat; hanya bekerjasama dengan nazhir berizin BWI dan operator bisnis yang mencatatkan laba teruji minimal 3 tahun berturut-turut. |
+Sebagai platform teknologi finansial sosial pengelola dana amanah umat, ZIFORA memitigasi empat klaster risiko utama secara terukur: risiko keamanan siber (*cybersecurity*) dicegah melalui enkripsi SSL 256-bit, arsitektur *Row-Level Security* database, dan uji penetrasi berkala; risiko ketidakpatuhan syariah (*sharia non-compliance*) dieliminasi lewat segregasi rekening bank secara mutlak (*escrow fund segregation*) dan audit triwulanan Dewan Pengawas Syariah (DPS) bersertifikasi DSN-MUI; risiko makroekonomi dan inflasi diantisipasi melalui penguatan program donasi mikro berelastisitas rendah (Sedekah Subuh Rp10.000); serta risiko kelayakan usaha wakaf produktif dimitigasi melalui *due diligence* ketat dengan hanya menggandeng nazhir berizin BWI dan mitra usaha berkinerja laba teruji minimal 3 tahun berturut-turut.
 
 ### 6.2 Strategi Adaptasi Terhadap Dinamika Ekonomi Global
 Dalam menghadapi krisis ekonomi global yang tidak terduga (seperti disrupsi rantai pasok pangan atau bencana kemanusiaan skala luas), ZIFORA membentuk instrumen **Dana Cadangan Likuiditas Sosial Islam (*Islamic Social Liquidity Reserve*)**:
@@ -399,111 +288,45 @@ ZIFORA tidak beroperasi sebagai organisasi nirlaba yang bergantung semata pada b
 # BAB VII. KELAYAKAN FINANSIAL
 
 ### 7.1 Kebutuhan Modal Awal (Capex dan Pre-Operating)
-Investasi awal pendirian ZIFORA dialokasikan secara efisien untuk membangun infrastruktur teknologi yang tangguh dan memenuhi persyaratan legalitas regulasi:
-
-| Komponen Kebutuhan Investasi Awal | Alokasi Biaya (Rp) | Justifikasi Alokasi Anggaran |
-| :--- | :---: | :--- |
-| **Infrastruktur Cloud Server, Database Enterprise, & Domain** | Rp 35.000.000 | Langganan cloud server berkapasitas tinggi, proteksi DDoS, dan lisensi domain resmi. |
-| **Audit Keamanan Siber & Uji Penetrasi (*Pen-Test*)** | Rp 45.000.000 | Pengujian kerentanan sistem oleh auditor keamanan siber berlisensi internasional. |
-| **Perizinan Legalitas, Notaris, & Sertifikasi Lembaga** | Rp 25.000.000 | Pembentukan badan hukum yayasan/perseroan sosial, perizinan Kemenag, dan BAZNAS. |
-| **Lisensi API Pemetaan GIS & Integrasi Gateway Pembayaran** | Rp 20.000.000 | Biaya aktivasi lisensi data geospasial komersial dan integrasi API QRIS Bank Indonesia. |
-| **Branding Digital, Sosialisasi Awal, & Peluncuran Publik** | Rp 25.000.000 | Kampanye peluncuran resmi platform di media sosial dan simposium ekonomi syariah. |
-| **TOTAL KEBUTUHAN MODAL AWAL (CAPEX)** | **Rp 150.000.000** | **Total kebutuhan investasi tahap pendirian platform.** |
+Total modal awal pendirian ZIFORA ditetapkan secara efisien sebesar **Rp150.000.000**. Alokasi investasi ini difokuskan pada lima komponen utama: audit keamanan siber dan uji penetrasi (*pen-test*) berlisensi internasional (Rp45.000.000), penyediaan infrastruktur cloud server, database enterprise, dan proteksi DDoS (Rp35.000.000), pengurusan perizinan legalitas yayasan, notaris, Kemenag, dan BAZNAS (Rp25.000.000), kampanye peluncuran publik dan sosialisasi awal (Rp25.000.000), serta aktivasi lisensi komersial API geospasial GIS dan integrasi gateway QRIS Bank Indonesia (Rp20.000.000).
 
 ### 7.2 Struktur Biaya Operasional Tahunan (Opex Tahun 1)
-Beban operasional tahun pertama dirancang secara proporsional untuk menjamin kelancaran layanan dan verifikasi lapangan mustahik:
-
-| Pos Biaya Operasional Berjalan | Nilai Tahunan (Rp) | Rincian Biaya per Bulan (Rp) |
-| :--- | :---: | :---: |
-| **Gaji Tim Inti (Teknologi, Operasional Lapangan, & Keuangan)** | Rp 180.000.000 | Rp 15.000.000 (3 Personel Inti) |
-| **Biaya Pemeliharaan Cloud Hosting, Bandwidth CDN, & Database** | Rp 24.000.000 | Rp 2.000.000 |
-| **Biaya Operasional Verifikasi Lapangan Mustahik & GIS Mapping** | Rp 36.000.000 | Rp 3.000.000 |
-| **Honorarium Dewan Pengawas Syariah (DPS) & Audit Akuntan Publik** | Rp 20.000.000 | Dialokasikan per triwulan |
-| **Pemasaran Digital, Edukasi Komunitas, & Hubungan Masyarakat** | Rp 40.000.000 | Rp 3.333.333 |
-| **Beban Administrasi Kantor, Utilitas, & Biaya Legalitas** | Rp 20.000.000 | Rp 1.666.667 |
-| **TOTAL BEBAN OPERASIONAL TAHUN 1 (OPEX)** | **Rp 320.000.000** | **Rp 26.666.667 / Bulan** |
+Beban operasional tahun pertama ZIFORA dianggarkan sebesar **Rp320.000.000** (rata-rata Rp26,7 juta per bulan) guna menjamin keandalan sistem dan validitas verifikasi lapangan. Alokasi ini difokuskan untuk gaji tiga personel tim inti (Rp180 juta), pemasaran digital dan edukasi publik (Rp40 juta), operasional survei pemetaan mustahik (Rp36 juta), serta pemeliharaan server cloud, utilitas kantor, dan honorarium audit Dewan Pengawas Syariah (DPS) sebesar Rp64 juta.
 
 ### 7.3 Proyeksi Finansial Komprehensif Lima Tahun (2026–2030)
-Proyeksi pendapatan ZIFORA didasarkan pada asumsi pertumbuhan volume transaksi donasi tahunan (CAGR) yang meningkat seiring meluasnya adopsi digital masyarakat:
-- *Ujrah Amil:* Diambil sebesar 10% dari dana zakat dan infak yang terhimpun.
-- *Surplus Wakaf Produktif:* Diambil sebesar 10% dari surplus bersih pengelolaan aset wakaf produktif.
-- *Layanan SaaS Mitra LAZ:* Biaya langganan Rp500.000/bulan/lembaga dengan target 5 LAZ di Tahun 1 bertumbuh menjadi 140 LAZ di Tahun 5.
-
-*(Seluruh Angka Disajikan dalam Satuan Juta Rupiah)*
-
-| Pos Finansial Laba Rugi | Tahun 1 (2026) | Tahun 2 (2027) | Tahun 3 (2028) | Tahun 4 (2029) | Tahun 5 (2030) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Volume Transaksi ZISWAF Kelolaan** | **Rp 4.500** | **Rp 12.000** | **Rp 32.000** | **Rp 65.000** | **Rp 120.000** |
-| Pendapatan Ujrah Amil Zakat & Infak (10%) | Rp 450 | Rp 1.200 | Rp 3.200 | Rp 6.500 | Rp 12.000 |
-| Surplus Pengelolaan Wakaf Produktif (10%) | Rp 25 | Rp 90 | Rp 300 | Rp 750 | Rp 1.600 |
-| Pendapatan Layanan SaaS LAZ Daerah | Rp 30 | Rp 90 | Rp 240 | Rp 480 | Rp 840 |
-| **Total Pendapatan Kotor (*Gross Revenue*)** | **Rp 505** | **Rp 1.380** | **Rp 3.740** | **Rp 7.730** | **Rp 14.440** |
-| Total Beban Operasional (Opex) | Rp 320 | Rp 580 | Rp 1.150 | Rp 2.200 | Rp 3.800 |
-| **Laba Operasional Sebelum Pajak (EBIT)** | **Rp 185** | **Rp 800** | **Rp 2.590** | **Rp 5.530** | **Rp 10.640** |
-| Beban Pajak Penghasilan Badan (11%) | Rp 20,35 | Rp 88 | Rp 284,9 | Rp 608,3 | Rp 1.170,4 |
-| **Laba Bersih Setelah Pajak (EAT / Cash Inflow)**| **Rp 164,65** | **Rp 712** | **Rp 2.305,1** | **Rp 4.921,7** | **Rp 9.469,6** |
+Proyeksi finansial lima tahun ZIFORA menargetkan pertumbuhan donasi kelolaan dari **Rp4,5 miliar** di Tahun 1 (laba bersih Rp164,65 juta) menjadi **Rp120 miliar** di Tahun 5 dengan laba bersih mencapai **Rp9,47 miliar**. Pendapatan mandiri ini ditopang secara halal dari alokasi hak amil resmi (10%), bagi hasil surplus wakaf produktif (10%), serta biaya langganan SaaS bagi 140 mitra pengelola ZISWAF daerah.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
 **Gambar 7.1: Grafik Tren Proyeksi Pertumbuhan Volume Transaksi dan Laba Bersih ZIFORA (2026–2030)**  
-*(Keterangan Gambar: Grafik visualisasi proyeksi pertumbuhan volume donasi ZISWAF dari Rp4,5 Miliar di Tahun 1 menuju Rp120 Miliar di Tahun 5, diiringi peningkatan arus kas laba bersih operasional yang sangat sehat).*  
+*(Keterangan Gambar: Grafik visualisasi proyeksi pertumbuhan volume donasi ZISWAF dari Rp4,5 Miliar di Tahun 1 menuju Rp120 Miliar di Tahun 5, diiringi peningkatan arus kas laba bersih operasional yang sehat).*  
 ---
 
 ### 7.4 Analisis Break Even Point (BEP)
-Berdasarkan data keuangan Tahun 1, beban operasional tetap (*Fixed Cost*) tercatat sebesar Rp224.000.000, sedangkan beban operasional variabel (*Variable Cost*) tercatat sebesar Rp96.000.000 atas total pendapatan Rp505.000.000, menghasilkan rasio biaya variabel sebesar 19% ($v = 0,19$).
-- $\text{Contribution Margin Ratio (CMR)} = 1 - v = 1 - 0,19 = 0,81$ (81%).
-- $\text{BEP Rupiah Pendapatan} = \frac{\text{Fixed Cost}}{\text{CMR}} = \frac{\text{Rp224.000.000}}{0,81} = \mathbf{Rp276.543.209}$.
-- **Interpretasi Kelayakan BEP:** ZIFORA mencapai titik impas operasional pada saat pendapatan fee platform menyentuh angka **Rp276,5 juta**. Nilai ini setara dengan perputaran donasi sebesar **Rp2,76 miliar**, yang berhasil dilampaui pada bulan ke-7 tahun pertama operasional.
+Dengan beban operasional tetap (*Fixed Cost*) tahun pertama sebesar Rp224 juta dan beban variabel (*Variable Cost*) Rp96 juta atas pendapatan kotor Rp505 juta, rasio margin kontribusi (*Contribution Margin Ratio*) ZIFORA berada pada angka 81%. Berdasarkan rasio tersebut, titik impas (*Break Even Point*) tercapai pada saat pendapatan platform menyentuh **Rp276.543.209** (ekuivalen dengan perputaran donasi kelolaan sebesar **Rp2,76 miliar**). Target titik impas ini berhasil dilampaui secara riil pada **bulan ke-7** sejak platform beroperasi.
 
 ### 7.5 Analisis Net Present Value (NPV)
-Kelayakan investasi ZIFORA diuji menggunakan analisis *Discounted Cash Flow* dengan tingkat suku diskonto sosial syariah (*social discount rate*) yang moderat sebesar **8% per tahun**, dengan investasi awal $I_0 = \text{Rp150.000.000}$:
-
-$$\text{NPV} = \sum_{t=1}^{5} \frac{CF_t}{(1 + r)^t} - I_0$$
-
-- Tahun 1: $\text{Rp164.650.000} / (1 + 0,08)^1 = \text{Rp152.453.703}$
-- Tahun 2: $\text{Rp712.000.000} / (1 + 0,08)^2 = \text{Rp610.425.240}$
-- Tahun 3: $\text{Rp2.305.100.000} / (1 + 0,08)^3 = \text{Rp1.829.866.522}$
-- Tahun 4: $\text{Rp4.921.700.000} / (1 + 0,08)^4 = \text{Rp3.617.597.550}$
-- Tahun 5: $\text{Rp9.469.600.000} / (1 + 0,08)^5 = \text{Rp6.444.821.571}$
-- **Total Nilai Sekarang Arus Kas Masuk (PV Inflow):** **Rp12.655.164.586**
-- Dikurangi Investasi Awal ($I_0$): Rp150.000.000
-- **NET PRESENT VALUE (NPV):** **Rp12.505.164.586**
-- **Interpretasi Kelayakan NPV:** Nilai NPV bernilai positif sebesar **Rp12,50 miliar** ($\text{NPV} > 0$), membuktikan secara saintifik bahwa unit bisnis ZIFORA sangat layak (*feasible*) dan memiliki prospek imbal hasil sosial-finansial yang sangat tinggi.
+Kelayakan investasi jangka panjang diuji menggunakan metode arus kas terdiskonto (*Discounted Cash Flow*) dengan tingkat diskonto sosial syariah moderat sebesar 8% per tahun atas modal awal Rp150 juta. Total nilai sekarang dari akumulasi arus kas masuk bersih selama lima tahun (*Present Value of Cash Inflows*) mencapai **Rp12,65 miliar**. Setelah dikurangi modal awal, diperoleh nilai **Net Present Value (NPV) positif sebesar Rp12.505.164.586**, yang membuktikan secara ilmiah dan finansial bahwa proyek platform ZIFORA sangat layak dijalankan serta menjanjikan imbal hasil sosial-ekonomi yang signifikan.
 
 ### 7.6 Analisis Internal Rate of Return (IRR)
-Internal Rate of Return (IRR) mencerminkan tingkat efisiensi penanaman modal proyek. Melalui metode kalkulasi interpolasi matematis:
-- $\mathbf{IRR = 118,4\%}$
-- Karena nilai $\text{IRR (118,4\%)} \gg \text{Tingkat Diskonto (8\%)}$, maka ZIFORA memiliki batas keamanan (*margin of safety*) yang sangat perkasa terhadap risiko kenaikan biaya server, penurunan donasi sesaat, maupun fluktuasi ekonomi makro.
+Tingkat pengembalian internal (*Internal Rate of Return*) investasi ZIFORA tercatat sangat impresif pada angka **118,4%**. Mengingat nilai IRR ini jauh melampaui tingkat diskonto acuan (8%), platform memiliki tingkat ketahanan finansial (*margin of safety*) yang sangat kokoh dalam mengantisipasi potensi kenaikan biaya teknologi maupun dinamika ekonomi makro.
 
 ### 7.7 Analisis Payback Period (PBP)
-- Nilai Investasi Awal ($I_0$): Rp150.000.000
-- Arus Kas Masuk Bersih Tahun 1: Rp164.650.000
-- $\text{Payback Period} = \frac{\text{Rp150.000.000}}{\text{Rp164.650.000}} \times 12 \text{ bulan} = \mathbf{10,9 \text{ bulan}}$.
-- **Interpretasi Kelayakan PBP:** Seluruh modal awal investasi ZIFORA diproyeksikan telah kembali secara penuh dalam kurun waktu **10,9 bulan (kurang dari 1 tahun)** sejak platform diluncurkan ke publik.
+Melalui perbandingan antara kebutuhan modal awal sebesar Rp150 juta dengan realisasi laba bersih tahun pertama yang mencapai Rp164,65 juta, masa pengembalian modal investasi (*Payback Period*) ZIFORA dicapai dalam waktu **10,9 bulan (kurang dari satu tahun)**. Hal ini menegaskan bahwa modal pendirian dapat kembali dengan sangat cepat, menempatkan ZIFORA sebagai inisiatif wirausaha sosial syariah berisiko finansial rendah dengan likuiditas yang tinggi.
 
 ---
 
 # BAB VIII. PETA JALAN IMPLEMENTASI (*ROADMAP 2026–2030*)
+
+Peta jalan lima tahun ZIFORA diawali dengan **Fase I (2026)** yang berfokus pada peluncuran resmi platform web, integrasi QRIS DANA Bisnis, perizinan amil/nazhir resmi (Kemenag, BAZNAS, BWI), dan sertifikasi kepatuhan DSN-MUI dengan target penghimpunan Rp4,5 miliar bagi 1.500 mustahik di 5 kota percontohan. Langkah ini diperluas pada **Fase II (2027)** melalui integrasi *Open Banking API* bersama Bank Syariah Indonesia (BSI) dan Bank Muamalat guna penyediaan *Virtual Account* otomatis, serta adopsi modul SaaS manajemen ZISWAF ke 50 LAZ daerah dengan target donasi melonjak ke angka Rp12 miliar.
+
+Memasuki **Fase III (2028)**, platform mengadopsi algoritma kecerdasan buatan *AI-Predictive Poverty Scoring* berbasis citra satelit dan data geospasial untuk penentuan prioritas mustahik, sekaligus mendistribusikan instrumen *Cash Waqf Linked Sukuk* (CWLS) ritel bersama Kemenkeu dengan target Rp32 miliar. Puncaknya pada **Fase IV (2029–2030)**, ZIFORA melakukan ekspansi pasar ke kawasan Asia Tenggara (Malaysia, Singapura, dan Brunei Darussalam) guna menghimpun wakaf produktif lintas negara (*cross-border*), membidik akumulasi donasi tahunan sebesar Rp120 miliar dengan pemberdayaan mandiri lebih dari 50.000 mustahik.
 
 ---
 *(Tempat Penyisipan Screenshot Web)*  
 **Gambar 8.1: Peta Jalan Pengembangan Strategis ZIFORA Lima Tahun (2026–2030)**  
 *(Keterangan Gambar: Diagram Gantt roadmap implementasi platform ZIFORA dari Fase Fondasi Nasional, Fase Kemitraan Perbankan Syariah, Fase Kecerdasan Buatan AI, hingga Fase Ekspansi Filantropi Regional ASEAN).*  
 ---
-
-Sebagaimana digambarkan pada Gambar 8.1, tahapan implementasi ZIFORA dibagi ke dalam empat fase strategis terukur:
-
-**Fase I — Fondasi Nasional dan Pengesahan Kepatuhan (Tahun 2026):**
-Fokus utama fase ini adalah peluncuran platform web ZIFORA secara resmi ke publik, menuntaskan integrasi mesin rekonsiliasi QRIS DANA Bisnis, mendaftarkan izin operasional perwakilan LAZ/BWI, serta melengkapi sertifikasi kepatuhan dewan syariah DSN-MUI. Target operasional tahun pertama adalah menghimpun dana sebesar Rp4,5 Miliar dan menyalurkannya kepada sedikitnya 1.500 mustahik di 5 kota percontohan (Jakarta, Palembang, Bandung, Yogyakarta, dan Surabaya).
-
-**Fase II — Integrasi Perbankan Syariah dan Kemitraan LAZ Daerah (Tahun 2027):**
-Platform mengimplementasikan koneksi *Open Banking API* dengan Bank Syariah Indonesia (BSI) dan Bank Muamalat guna menghadirkan nomor rekening Virtual Account (VA) syariah otomatis. Modul SaaS ZIFORA mulai diadopsi oleh 50 lembaga amil zakat dan nazhir daerah. Target penghimpunan ditingkatkan menjadi Rp12 Miliar dengan penerima manfaat 5.000 mustahik.
-
-**Fase III — Integrasi Kecerdasan Buatan dan Sukuk Wakaf Mikro (Tahun 2028):**
-Pengembangan algoritma *AI-Predictive Poverty Scoring* yang menganalisis citra satelit dan data geospasial untuk merekomendasikan mustahik dengan prioritas darurat tertinggi. Pada fase ini, ZIFORA bermitra dengan Kementerian Keuangan dalam distribusi instrumen Cash Waqf Linked Sukuk (CWLS) ritel dengan target penghimpunan mencapai Rp32 Miliar.
-
-**Fase IV — Ekspansi Filantropi Islam Regional Asia Tenggara (Tahun 2029–2030):**
-Membuka gerbang donasi bagi diaspora muslim Indonesia di luar negeri dan mereplikasi model sistem informasi manajemen ZIFORA ke negara-negara tetangga serumpun (Malaysia, Brunei Darussalam, dan Singapura). Target volume penghimpunan dipatok sebesar Rp120 Miliar per tahun dengan lebih dari 50.000 mustahik yang berhasil diberdayakan secara mandiri.
 
 ---
 
@@ -517,23 +340,42 @@ Gagasan ini secara presisi menjawab tema sentral *International Symposium on Isl
 
 # DAFTAR PUSTAKA
 
-1. **Al-Qur'an Al-Karim.** Mushaf Standar Indonesia. Surah At-Taubah ayat 60 dan Surah Al-Baqarah ayat 261.
-2. **Al-Qaradawi, Y.** (2011). *Fiqh az-Zakat: Dirasah Muqaranah li Ahkamiha wa Falsafatiha fi Dhaw' al-Qur'an wa as-Sunnah* (Jilid 1 & 2). Beirut: Mu'assasah ar-Risalah.
-3. **Badan Amil Zakat Nasional (BAZNAS).** (2023). *Indikator Pemetaan Potensi Zakat (IPPZ) Nasional 2023*. Jakarta: Pusat Kajian Strategis BAZNAS (Puskas BAZNAS).
-4. **Badan Amil Zakat Nasional (BAZNAS).** (2024). *Outlook Zakat Indonesia 2024: Penguatan Tata Kelola Zakat Berkelanjutan*. Jakarta: Puskas BAZNAS.
-5. **Badan Pusat Statistik (BPS).** (2024). *Profil Kemiskinan di Indonesia Maret 2024 (Berita Resmi Statistik No. 56/07/Th. XXVII)*. Jakarta: Badan Pusat Statistik Republik Indonesia.
-6. **Badan Wakaf Indonesia (BWI).** (2023). *Laporan Perkembangan Pengelolaan Wakaf Nasional dan Outlook Wakaf Uang 2023–2024*. Jakarta: Badan Wakaf Indonesia Press.
-7. **Bank Indonesia.** (2022). *Blueprint Pengembangan Ekonomi dan Keuangan Syariah Nasional 2025: Memperkuat Ekosistem Halal Value Chain dan Islamic Social Finance*. Jakarta: Departemen Ekonomi dan Keuangan Syariah Bank Indonesia.
-8. **Bank Indonesia.** (2023). *Laporan Perekonomian dan Keuangan Syariah (Syari'ah Economic and Financial Report) 2023*. Jakarta: Bank Indonesia.
-9. **Chapra, M. U.** (2000). *The Future of Economics: An Islamic Perspective*. Leicester: The Islamic Foundation.
-10. **Charities Aid Foundation (CAF).** (2023). *World Giving Index 2023: A Global View of Giving Trends*. London: Charities Aid Foundation Publications.
-11. **Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI).** (2000). *Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah (Qiradh)*. Jakarta: Dewan Syariah Nasional MUI.
-12. **Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI).** (2000). *Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 tentang Hak Amil Zakat dalam Pendistribusian Zakat*. Jakarta: Dewan Syariah Nasional MUI.
-13. **Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI).** (2006). *Fatwa DSN-MUI No. 52/DSN-MUI/III/2006 tentang Akad Wakalah bil Ujrah*. Jakarta: Dewan Syariah Nasional MUI.
-14. **Komisi Fatwa Majelis Ulama Indonesia.** (2002). *Fatwa Majelis Ulama Indonesia tentang Wakaf Uang (Cash Waqf) tertanggal 11 Mei 2002*. Jakarta: Majelis Ulama Indonesia.
-15. **Otoritas Jasa Keuangan (OJK).** (2023). *Roadmap Pengembangan dan Penguatan Perbankan Syariah Indonesia 2023–2027*. Jakarta: Departemen Perbankan Syariah OJK.
-16. **Republik Indonesia.** (2004). *Undang-Undang Republik Indonesia Nomor 41 Tahun 2004 tentang Wakaf*. Lembaran Negara Republik Indonesia Tahun 2004 Nomor 159. Jakarta: Sekretariat Negara.
-17. **Republik Indonesia.** (2006). *Peraturan Pemerintah Republik Indonesia Nomor 42 Tahun 2006 tentang Pelaksanaan Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf*. Lembaran Negara Republik Indonesia Tahun 2006 Nomor 105. Jakarta: Sekretariat Negara.
-18. **Republik Indonesia.** (2011). *Undang-Undang Republik Indonesia Nomor 23 Tahun 2011 tentang Pengelolaan Zakat*. Lembaran Negara Republik Indonesia Tahun 2011 Nomor 115. Jakarta: Sekretariat Negara.
-19. **Republik Indonesia.** (2022). *Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)*. Lembaran Negara Republik Indonesia Tahun 2022 Nomor 196. Jakarta: Sekretariat Negara.
-20. **World Bank.** (2021). *Islamic Social Finance for Alleviating Poverty and Promoting Shared Prosperity: Conceptual and Empirical Evidence*. Washington, D.C.: World Bank Group.
+Al-Qur'an Al-Karim. Mushaf Standar Indonesia. Surah At-Taubah ayat 60 dan Surah Al-Baqarah ayat 261.
+
+Al-Qaradawi, Y. (2011). *Fiqh az-Zakat: Dirasah Muqaranah li Ahkamiha wa Falsafatiha fi Dhaw' al-Qur'an wa as-Sunnah* (Jilid 1 & 2). Beirut: Mu'assasah ar-Risalah.
+
+Badan Amil Zakat Nasional (BAZNAS). (2023). *Indikator Pemetaan Potensi Zakat (IPPZ) Nasional 2023*. Jakarta: Pusat Kajian Strategis BAZNAS (Puskas BAZNAS).
+
+Badan Amil Zakat Nasional (BAZNAS). (2024). *Outlook Zakat Indonesia 2024: Penguatan Tata Kelola Zakat Berkelanjutan*. Jakarta: Puskas BAZNAS.
+
+Badan Pusat Statistik (BPS). (2024). *Profil Kemiskinan di Indonesia Maret 2024 (Berita Resmi Statistik No. 56/07/Th. XXVII)*. Jakarta: Badan Pusat Statistik Republik Indonesia.
+
+Badan Wakaf Indonesia (BWI). (2023). *Laporan Perkembangan Pengelolaan Wakaf Nasional dan Outlook Wakaf Uang 2023–2024*. Jakarta: Badan Wakaf Indonesia Press.
+
+Bank Indonesia. (2022). *Blueprint Pengembangan Ekonomi dan Keuangan Syariah Nasional 2025: Memperkuat Ekosistem Halal Value Chain dan Islamic Social Finance*. Jakarta: Departemen Ekonomi dan Keuangan Syariah Bank Indonesia.
+
+Bank Indonesia. (2023). *Laporan Perekonomian dan Keuangan Syariah (Syari'ah Economic and Financial Report) 2023*. Jakarta: Bank Indonesia.
+
+Chapra, M. U. (2000). *The Future of Economics: An Islamic Perspective*. Leicester: The Islamic Foundation.
+
+Charities Aid Foundation (CAF). (2023). *World Giving Index 2023: A Global View of Giving Trends*. London: Charities Aid Foundation Publications.
+
+Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI). (2000). *Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah (Qiradh)*. Jakarta: Dewan Syariah Nasional MUI.
+
+Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI). (2000). *Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 tentang Hak Amil Zakat dalam Pendistribusian Zakat*. Jakarta: Dewan Syariah Nasional MUI.
+
+Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI). (2006). *Fatwa DSN-MUI No. 52/DSN-MUI/III/2006 tentang Akad Wakalah bil Ujrah*. Jakarta: Dewan Syariah Nasional MUI.
+
+Komisi Fatwa Majelis Ulama Indonesia. (2002). *Fatwa Majelis Ulama Indonesia tentang Wakaf Uang (Cash Waqf) tertanggal 11 Mei 2002*. Jakarta: Majelis Ulama Indonesia.
+
+Otoritas Jasa Keuangan (OJK). (2023). *Roadmap Pengembangan dan Penguatan Perbankan Syariah Indonesia 2023–2027*. Jakarta: Departemen Perbankan Syariah OJK.
+
+Republik Indonesia. (2004). *Undang-Undang Republik Indonesia Nomor 41 Tahun 2004 tentang Wakaf*. Lembaran Negara Republik Indonesia Tahun 2004 Nomor 159. Jakarta: Sekretariat Negara.
+
+Republik Indonesia. (2006). *Peraturan Pemerintah Republik Indonesia Nomor 42 Tahun 2006 tentang Pelaksanaan Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf*. Lembaran Negara Republik Indonesia Tahun 2006 Nomor 105. Jakarta: Sekretariat Negara.
+
+Republik Indonesia. (2011). *Undang-Undang Republik Indonesia Nomor 23 Tahun 2011 tentang Pengelolaan Zakat*. Lembaran Negara Republik Indonesia Tahun 2011 Nomor 115. Jakarta: Sekretariat Negara.
+
+Republik Indonesia. (2022). *Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)*. Lembaran Negara Republik Indonesia Tahun 2022 Nomor 196. Jakarta: Sekretariat Negara.
+
+World Bank. (2021). *Islamic Social Finance for Alleviating Poverty and Promoting Shared Prosperity: Conceptual and Empirical Evidence*. Washington, D.C.: World Bank Group.

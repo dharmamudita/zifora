@@ -1,0 +1,23 @@
+{
+  "name": "ZIFORA — Platform Manajemen ZISWAF Digital",
+  "short_name": "ZIFORA",
+  "description": "Platform digital pengelolaan Zakat, Infak, Sedekah, dan Wakaf produktif dengan pencatatan transaksi real-time dan pemetaan distribusi geospasial.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F8FE",
+  "theme_color": "#1F3A8B",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-zifora.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

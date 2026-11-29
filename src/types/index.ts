@@ -83,6 +83,26 @@ export interface Transaction {
   verified_at?: string;
 }
 
+export interface DistributionReport {
+  id: string;
+  doc_number: string;
+  title: string;
+  report_date: string;
+  partner: string;
+  amount: string;
+  status: string;
+  summary: string;
+  created_at: string;
+}
+
+export interface PlatformSettings {
+  id: string;
+  gold_price_per_gram: number;
+  fitrah_per_soul: number;
+  disbursement_ratio_pct: number;
+  updated_at: string;
+}
+
 export interface ZakatCalculationInput {
   category: 'penghasilan' | 'emas' | 'tabungan' | 'perdagangan' | 'fitrah';
   monthly_income?: number;

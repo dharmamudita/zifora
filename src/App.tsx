@@ -1,7 +1,8 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { GeometricBackdrop } from './components/common/GeometricBackdrop';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -14,15 +15,19 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { PortalPage } from './pages/PortalPage';
 import { LoginPage } from './pages/LoginPage';
 
+const ADMIN_PATHS = new Set(['/admin', '/portal', '/login', '/admin-login']);
+
 const AppLayout: React.FC = () => {
   const location = useLocation();
-  const isLoginPage = location.pathname === '/login';
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isAdminRoute = ADMIN_PATHS.has(normalizedPath);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF9] text-[#111827]">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[#F5F8FE] text-[#111827] relative">
+      {!isAdminRoute && <GeometricBackdrop variant="light-canvas" />}
+      {!isAdminRoute && <Navbar />}
       {/* Main body without gap so hero flows to top */}
-      <main className="flex-grow flex flex-col">
+      <main className="flex-grow flex flex-col relative z-10">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/zakat" element={<ZakatPage />} />
@@ -31,16 +36,16 @@ const AppLayout: React.FC = () => {
           <Route path="/peta" element={<PetaZiswafPage />} />
           <Route path="/transparansi" element={<TransparansiPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
-          {/* Unified Account / Dashboard Portal */}
+          {/* Hidden Admin Portal */}
+          <Route path="/admin" element={<PortalPage />} />
           <Route path="/portal" element={<PortalPage />} />
+          <Route path="/admin-login" element={<LoginPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/portal-donatur" element={<Navigate to="/portal" replace />} />
-          <Route path="/admin" element={<Navigate to="/portal" replace />} />
           {/* Fallback route */}
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      {!isLoginPage && <Footer />}
+      {!isAdminRoute && <Footer />}
     </div>
   );
 };

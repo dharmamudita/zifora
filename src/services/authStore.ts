@@ -1,125 +1,133 @@
+import { isLiveSupabaseConfigured, supabase } from './supabaseClient';
+
 export interface UserProfile {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'muzaki';
+  role: 'admin';
   phone?: string;
-  avatar?: string;
   level?: string;
 }
 
-export interface UserCredential {
-  email: string;
-  password: string;
-  profile: UserProfile;
+// Ephemeral in-memory cache (zero localStorage usage)
+let currentUserCache: UserProfile | null = null;
+let authSessionInitialized = !isLiveSupabaseConfigured() || typeof window === 'undefined';
+
+function notifyAuthChange(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('zifora_auth_change'));
+  }
 }
 
-const STORAGE_KEY = 'zifora_auth_user_v1';
+function buildAdminProfile(id: string, email: string, fullName?: string): UserProfile {
+  return {
+    id,
+    name: fullName || 'Administrator ZIFORA',
+    email,
+    role: 'admin',
+    level: 'Pengelola Pusat',
+  };
+}
 
-export const REGISTERED_ACCOUNTS: UserCredential[] = [
-  {
-    email: 'admin@zifora.org',
-    password: 'admin123',
-    profile: {
-      id: 'usr-admin-1',
-      name: 'Administrator ZIFORA',
-      email: 'admin@zifora.org',
-      role: 'admin',
-      phone: '081299009436',
-      level: 'Pengelola Pusat',
-    },
-  },
-  {
-    email: 'user@zifora.org',
-    password: 'user123',
-    profile: {
-      id: 'usr-user-1',
-      name: 'Rahmat Hidayat, S.T.',
-      email: 'user@zifora.org',
-      role: 'muzaki',
-      phone: '081298765432',
-      level: 'Muzaki Terdaftar',
-    },
-  },
-];
+export function isAuthSessionReady(): boolean {
+  return authSessionInitialized;
+}
 
 export function getCurrentUser(): UserProfile | null {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (!stored || stored === 'null' || stored === 'unauthenticated') {
-    return null;
-  }
-  try {
-    return JSON.parse(stored);
-  } catch {
-    return null;
-  }
+  return currentUserCache;
 }
 
 export function setCurrentUser(user: UserProfile | null): void {
-  if (user) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-  } else {
-    localStorage.removeItem(STORAGE_KEY);
-  }
-  window.dispatchEvent(new Event('zifora_auth_change'));
+  currentUserCache = user;
+  notifyAuthChange();
 }
 
-export function login(
+// Keep in-memory admin session aligned with Supabase Auth session
+if (typeof window !== 'undefined' && isLiveSupabaseConfigured()) {
+  void supabase.auth
+    .getSession()
+    .then(({ data }) => {
+      const sessionUser = data.session?.user;
+      if (sessionUser?.email) {
+        const fullName =
+          typeof sessionUser.user_metadata?.full_name === 'string'
+            ? sessionUser.user_metadata.full_name
+            : undefined;
+        currentUserCache = buildAdminProfile(sessionUser.id, sessionUser.email, fullName);
+      } else {
+        currentUserCache = null;
+      }
+    })
+    .finally(() => {
+      authSessionInitialized = true;
+      notifyAuthChange();
+    });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session?.user?.email) {
+      if (event === 'SIGNED_OUT') {
+        currentUserCache = null;
+        notifyAuthChange();
+      }
+      return;
+    }
+    const fullName =
+      typeof session.user.user_metadata?.full_name === 'string'
+        ? session.user.user_metadata.full_name
+        : undefined;
+    currentUserCache = buildAdminProfile(session.user.id, session.user.email, fullName);
+    authSessionInitialized = true;
+    notifyAuthChange();
+  });
+}
+
+export async function login(
   email: string,
   password: string
-): { success: boolean; user?: UserProfile; error?: string } {
+): Promise<{ success: boolean; user?: UserProfile; error?: string }> {
   const cleanEmail = email.trim().toLowerCase();
 
   if (!cleanEmail || !password) {
     return {
       success: false,
-      error: 'Masukkan alamat email dan kata sandi Anda.',
+      error: 'Masukkan email dan kata sandi pengelola.',
     };
   }
 
-  const found = REGISTERED_ACCOUNTS.find(
-    (acc) => acc.email.toLowerCase() === cleanEmail && acc.password === password
-  );
-
-  if (found) {
-    setCurrentUser(found.profile);
-    return { success: true, user: found.profile };
-  }
-
-  if (cleanEmail.includes('admin') && password.length >= 4) {
-    const adminUser: UserProfile = {
-      id: 'usr-admin-1',
-      name: 'Administrator ZIFORA',
-      email: cleanEmail,
-      role: 'admin',
-      phone: '081299009436',
-      level: 'Pengelola Pusat',
+  if (!isLiveSupabaseConfigured()) {
+    return {
+      success: false,
+      error: 'Konfigurasi Supabase (.env) belum aktif. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY terlebih dahulu.',
     };
-    setCurrentUser(adminUser);
-    return { success: true, user: adminUser };
   }
 
-  if (cleanEmail.includes('@') && password.length >= 4) {
-    const usernamePart = cleanEmail.split('@')[0];
-    const displayName = usernamePart.charAt(0).toUpperCase() + usernamePart.slice(1);
-    const muzakiUser: UserProfile = {
-      id: `usr-${Date.now()}`,
-      name: displayName,
-      email: cleanEmail,
-      role: 'muzaki',
-      phone: '081298765432',
-      level: 'Muzaki Aktif',
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: cleanEmail,
+    password,
+  });
+
+  if (error || !data.user) {
+    return {
+      success: false,
+      error: error?.message.includes('Invalid login')
+        ? 'Email atau kata sandi admin tidak sesuai di Supabase Auth.'
+        : error?.message || 'Gagal autentikasi dengan Supabase Auth.',
     };
-    setCurrentUser(muzakiUser);
-    return { success: true, user: muzakiUser };
   }
 
-  return {
-    success: false,
-    error: 'Alamat email atau kata sandi tidak valid.',
-  };
+  const fullName =
+    typeof data.user.user_metadata?.full_name === 'string'
+      ? data.user.user_metadata.full_name
+      : undefined;
+  const adminUser = buildAdminProfile(data.user.id, data.user.email || cleanEmail, fullName);
+  authSessionInitialized = true;
+  setCurrentUser(adminUser);
+  return { success: true, user: adminUser };
 }
 
 export function logout(): void {
   setCurrentUser(null);
+  if (isLiveSupabaseConfigured()) {
+    void supabase.auth.signOut();
+  }
 }

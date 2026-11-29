@@ -1,10 +1,13 @@
+import { isLiveSupabaseConfigured, supabase } from './supabaseClient';
+
 /**
  * Cloudinary Upload Helper for ZIFORA Admin
- * Supports unsigned preset upload directly from frontend to Cloudinary CDN
+ * Prefers server-signed upload via /api/cloudinary-sign (keeps API secret off the browser),
+ * with unsigned preset fallback when configured.
  */
 
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'dzifora';
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'zifora_presets';
+const CLOUD_NAME = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '').trim();
+const UPLOAD_PRESET = (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || '').trim();
 
 export interface UploadResult {
   url: string;
@@ -14,46 +17,121 @@ export interface UploadResult {
   height?: number;
 }
 
+interface SignPayload {
+  cloudName: string;
+  apiKey: string;
+  timestamp: number;
+  folder: string;
+  signature: string;
+}
+
+async function fetchSignedParams(): Promise<SignPayload | null> {
+  const headers: Record<string, string> = {};
+  if (isLiveSupabaseConfigured()) {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  const res = await fetch('/api/cloudinary-sign', {
+    method: 'POST',
+    headers,
+  });
+
+  if (res.status === 404) {
+    return null;
+  }
+
+  const data = (await res.json().catch(() => ({}))) as Partial<SignPayload> & { error?: string };
+  if (!res.ok) {
+    throw new Error(data.error || `Gagal memperoleh signature upload (${res.status}).`);
+  }
+
+  if (!data.cloudName || !data.apiKey || !data.signature || !data.timestamp) {
+    throw new Error('Respons signature Cloudinary tidak lengkap.');
+  }
+
+  return {
+    cloudName: data.cloudName,
+    apiKey: data.apiKey,
+    timestamp: data.timestamp,
+    folder: data.folder || 'zifora_programs',
+    signature: data.signature,
+  };
+}
+
+async function uploadFormToCloudinary(
+  cloudName: string,
+  formData: FormData
+): Promise<UploadResult> {
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  const payload = (await response.json().catch(() => ({}))) as {
+    secure_url?: string;
+    public_id?: string;
+    format?: string;
+    width?: number;
+    height?: number;
+    error?: { message?: string };
+  };
+
+  if (!response.ok || !payload.secure_url) {
+    throw new Error(
+      payload.error?.message || `Unggah Cloudinary gagal dengan status ${response.status}.`
+    );
+  }
+
+  return {
+    url: payload.secure_url,
+    publicId: payload.public_id || `zifora_${Date.now()}`,
+    format: payload.format,
+    width: payload.width,
+    height: payload.height,
+  };
+}
+
 export async function uploadToCloudinary(file: File): Promise<UploadResult> {
-  // If credentials are setup, perform real upload to Cloudinary API
-  if (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME) {
+  const maxBytes = 10 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error('Ukuran gambar melebihi batas 10 MB.');
+  }
+
+  // 1. Try signed upload via /api/cloudinary-sign (works out of the box without preset setup)
+  let signError: Error | null = null;
+  try {
+    const signed = await fetchSignedParams();
+    if (signed) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('api_key', signed.apiKey);
+      formData.append('timestamp', String(signed.timestamp));
+      formData.append('signature', signed.signature);
+      formData.append('folder', signed.folder);
+      return await uploadFormToCloudinary(signed.cloudName, formData);
+    }
+  } catch (err) {
+    signError = err instanceof Error ? err : new Error('Signed upload gagal.');
+  }
+
+  // 2. Fallback to unsigned preset if configured
+  if (CLOUD_NAME && !CLOUD_NAME.includes('YOUR_') && UPLOAD_PRESET) {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('upload_preset', UPLOAD_PRESET);
     formData.append('folder', 'zifora_programs');
-
-    try {
-      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Upload failed with status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      return {
-        url: data.secure_url,
-        publicId: data.public_id,
-        format: data.format,
-        width: data.width,
-        height: data.height,
-      };
-    } catch (err) {
-      console.warn('Cloudinary upload error, using local object fallback:', err);
-    }
+    return await uploadFormToCloudinary(CLOUD_NAME, formData);
   }
 
-  // Graceful offline fallback using local data URL
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      resolve({
-        url: reader.result as string,
-        publicId: `zifora_asset_${Date.now()}`,
-      });
-    };
-    reader.readAsDataURL(file);
-  });
+  if (signError) {
+    throw signError;
+  }
+
+  throw new Error(
+    'Konfigurasi Cloudinary belum aktif. Pastikan CLOUD_NAME, API_KEY, dan API_SECRET terpasang.'
+  );
 }
